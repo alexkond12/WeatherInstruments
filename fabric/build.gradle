@@ -12,6 +12,25 @@ dependencies {
     implementation("net.fabricmc.fabric-api:fabric-api:${fabric_api_version}")
 }
 
+// Game tests (SPEC.md 14.3-14.4): Loom creates the `gametest` source set (a small extra mod in
+// src/gametest, plus the shared scenarios from common/src/gametest) and the runs
+// runGameTest (server, exits with an error if a test fails) and runClientGameTest (real client,
+// screenshots). Nothing from it goes into the release jar.
+fabricApi {
+    configureTests {
+        createSourceSet = true
+        modId = "${mod_id}_gametest"
+        enableGameTests = true
+        enableClientGameTests = true
+        eula = true
+    }
+}
+// The game test mod's metadata uses the same placeholders as the main fabric.mod.json.
+tasks.named('processGametestResources', ProcessResources) {
+    inputs.properties(metadataProperties)
+    filesMatching('fabric.mod.json') { expand(metadataProperties) }
+}
+
 loom {
     runs {
         client {

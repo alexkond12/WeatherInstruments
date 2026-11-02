@@ -30,18 +30,26 @@
 ./gradlew :fabric:runClient -Pmc_target=26.3 -Pwi_loaders=fabric
 python scripts/translations.py                          # пересобрать lang/*.json
 python scripts/gen_textures.py                          # иконки из символьных карт концепта
-# игровые автотесты (точные имена задач проверить для каждой версии, ТЗ 14.3-14.4):
-./gradlew :fabric:runGametest -Pmc_target=26.3 -Pwi_loaders=fabric           # серверные GameTest
+python scripts/gen_test_structure.py                    # площадка 7x7x7 для GameTest
+# игровые автотесты (ТЗ 14.3-14.4; имена задач проверены на 26.1.2, 26.2, 26.3):
+./gradlew :fabric:runGameTest -Pmc_target=26.3 -Pwi_loaders=fabric           # серверные GameTest
 ./gradlew :neoforge:runGameTestServer -Pmc_target=26.3 -Pwi_loaders=neoforge
-./gradlew :forge:runGameTestServer -Pmc_target=26.3 -Pwi_loaders=forge
-./gradlew :fabric:runClientGametest -Pmc_target=26.3 -Pwi_loaders=fabric     # клиент со скриншотами
+./gradlew :forge:runGameTestServer -Pmc_target=26.3 -Pwi_loaders=forge       # запускает runGametestGameTestServer
+./gradlew :fabric:runClientGameTest -Pmc_target=26.3 -Pwi_loaders=fabric     # клиент со скриншотами
 ```
+Скриншоты клиентских тестов: `fabric/build/run/clientGameTest/screenshots/`.
+
+## Как устроены игровые автотесты
+- Сценарии: `common/src/gametest/java/.../gametest/WIGameTests.java` (функции) и данные `common/src/gametest/resources/data/weatherinstruments/` (`test_instance/*.json`, `test_environment/**`, площадка `structure/empty7.nbt`).
+- В каждом загрузчике набор исходников `gametest` с маленьким отдельным модом `weatherinstruments_gametest`, который только регистрирует функции в реестре `minecraft:test_function`. В релизный jar ничего из этого не попадает.
+- Погода общая на весь сервер: у каждого теста, который её меняет, своё окружение в `test_environment/weather/`; игра выполняет окружения по очереди, а тесты одного окружения одновременно.
+- Тестовый сервер по умолчанию выключает цикл погоды; тест, которому он нужен, включает правило `minecraft:advance_weather` в своём окружении.
 
 ## Тестирование в игре
 - Ты сам запускаешь серверные GameTest и клиентские тесты Fabric, читаешь логи и открываешь скриншоты (ТЗ 14.3-14.4). Не отдавай этап автору, пока автотесты не зелёные.
 - Скриншоты сравнивай с концепт-бордом и прикладывай к отчёту автору самые важные (новые приборы, изменённый внешний вид).
 - Окно игры глазами ты не видишь: всё, что нельзя проверить тестами и скриншотами (плавность анимаций, удобство установки), явно перечисли автору для ручной проверки.
-(Имена задач и свойств соответствуют скелету Village Census после переименования.)
+
 
 ## Ветки
 - `main`: 26.1.2, 26.2, 26.3 × Fabric / NeoForge / Forge.

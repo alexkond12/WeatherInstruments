@@ -1,8 +1,11 @@
 package io.github.alexkond12.weatherinstruments.forge;
 
 import io.github.alexkond12.weatherinstruments.WeatherInstruments;
+import io.github.alexkond12.weatherinstruments.command.ForecastCommand;
+import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.minecraftforge.fml.loading.FMLPaths;
 
 /**
  * Minecraft Forge entry point: registers the mod's content and hooks up the events the
@@ -11,6 +14,7 @@ import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 @Mod(WeatherInstruments.MOD_ID)
 public final class WeatherInstrumentsForge {
     public WeatherInstrumentsForge(FMLJavaModLoadingContext context) {
-        WeatherInstruments.init("Forge");
+        WeatherInstruments.init("Forge", FMLPaths.CONFIGDIR.get());
+        RegisterCommandsEvent.BUS.addListener(event -> ForecastCommand.register(event.getDispatcher()));
     }
 }

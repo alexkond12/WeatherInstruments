@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "function": "weatherinstruments:clear_weather_ends_in_storm",
+  "environment": "weatherinstruments:weather/clear_weather_ends_in_storm",
+  "structure": "weatherinstruments:empty7",
+  "max_ticks": 400
+}

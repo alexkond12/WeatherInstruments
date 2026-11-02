@@ -2,6 +2,8 @@ package io.github.alexkond12.weatherinstruments.text;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import io.github.alexkond12.weatherinstruments.weather.Temperature;
+import io.github.alexkond12.weatherinstruments.weather.WeatherKind;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
@@ -88,6 +90,15 @@ class LangFilesTest {
                 field.setAccessible(true);
                 used.add((String) field.get(null));
             }
+        }
+        for (WeatherKind kind : WeatherKind.values()) {
+            used.add(LangKeys.weather(kind));
+        }
+        for (Temperature.Word word : Temperature.Word.values()) {
+            used.add(LangKeys.temperature(word));
+        }
+        for (int stage = 0; stage < 4; stage++) {
+            used.add(LangKeys.barometer(stage));
         }
         for (String key : used) {
             assertTrue(english.contains(key), "en_us.json is missing key used in code: " + key);

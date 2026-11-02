@@ -12,6 +12,26 @@ repositories {
     maven fg.minecraftLibsMaven
 }
 
+// Game test scenarios (SPEC.md 14.3): shared ones from common/src/gametest plus the Forge
+// test mod in src/gametest. Only used by the gameTestServer run, never packed into the jar.
+sourceSets {
+    gametest
+}
+// Like the `test` source set: the game test code sees the mod and Minecraft. ForgeGradle then
+// creates run tasks for it as well (runGametest<Run>), with the game test classes on the classpath.
+configurations {
+    gametestImplementation.extendsFrom(implementation)
+    gametestRuntimeOnly.extendsFrom(runtimeOnly)
+}
+dependencies {
+    gametestImplementation(sourceSets.main.output)
+}
+// The game test mod's metadata uses the same placeholders as the main mods.toml.
+tasks.named('processGametestResources', ProcessResources) {
+    inputs.properties(metadataProperties)
+    filesMatching(['META-INF/mods.toml', 'pack.mcmeta']) { expand(metadataProperties) }
+}
+
 minecraft {
     runs {
         configureEach {
@@ -23,11 +43,23 @@ minecraft {
             workingDir = layout.projectDirectory.dir('runs/server')
             args '--nogui'
         }
+        // Game test server; its game test variant (runGametestGameTestServer) runs every game test
+        // and exits with an error if one fails.
+        register('gameTestServer') {
+            workingDir = layout.projectDirectory.dir('runs/gametest')
+        }
     }
 }
 
 dependencies {
     implementation minecraft.dependency("net.minecraftforge:forge:${forge_version}")
+}
+
+// ./gradlew :forge:runGameTestServer works like on NeoForge: the main-source-set variant has no
+// tests, so it only triggers the game test variant.
+tasks.matching { it.name == 'runGameTestServer' }.configureEach {
+    enabled = false
+    dependsOn('runGametestGameTestServer')
 }
 
 def loaderAttribute = Attribute.of('io.github.mcgradleconventions.loader', String)

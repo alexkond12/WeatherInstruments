@@ -10,7 +10,7 @@ What the mod must do is described in [`SPEC.md`](SPEC.md); rules for working in 
 * **Every visible text is translatable.** Add a constant to `text/LangKeys.java` and the key with all 15 translations to `scripts/translations.py`, then run `python scripts/translations.py`.
 * **Data files are shared by every Minecraft version of the branch.** Recipes, advancements and models in `common/` are used as-is on 26.1.2, 26.2 and 26.3, so only use JSON formats that are the same in all of them (for example, `minecraft:recipe_unlocked` is not). `DataFilesTest` checks what it can, but always start one client per version after changing a data file.
 * **No custom network packets** (sync only through block entity data) and **no dependencies** except the optional Jade integration.
-* **Run the tests before you commit:** `./gradlew :common:test`, then `./gradlew build` for the default Minecraft version.
+* **Run the tests before you commit:** `./gradlew :common:test`, then `./gradlew build` for the default Minecraft version, and the game tests (see `docs/TESTING.md`).
 * Code style: 4 spaces, UTF-8, LF line endings (see `.editorconfig`).
 
 ## Project layout
@@ -21,8 +21,9 @@ settings.gradle          picks the Minecraft target (-Pmc_target=..., default in
 versions/<mc>.properties exact Minecraft / loader versions for one target
 build-logic/             convention plugins shared by all sub-projects
 common/                  all game logic and resources, compiled against vanilla Minecraft
+  src/gametest/          game test scenarios and their data, shared by every loader
 fabric/ neoforge/ forge/ entry points; each compiles common/ into one self-contained jar
-scripts/                 translations.py, gen_textures.py, build-all.*, release-notes.sh
+scripts/                 translations.py, gen_textures.py, gen_test_structure.py, build-all.*, release-notes.sh
 docs/concept/            the approved concept board (models, colours, icons)
 ```
 

@@ -6,12 +6,37 @@ plugins {
     id 'net.neoforged.moddev'
 }
 
+// Game test scenarios (SPEC.md 14.3): shared ones from common/src/gametest plus the NeoForge
+// test mod in src/gametest. Only used by the gameTestServer run, never packed into the jar.
+sourceSets {
+    gametest {
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+        runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+    }
+}
+// The game test mod's metadata uses the same placeholders as the main neoforge.mods.toml.
+tasks.named('processGametestResources', ProcessResources) {
+    inputs.properties(metadataProperties)
+    filesMatching('META-INF/neoforge.mods.toml') { expand(metadataProperties) }
+}
+
 neoForge {
     version = neoforge_version
+
+    mods {
+        "${mod_id}" {
+            sourceSet(sourceSets.main)
+        }
+        // Extra mod with the game tests, only loaded by the gameTestServer run.
+        "${mod_id}_gametest" {
+            sourceSet(sourceSets.gametest)
+        }
+    }
 
     runs {
         configureEach {
             ideName = "NeoForge ${it.name.capitalize()}"
+            loadedMods = [mods.named(mod_id).get()]
             logLevel = org.slf4j.event.Level.INFO
         }
         client {
@@ -23,11 +48,13 @@ neoForge {
             programArgument('--nogui')
             gameDirectory = project.file('runs/server')
         }
-    }
-
-    mods {
-        "${mod_id}" {
-            sourceSet(sourceSets.main)
+        // ./gradlew :neoforge:runGameTestServer: runs every game test and exits with an error if one fails.
+        gameTestServer {
+            type = 'gameTestServer'
+            sourceSet = sourceSets.gametest
+            gameDirectory = project.file('runs/gametest')
+            systemProperty 'neoforge.enabledGameTestNamespaces', mod_id
+            loadedMods = [mods.named(mod_id).get(), mods.named("${mod_id}_gametest").get()]
         }
     }
 }

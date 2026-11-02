@@ -7,30 +7,190 @@ common/src/main/resources/assets/weatherinstruments/lang/*.json file.
 Add new keys here (and as constants in text/LangKeys.java), never only in the JSON files:
 the unit test LangFilesTest checks that all languages have the same keys and placeholders
 as en_us.json. Glossary and full en_us/ru_ru texts: SPEC.md, section 11.
+Copper stage adjectives are taken from each language's vanilla file (block.minecraft.*_copper,
+*_lightning_rod), agreeing in gender with the word "barometer".
 """
 import json, os
 
+B = "block.weatherinstruments."
+P = "weatherinstruments."
 KEYS = [
- "weatherinstruments.weather.clear", "weatherinstruments.weather.rain", "weatherinstruments.weather.storm",
+ B + "barometer", B + "exposed_barometer", B + "weathered_barometer", B + "oxidized_barometer",
+ B + "waxed_barometer", B + "waxed_exposed_barometer", B + "waxed_weathered_barometer", B + "waxed_oxidized_barometer",
+ B + "storm_glass",
+ P + "weather.clear", P + "weather.rain", P + "weather.storm",
+ P + "jade.forecast", P + "jade.forecast_none", P + "jade.no_weather",
+ P + "temp.freezing", P + "temp.cold", P + "temp.cool", P + "temp.mild", P + "temp.warm", P + "temp.hot",
+ P + "time.minutes", P + "time.seconds",
+ P + "command.forecast.header", P + "command.forecast.counters", P + "command.forecast.stage", P + "command.forecast.disabled",
 ]
 
 T = {}
 
-T["en_us"] = ["Clear", "Rain", "Thunderstorm"]
-T["ru_ru"] = ["Ясно", "Дождь", "Гроза"]
-T["uk_ua"] = ["Ясно", "Дощ", "Гроза"]
-T["be_by"] = ["Ясна", "Дождж", "Навальніца"]
-T["de_de"] = ["Klar", "Regen", "Gewitter"]
-T["es_es"] = ["Despejado", "Lluvia", "Tormenta"]
-T["fr_fr"] = ["Dégagé", "Pluie", "Orage"]
-T["it_it"] = ["Sereno", "Pioggia", "Temporale"]
-T["pl_pl"] = ["Bezchmurnie", "Deszcz", "Burza"]
-T["pt_br"] = ["Limpo", "Chuva", "Tempestade"]
-T["tr_tr"] = ["Açık", "Yağmur", "Fırtına"]
-T["ja_jp"] = ["晴れ", "雨", "雷雨"]
-T["ko_kr"] = ["맑음", "비", "뇌우"]
-T["zh_cn"] = ["晴", "雨", "雷暴"]
-T["zh_tw"] = ["晴", "雨", "雷雨"]
+T["en_us"] = [
+ "Barometer", "Exposed Barometer", "Weathered Barometer", "Oxidized Barometer",
+ "Waxed Barometer", "Waxed Exposed Barometer", "Waxed Weathered Barometer", "Waxed Oxidized Barometer",
+ "Storm Glass",
+ "Clear", "Rain", "Thunderstorm",
+ "%1$s in ~%2$s", "No change expected", "No weather in this dimension",
+ "Freezing", "Cold", "Cool", "Mild", "Warm", "Hot",
+ "%s min", "%s s",
+ "Weather in %s", "Rain timer: %1$s, thunder timer: %2$s, clear timer: %3$s", "%1$s (%2$s): %3$s", "Weather cycle is disabled",
+]
+
+T["ru_ru"] = [
+ "Барометр", "Потемневший барометр", "Состаренный барометр", "Окисленный барометр",
+ "Вощёный барометр", "Вощёный потемневший барометр", "Вощёный состаренный барометр", "Вощёный окисленный барометр",
+ "Штормовое стекло",
+ "Ясно", "Дождь", "Гроза",
+ "%1$s через ~%2$s", "Без изменений", "В этом измерении нет погоды",
+ "Мороз", "Холодно", "Прохладно", "Умеренно", "Тепло", "Жарко",
+ "%s мин", "%s с",
+ "Погода в %s", "Таймер дождя: %1$s, таймер грозы: %2$s, ясная погода: %3$s", "%1$s (%2$s): %3$s", "Цикл погоды отключён",
+]
+
+T["uk_ua"] = [
+ "Барометр", "Наражений барометр", "Вивітрений барометр", "Окиснений барометр",
+ "Вощений барометр", "Вощений наражений барометр", "Вощений вивітрений барометр", "Вощений окиснений барометр",
+ "Штормове скло",
+ "Ясно", "Дощ", "Гроза",
+ "%1$s через ~%2$s", "Без змін", "У цьому вимірі немає погоди",
+ "Мороз", "Холодно", "Прохолодно", "Помірно", "Тепло", "Спекотно",
+ "%s хв", "%s с",
+ "Погода в %s", "Таймер дощу: %1$s, таймер грози: %2$s, ясна погода: %3$s", "%1$s (%2$s): %3$s", "Цикл погоди вимкнено",
+]
+
+T["be_by"] = [
+ "Барометр", "Пацьмянелы барометр", "Выветраны барометр", "Акіслены барометр",
+ "Васкаваны барометр", "Васкаваны пацьмянелы барометр", "Васкаваны выветраны барометр", "Васкаваны акіслены барометр",
+ "Штормавае шкло",
+ "Ясна", "Дождж", "Навальніца",
+ "%1$s праз ~%2$s", "Без змен", "У гэтым вымярэнні няма надвор'я",
+ "Мароз", "Холадна", "Прахалодна", "Умерана", "Цёпла", "Горача",
+ "%s хв", "%s с",
+ "Надвор'е ў %s", "Таймер дажджу: %1$s, таймер навальніцы: %2$s, ясна: %3$s", "%1$s (%2$s): %3$s", "Цыкл надвор'я адключаны",
+]
+
+T["de_de"] = [
+ "Barometer", "Angelaufenes Barometer", "Verwittertes Barometer", "Oxidiertes Barometer",
+ "Gewachstes Barometer", "Gewachstes angelaufenes Barometer", "Gewachstes verwittertes Barometer", "Gewachstes oxidiertes Barometer",
+ "Sturmglas",
+ "Klar", "Regen", "Gewitter",
+ "%1$s in ca. %2$s", "Keine Änderung erwartet", "In dieser Dimension gibt es kein Wetter",
+ "Frostig", "Kalt", "Kühl", "Mild", "Warm", "Heiß",
+ "%s Min.", "%s s",
+ "Wetter in %s", "Regen-Timer: %1$s, Gewitter-Timer: %2$s, Klar-Timer: %3$s", "%1$s (%2$s): %3$s", "Der Wetterzyklus ist deaktiviert",
+]
+
+T["es_es"] = [
+ "Barómetro", "Barómetro expuesto", "Barómetro degradado", "Barómetro oxidado",
+ "Barómetro encerado", "Barómetro expuesto encerado", "Barómetro degradado encerado", "Barómetro oxidado encerado",
+ "Vidrio de tormenta",
+ "Despejado", "Lluvia", "Tormenta",
+ "%1$s en ~%2$s", "Sin cambios previstos", "No hay clima en esta dimensión",
+ "Helado", "Frío", "Fresco", "Templado", "Cálido", "Caluroso",
+ "%s min", "%s s",
+ "Clima en %s", "Lluvia: %1$s, tormenta: %2$s, despejado: %3$s", "%1$s (%2$s): %3$s", "El ciclo del clima está desactivado",
+]
+
+T["fr_fr"] = [
+ "Baromètre", "Baromètre exposé", "Baromètre érodé", "Baromètre oxydé",
+ "Baromètre ciré", "Baromètre exposé ciré", "Baromètre érodé ciré", "Baromètre oxydé ciré",
+ "Verre tempête",
+ "Dégagé", "Pluie", "Orage",
+ "%1$s dans ~%2$s", "Aucun changement prévu", "Pas de météo dans cette dimension",
+ "Glacial", "Froid", "Frais", "Doux", "Chaud", "Torride",
+ "%s min", "%s s",
+ "Météo dans %s", "Pluie : %1$s, orage : %2$s, beau temps : %3$s", "%1$s (%2$s) : %3$s", "Le cycle météo est désactivé",
+]
+
+T["it_it"] = [
+ "Barometro", "Barometro esposto", "Barometro corroso", "Barometro ossidato",
+ "Barometro cerato", "Barometro esposto cerato", "Barometro corroso cerato", "Barometro ossidato cerato",
+ "Vetro della tempesta",
+ "Sereno", "Pioggia", "Temporale",
+ "%1$s tra ~%2$s", "Nessun cambiamento previsto", "In questa dimensione non c'è meteo",
+ "Gelido", "Freddo", "Fresco", "Mite", "Caldo", "Torrido",
+ "%s min", "%s s",
+ "Meteo in %s", "Pioggia: %1$s, temporale: %2$s, sereno: %3$s", "%1$s (%2$s): %3$s", "Il ciclo meteorologico è disattivato",
+]
+
+T["pl_pl"] = [
+ "Barometr", "Zwietrzały barometr", "Zaśniedziały barometr", "Utleniony barometr",
+ "Woskowany barometr", "Woskowany zwietrzały barometr", "Woskowany zaśniedziały barometr", "Woskowany utleniony barometr",
+ "Szkło burzowe",
+ "Bezchmurnie", "Deszcz", "Burza",
+ "%1$s za ~%2$s", "Bez zmian", "W tym wymiarze nie ma pogody",
+ "Mróz", "Zimno", "Chłodno", "Umiarkowanie", "Ciepło", "Gorąco",
+ "%s min", "%s s",
+ "Pogoda w %s", "Deszcz: %1$s, burza: %2$s, bezchmurnie: %3$s", "%1$s (%2$s): %3$s", "Cykl pogody jest wyłączony",
+]
+
+T["pt_br"] = [
+ "Barômetro", "Barômetro Exposto", "Barômetro Desgastado", "Barômetro Oxidado",
+ "Barômetro Encerado", "Barômetro Exposto Encerado", "Barômetro Desgastado Encerado", "Barômetro Oxidado Encerado",
+ "Vidro de Tempestade",
+ "Limpo", "Chuva", "Tempestade",
+ "%1$s em ~%2$s", "Sem mudanças previstas", "Não há clima nesta dimensão",
+ "Congelante", "Frio", "Fresco", "Ameno", "Quente", "Escaldante",
+ "%s min", "%s s",
+ "Clima em %s", "Chuva: %1$s, tempestade: %2$s, céu limpo: %3$s", "%1$s (%2$s): %3$s", "O ciclo do clima está desativado",
+]
+
+T["tr_tr"] = [
+ "Barometre", "Açıkta Kalmış Barometre", "Yıpranmış Barometre", "Oksitlenmiş Barometre",
+ "Cilalı Barometre", "Cilalı Açıkta Kalmış Barometre", "Cilalı Yıpranmış Barometre", "Cilalı Oksitlenmiş Barometre",
+ "Fırtına Camı",
+ "Açık", "Yağmur", "Fırtına",
+ "~%2$s sonra %1$s", "Değişiklik beklenmiyor", "Bu boyutta hava durumu yok",
+ "Dondurucu", "Soğuk", "Serin", "Ilık", "Sıcak", "Kavurucu",
+ "%s dk", "%s sn",
+ "%s hava durumu", "Yağmur: %1$s, fırtına: %2$s, açık hava: %3$s", "%1$s (%2$s): %3$s", "Hava döngüsü devre dışı",
+]
+
+T["ja_jp"] = [
+ "気圧計", "風化した気圧計", "錆びた気圧計", "酸化した気圧計",
+ "錆止めされた気圧計", "錆止めされた風化した気圧計", "錆止めされた錆びた気圧計", "錆止めされた酸化した気圧計",
+ "ストームグラス",
+ "晴れ", "雨", "雷雨",
+ "約%2$s後に%1$s", "変化なし", "このディメンションには天候がありません",
+ "極寒", "寒い", "涼しい", "穏やか", "暖かい", "暑い",
+ "%s分", "%s秒",
+ "%sの天候", "雨: %1$s、雷: %2$s、晴れ: %3$s", "%1$s（%2$s）: %3$s", "天候サイクルは無効です",
+]
+
+T["ko_kr"] = [
+ "기압계", "약간 녹슨 기압계", "녹슨 기압계", "산화된 기압계",
+ "밀랍칠한 기압계", "밀랍칠한 약간 녹슨 기압계", "밀랍칠한 녹슨 기압계", "밀랍칠한 산화된 기압계",
+ "스톰 글라스",
+ "맑음", "비", "뇌우",
+ "약 %2$s 후 %1$s", "변화 없음", "이 차원에는 날씨가 없습니다",
+ "혹한", "추움", "쌀쌀함", "온화함", "따뜻함", "더움",
+ "%s분", "%s초",
+ "%s의 날씨", "비: %1$s, 뇌우: %2$s, 맑음: %3$s", "%1$s (%2$s): %3$s", "날씨 주기가 비활성화되어 있습니다",
+]
+
+T["zh_cn"] = [
+ "气压计", "斑驳的气压计", "锈蚀的气压计", "氧化的气压计",
+ "涂蜡的气压计", "涂蜡的斑驳气压计", "涂蜡的锈蚀气压计", "涂蜡的氧化气压计",
+ "风暴瓶",
+ "晴", "雨", "雷暴",
+ "约%2$s后%1$s", "预计无变化", "此维度没有天气",
+ "严寒", "寒冷", "凉爽", "温和", "温暖", "炎热",
+ "%s分钟", "%s秒",
+ "%s的天气", "降雨：%1$s，雷暴：%2$s，晴天：%3$s", "%1$s（%2$s）：%3$s", "天气循环已禁用",
+]
+
+T["zh_tw"] = [
+ "氣壓計", "斑駁的氣壓計", "風化的氣壓計", "氧化的氣壓計",
+ "上蠟的氣壓計", "上蠟的斑駁氣壓計", "上蠟的風化氣壓計", "上蠟的氧化氣壓計",
+ "風暴瓶",
+ "晴", "雨", "雷雨",
+ "約%2$s後%1$s", "預計無變化", "此維度沒有天氣",
+ "嚴寒", "寒冷", "涼爽", "溫和", "溫暖", "炎熱",
+ "%s分鐘", "%s秒",
+ "%s的天氣", "降雨：%1$s，雷雨：%2$s，晴天：%3$s", "%1$s（%2$s）：%3$s", "天氣循環已停用",
+]
 
 def main():
     here = os.path.dirname(os.path.abspath(__file__))
@@ -39,7 +199,8 @@ def main():
     for lang, values in T.items():
         assert len(values) == len(KEYS), f"{lang}: {len(values)} values for {len(KEYS)} keys"
         for k, v, e in zip(KEYS, values, T["en_us"]):
-            assert v.count("%s") == e.count("%s"), f"{lang} {k}: placeholder count differs"
+            for ph in ("%s", "%1$s", "%2$s", "%3$s"):
+                assert v.count(ph) == e.count(ph), f"{lang} {k}: placeholder {ph} differs"
         with open(os.path.join(out, lang + ".json"), "w", encoding="utf-8", newline="\n") as f:
             json.dump(dict(zip(KEYS, values)), f, ensure_ascii=False, indent=2)
             f.write("\n")

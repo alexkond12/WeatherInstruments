@@ -12,11 +12,22 @@ neoForge {
     neoFormVersion = neo_form_version
 }
 
+// ---- Game tests (SPEC.md 14.3) --------------------------------------------------------
+// Scenarios live in src/gametest and are compiled here only to catch errors early; each loader
+// compiles them again into its own `gametest` source set, which never ends up in the release jar.
+sourceSets {
+    gametest {
+        compileClasspath += sourceSets.main.output + configurations.compileClasspath
+    }
+}
+
 dependencies {
     testImplementation(platform('org.junit:junit-bom:5.13.4'))
     testImplementation('org.junit.jupiter:junit-jupiter')
     testRuntimeOnly('org.junit.platform:junit-platform-launcher')
     testImplementation('com.google.code.gson:gson:2.13.1')
+    // Minecraft's own libraries are only on the compile classpath; the config code logs through SLF4J.
+    testRuntimeOnly('org.slf4j:slf4j-api:2.0.17')
 }
 
 tasks.named('test', Test) {
@@ -34,12 +45,19 @@ tasks.named('test', Test) {
 configurations {
     commonJava { canBeResolved = false; canBeConsumed = true }
     commonResources { canBeResolved = false; canBeConsumed = true }
+    commonGametestJava { canBeResolved = false; canBeConsumed = true }
+    commonGametestResources { canBeResolved = false; canBeConsumed = true }
 }
 
 artifacts {
     commonJava sourceSets.main.java.sourceDirectories.singleFile
     commonResources sourceSets.main.resources.sourceDirectories.singleFile
+    commonGametestJava sourceSets.gametest.java.sourceDirectories.singleFile
+    commonGametestResources sourceSets.gametest.resources.sourceDirectories.singleFile
 }
+
+// `gradlew build` also compiles the game test scenarios.
+tasks.named('check') { dependsOn('gametestClasses') }
 
 def loaderAttribute = Attribute.of('io.github.mcgradleconventions.loader', String)
 ['apiElements', 'runtimeElements', 'sourcesElements'].each { variant ->

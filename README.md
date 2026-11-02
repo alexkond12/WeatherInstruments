@@ -5,7 +5,7 @@ The barometer sees rain and thunderstorms coming before they start, because the 
 when the weather will change. Other instruments show wind, rainfall and temperature, and every
 instrument drives redstone through a comparator.
 
-> **Status: in development (milestone M0, empty mod).** No blocks yet. Full specification: [`SPEC.md`](SPEC.md),
+> **Status: in development (milestone M1, weather core).** No blocks yet; `/weatherinstruments forecast` shows what the barometer will predict. Full specification: [`SPEC.md`](SPEC.md),
 > approved visual concept: [`docs/concept/weather-instruments-concept.html`](docs/concept/weather-instruments-concept.html).
 
 ## Planned instruments

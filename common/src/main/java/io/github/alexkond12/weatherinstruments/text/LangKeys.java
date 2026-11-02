@@ -1,5 +1,8 @@
 package io.github.alexkond12.weatherinstruments.text;
 
+import io.github.alexkond12.weatherinstruments.weather.Temperature;
+import io.github.alexkond12.weatherinstruments.weather.WeatherKind;
+
 /**
  * Every translation key used by the mod, in one place.
  *
@@ -9,12 +12,55 @@ package io.github.alexkond12.weatherinstruments.text;
  */
 public final class LangKeys {
     private static final String P = "weatherinstruments.";
+    private static final String BLOCK_PREFIX = "block.weatherinstruments.";
 
-    // ---- Weather kinds ----------------------------------------------------------------------
-    public static final String WEATHER_CLEAR = P + "weather.clear";
-    public static final String WEATHER_RAIN = P + "weather.rain";
-    public static final String WEATHER_STORM = P + "weather.storm";
+    // ---- Blocks ---------------------------------------------------------------------------
+    public static final String BLOCK_BAROMETER = BLOCK_PREFIX + "barometer";
+    public static final String BLOCK_EXPOSED_BAROMETER = BLOCK_PREFIX + "exposed_barometer";
+    public static final String BLOCK_WEATHERED_BAROMETER = BLOCK_PREFIX + "weathered_barometer";
+    public static final String BLOCK_OXIDIZED_BAROMETER = BLOCK_PREFIX + "oxidized_barometer";
+    public static final String BLOCK_STORM_GLASS = BLOCK_PREFIX + "storm_glass";
+
+    // ---- Weather kinds (one per WeatherKind) ------------------------------------------------
+    public static final String WEATHER_PREFIX = P + "weather.";
+    public static final String WEATHER_CLEAR = WEATHER_PREFIX + "clear";
+    public static final String WEATHER_RAIN = WEATHER_PREFIX + "rain";
+    public static final String WEATHER_STORM = WEATHER_PREFIX + "storm";
+
+    // ---- Forecast lines (Jade and the forecast command) ---------------------------------------
+    public static final String FORECAST = P + "jade.forecast";
+    public static final String FORECAST_NONE = P + "jade.forecast_none";
+    public static final String NO_WEATHER = P + "jade.no_weather";
+
+    // ---- Temperature words (one per Temperature.Word) -----------------------------------------
+    public static final String TEMP_PREFIX = P + "temp.";
+
+    // ---- Durations ------------------------------------------------------------------------
+    public static final String TIME_MINUTES = P + "time.minutes";
+    public static final String TIME_SECONDS = P + "time.seconds";
+
+    // ---- /weatherinstruments forecast -----------------------------------------------------
+    public static final String COMMAND_FORECAST_HEADER = P + "command.forecast.header";
+    public static final String COMMAND_FORECAST_COUNTERS = P + "command.forecast.counters";
+    public static final String COMMAND_FORECAST_STAGE = P + "command.forecast.stage";
+    public static final String COMMAND_FORECAST_DISABLED = P + "command.forecast.disabled";
+
+    /** Unwaxed barometer names by copper stage (0 = unaffected .. 3 = oxidized). */
+    private static final String[] BAROMETER_BY_STAGE = {
+            BLOCK_BAROMETER, BLOCK_EXPOSED_BAROMETER, BLOCK_WEATHERED_BAROMETER, BLOCK_OXIDIZED_BAROMETER};
 
     private LangKeys() {
+    }
+
+    public static String weather(WeatherKind kind) {
+        return WEATHER_PREFIX + kind.id();
+    }
+
+    public static String temperature(Temperature.Word word) {
+        return TEMP_PREFIX + word.id();
+    }
+
+    public static String barometer(int stage) {
+        return BAROMETER_BY_STAGE[stage];
     }
 }

@@ -12,6 +12,8 @@ def loaderAttribute = Attribute.of('io.github.mcgradleconventions.loader', Strin
 configurations {
     commonJava { canBeResolved = true; canBeConsumed = false }
     commonResources { canBeResolved = true; canBeConsumed = false }
+    commonGametestJava { canBeResolved = true; canBeConsumed = false }
+    commonGametestResources { canBeResolved = true; canBeConsumed = false }
 }
 
 dependencies {
@@ -21,6 +23,8 @@ dependencies {
     }
     commonJava(project(path: ':common', configuration: 'commonJava'))
     commonResources(project(path: ':common', configuration: 'commonResources'))
+    commonGametestJava(project(path: ':common', configuration: 'commonGametestJava'))
+    commonGametestResources(project(path: ':common', configuration: 'commonGametestResources'))
 }
 
 tasks.named('compileJava', JavaCompile) {
@@ -37,6 +41,21 @@ tasks.named('sourcesJar', Jar) {
     dependsOn(configurations.commonJava, configurations.commonResources)
     from(configurations.commonJava)
     from(configurations.commonResources)
+}
+
+// ---- Game tests ------------------------------------------------------------------------
+// Each loader creates a `gametest` source set (Fabric: Loom's fabricApi.configureTests) for its
+// game test runs; the shared scenarios from common/src/gametest are compiled into it here.
+// Nothing from it goes into the release jar.
+sourceSets.matching { it.name == 'gametest' }.configureEach { gametest ->
+    tasks.named(gametest.compileJavaTaskName, JavaCompile) {
+        dependsOn(configurations.commonGametestJava)
+        source(configurations.commonGametestJava)
+    }
+    tasks.named(gametest.processResourcesTaskName, ProcessResources) {
+        dependsOn(configurations.commonGametestResources)
+        from(configurations.commonGametestResources)
+    }
 }
 
 // ---- Collect the release jar into <root>/dist ----------------------------------------

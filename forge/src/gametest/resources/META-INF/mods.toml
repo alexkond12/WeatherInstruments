@@ -1,0 +1,16 @@
+modLoader = "javafml"
+loaderVersion = "${forge_loader_range}"
+license = "${mod_license}"
+
+[[mods]]
+modId = "weatherinstruments_gametest"
+version = "${mod_version}"
+displayName = "${mod_name} game tests"
+description = '''Game test scenarios of ${mod_name}; only present in development test runs.'''
+
+[[dependencies.weatherinstruments_gametest]]
+modId = "${mod_id}"
+mandatory = true
+versionRange = "*"
+ordering = "AFTER"
+side = "BOTH"

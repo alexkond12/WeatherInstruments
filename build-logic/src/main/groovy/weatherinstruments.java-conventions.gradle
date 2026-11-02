@@ -50,28 +50,31 @@ tasks.named('jar', Jar) {
 }
 
 // Placeholders like ${mod_id} in metadata files are replaced at build time.
+// The map is also available to the build scripts as `metadataProperties`.
+def metadataProperties = [
+        'mod_id'                   : mod_id,
+        'mod_name'                 : mod_name,
+        'mod_version'              : project.version,
+        'mod_author'               : mod_author,
+        'mod_license'              : mod_license,
+        'mod_description'          : mod_description,
+        'mod_homepage'             : mod_homepage,
+        'mod_issues'               : mod_issues,
+        'java_version'             : java_version,
+        'minecraft_version'        : minecraft_version,
+        'fabric_minecraft_range'   : fabric_minecraft_range,
+        'mods_toml_minecraft_range': mods_toml_minecraft_range,
+        'fabric_loader_version'    : fabric_loader_version,
+        'neoforge_version'         : neoforge_version,
+        'neoforge_loader_range'    : neoforge_loader_range,
+        'forge_loader_range'       : forge_loader_range,
+        'forge_pack_format'        : forge_pack_format,
+]
+ext.metadataProperties = metadataProperties
+
 tasks.named('processResources', ProcessResources) {
-    def props = [
-            'mod_id'                   : mod_id,
-            'mod_name'                 : mod_name,
-            'mod_version'              : project.version,
-            'mod_author'               : mod_author,
-            'mod_license'              : mod_license,
-            'mod_description'          : mod_description,
-            'mod_homepage'             : mod_homepage,
-            'mod_issues'               : mod_issues,
-            'java_version'             : java_version,
-            'minecraft_version'        : minecraft_version,
-            'fabric_minecraft_range'   : fabric_minecraft_range,
-            'mods_toml_minecraft_range': mods_toml_minecraft_range,
-            'fabric_loader_version'    : fabric_loader_version,
-            'neoforge_version'         : neoforge_version,
-            'neoforge_loader_range'    : neoforge_loader_range,
-            'forge_loader_range'       : forge_loader_range,
-            'forge_pack_format'        : forge_pack_format,
-    ]
-    inputs.properties(props)
+    inputs.properties(metadataProperties)
     filesMatching(['fabric.mod.json', 'META-INF/neoforge.mods.toml', 'META-INF/mods.toml', 'pack.mcmeta']) {
-        expand(props)
+        expand(metadataProperties)
     }
 }
