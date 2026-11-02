@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+</head>
+<body>
+<title>Погодные приборы</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Pixelify+Sans:wght@500;700&display=swap">
+<style>
+/* Layout: журнал наблюдений метеостанции. Слева живой 3D-стенд, справа приборная панель с показаниями; ниже листы текстур и схема принципа. */
+:root{
+  --bg:#e9eef1;
+  --surface:#f7f9fa;
+  --ink:#1b2830;
+  --muted:#56666f;
+  --line:#c9d3d8;
+  --copper:#b4532c;
+  --sky:#2f74a8;
+  --storm:#7a46b8;
+  --clear:#1fa3a3;
+  --rain:#3a64c4;
+  --signal:#c8322a;
+  --font-display:"Pixelify Sans","Courier New",monospace;
+  --font-body:"Golos Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#11171b;--surface:#182128;--ink:#e2eaee;--muted:#93a4ad;--line:#2a3943;
+    --copper:#e07a4e;--sky:#6fb0dc;--storm:#b08ae8;--clear:#4fd0c8;--rain:#7a9cf0;--signal:#ff6a5c;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#11171b;--surface:#182128;--ink:#e2eaee;--muted:#93a4ad;--line:#2a3943;
+  --copper:#e07a4e;--sky:#6fb0dc;--storm:#b08ae8;--clear:#4fd0c8;--rain:#7a9cf0;--signal:#ff6a5c;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.55}
+.wrap{max-width:1180px;margin:0 auto;padding-block:28px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:44px}
+header{display:grid;gap:10px;max-width:760px}
+.eyebrow{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--copper)}
+h1{font-family:var(--font-display);font-weight:700;font-size:clamp(34px,6vw,58px);line-height:1;margin:0;text-wrap:balance;letter-spacing:.01em}
+h2{font-family:var(--font-display);font-weight:500;font-size:clamp(22px,3vw,28px);margin:0;text-wrap:balance}
+h3{font-size:16px;margin:0;font-weight:600}
+p{margin:0}
+.lede{color:var(--muted);font-size:17px;max-width:65ch}
+
+/* стенд */
+.bench{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:860px){.bench{grid-template-columns:minmax(0,1fr)}}
+.viewer{display:grid;gap:8px;min-width:0}
+.stage{position:relative;width:100%;max-width:100%;aspect-ratio:4/3;border:1px solid var(--line);background:#8fbfe6;overflow:hidden;border-radius:4px}
+.stage canvas{display:block;width:100%;height:100%;touch-action:none}
+.stage .flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .08s}
+.hint{font-size:13px;color:var(--muted)}
+.hud{position:absolute;left:10px;top:10px;font-family:var(--font-display);font-size:15px;color:#fff;text-shadow:2px 2px 0 rgba(0,0,0,.45);pointer-events:none}
+
+.panel{display:grid;gap:18px;min-width:0}
+.group{display:grid;gap:8px}
+.label{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;font-size:13.5px;padding:6px 11px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:3px;cursor:pointer}
+.chip:hover{border-color:var(--copper)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:focus-visible,.sw:focus-visible{outline:2px solid var(--copper);outline-offset:2px}
+.wx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.wx .chip{display:flex;align-items:center;justify-content:center;gap:7px}
+.dot{width:10px;height:10px;display:inline-block}
+.status{font-size:13.5px;color:var(--muted);min-height:2.6em}
+.status b{color:var(--ink);font-weight:600}
+.swatches{display:flex;gap:8px;flex-wrap:wrap}
+.sw{display:grid;gap:4px;justify-items:center;padding:6px;border:1px solid var(--line);background:var(--surface);border-radius:3px;cursor:pointer;font:inherit;color:var(--ink);font-size:11.5px;width:76px}
+.sw canvas{width:32px;height:32px;image-rendering:pixelated}
+.sw[aria-pressed="true"]{border-color:var(--copper);box-shadow:inset 0 0 0 1px var(--copper)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:14px 16px;display:grid;gap:6px}
+.card p{color:var(--muted);font-size:14px}
+.readouts{display:grid;gap:7px}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.4em;align-items:center;gap:10px;font-size:13.5px}
+.row .v{font-family:var(--font-mono);text-align:right;font-variant-numeric:tabular-nums}
+.bar{display:grid;grid-template-columns:repeat(15,1fr);gap:2px;height:12px}
+.bar i{background:var(--line)}
+.bar i.on{background:var(--signal)}
+.row .note{grid-column:1 / -1;font-size:12px;color:var(--muted);margin-top:-4px}
+
+/* текстуры */
+section{display:grid;gap:16px}
+.sec-head{display:grid;gap:6px;max-width:70ch}
+.sec-head p{color:var(--muted)}
+.sheet{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:12px}
+.tile{display:grid;gap:8px;justify-items:center;padding:14px 8px 10px;background:var(--surface);border:1px solid var(--line);border-radius:4px;text-align:center}
+.tile canvas{width:80px;height:80px;image-rendering:pixelated;background:repeating-conic-gradient(var(--line) 0 25%,transparent 0 50%) 0 0/10px 10px}
+.tile span{font-size:13px}
+.tile small{font-family:var(--font-mono);font-size:11px;color:var(--muted)}
+.mats .tile canvas{background:none}
+
+/* принцип */
+.principle{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:start}
+@media (max-width:860px){.principle{grid-template-columns:minmax(0,1fr)}}
+.chart{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:10px}
+.chart svg{display:block;min-width:560px;width:100%;height:auto}
+.chart text{font-family:var(--font-mono);font-size:11px;fill:var(--muted)}
+.chart .ttl{fill:var(--ink);font-size:12px}
+.stages{display:grid;gap:10px}
+.stg{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;align-items:center}
+.stg canvas{width:48px;height:48px;image-rendering:pixelated}
+.stg b{font-weight:600}
+.stg span{display:block;color:var(--muted);font-size:13.5px}
+.mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+footer{color:var(--muted);font-size:13.5px;border-top:1px solid var(--line);padding-top:16px;max-width:75ch}
+@media (prefers-reduced-motion:reduce){.stage .flash{transition:none}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Концепт-борд мода · Minecraft Java</div>
+    <h1>Погодные приборы</h1>
+    <p class="lede">Медные и железные приборы, которые читают обычную ванильную погоду. Барометр знает о дожде заранее, флюгер и анемометр показывают ветер, дождемер копит воду. Всё ниже нарисовано кодом как набросок для оценки идеи.</p>
+  </header>
+
+  <div class="bench">
+    <div class="viewer">
+      <div class="stage" id="stage">
+        <div class="hud" id="hud">Метеостанция</div>
+        <div class="flash" id="flash"></div>
+      </div>
+      <p class="hint">Крутите сцену мышью или пальцем, колесо приближает. Модели собраны из блоков 16×16×16 пикселей, как в игре.</p>
+    </div>
+
+    <div class="panel">
+      <div class="group">
+        <div class="label">Что показать</div>
+        <div class="chips" id="pick"></div>
+      </div>
+
+      <div class="card" id="desc"><h3></h3><p></p></div>
+
+      <div class="group">
+        <div class="label">Сменить погоду</div>
+        <div class="wx" id="wx">
+          <button class="chip" id="wx-clear" data-w="clear" aria-pressed="true"><span class="dot" style="background:var(--clear)"></span>Ясно</button>
+          <button class="chip" id="wx-rain" data-w="rain" aria-pressed="false"><span class="dot" style="background:var(--rain)"></span>Дождь</button>
+          <button class="chip" id="wx-storm" data-w="storm" aria-pressed="false"><span class="dot" style="background:var(--storm)"></span>Гроза</button>
+        </div>
+        <p class="status" id="status">Сейчас <b>ясно</b>. Нажмите «Дождь»: барометр среагирует раньше, чем пойдёт дождь.</p>
+      </div>
+
+      <div class="group">
+        <div class="label">Стадия меди барометра</div>
+        <div class="swatches" id="stagesPick"></div>
+      </div>
+
+      <div class="group">
+        <div class="label">Сигнал редстоуна (компаратор)</div>
+        <div class="readouts" id="readouts"></div>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <div class="sec-head">
+      <h2>Текстуры предметов</h2>
+      <p>Иконки инвентаря 16×16 в ванильной палитре. Это первые наброски: силуэты, цвета и читаемость с расстояния. Финальная прорисовка будет в ТЗ.</p>
+    </div>
+    <div class="sheet" id="icons"></div>
+    <div class="sheet mats" id="mats"></div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Как барометр видит будущее</h2>
+      <p>В ванильной игре время до следующего дождя и грозы уже посчитано заранее. Барометр читает этот счётчик. Чем свежее медь, тем дальше он заглядывает вперёд. Сигнал компаратора растёт по мере приближения смены погоды и сбрасывается, когда она наступила.</p>
+    </div>
+    <div class="principle">
+      <div class="chart" id="chart"></div>
+      <div class="stages" id="stagesList"></div>
+    </div>
+  </section>
+
+  <footer>Набросок к пробному прогону агента идей. Время на стенде ускорено: секунды здесь соответствуют минутам в игре. Пропорции, цвета и состав приборов будут уточнены в техническом задании.</footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(function(){
+const hex = h => { const n = parseInt(h.slice(1),16); return [n>>16&255, n>>8&255, n&255]; };
+const COPPER = [
+  {name:'Свежая',     a:'#e98a5e', b:'#c4643c', c:'#93442a', d:'#5f2a1c', lead:5,   horizon:10},
+  {name:'Тронутая',   a:'#c49e86', b:'#a27e6a', c:'#7b5f52', d:'#4d3b33', lead:3.5, horizon:7},
+  {name:'Выветренная',a:'#86b896', b:'#66a07d', c:'#4e7f63', d:'#2f4c3c', lead:2,   horizon:4},
+  {name:'Окисленная', a:'#74c7ad', b:'#50a68c', c:'#3a8171', d:'#234d43', lead:0.8, horizon:2},
+];
+let stage = 0;
+const WNAME = {clear:'ясно', rain:'дождь', storm:'гроза'};
+const NEEDLE = {clear:0.96, rain:0, storm:-0.96};
+
+function rng(seed){ return function(){ seed|=0; seed=seed+0x6D2B79F5|0; let t=Math.imul(seed^seed>>>15,1|seed); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+const pick = (r, arr) => arr[Math.floor(r()*arr.length)];
+
+/* ---------- процедурные текстуры ---------- */
+const P = {
+  copper:(x,y,w,h,r)=>{ const p=COPPER[stage], v=r(); return [...hex(v<.14?p.a:v<.8?p.b:v<.96?p.c:p.d),255]; },
+  oak:(x,y,w,h,r)=> y%4===3 ? [...hex('#8a6a3c'),255] : [...hex(r()<.06?'#7a5c34':r()<.5?'#b8945f':'#ad8a55'),255],
+  log:(x,y,w,h,r)=> [...hex(x%3===0?'#4f3b23':pick(r,['#6d5432','#5e482b','#735a37'])),255],
+  logtop:(x,y,w,h,r)=>{ if(x===0||y===0||x===w-1||y===h-1) return [...hex('#5e482b'),255]; const d=Math.max(Math.abs(x-(w-1)/2),Math.abs(y-(h-1)/2)); return [...hex(Math.floor(d)%2?'#b8945f':'#9c7a48'),255]; },
+  iron:(x,y,w,h,r)=>{ const e=(w>2&&(x===0||x===w-1))||(h>2&&(y===0||y===h-1)); return [...hex(e?'#9a9a9a':r()<.25?'#c4c4c4':'#dcdcdc'),255]; },
+  dark:()=>[...hex('#2a2a2a'),255],
+  red:(x,y,w,h,r)=>[...hex(r()<.3?'#b52f2f':'#d43c3c'),255],
+  glass:(x,y,w,h,r)=>{ if(x===0||y===0||x===w-1||y===h-1) return [205,234,240,235]; if((x+y)%7===0&&x>0) return [255,255,255,110]; return [190,226,236,40]; },
+  tubeglass:()=>[215,238,244,70],
+  glasswall:()=>[215,238,244,115],
+  water:(x,y,w,h,r)=>[...hex(r()<.3?'#2f5fc4':'#3f76e4'),205],
+  crystal:(x,y,w,h,r)=>[...hex(r()<.4?'#dff3f8':'#ffffff'),255],
+  lens:(x,y,w,h,r)=>{ if(w<3||h<3) return [205,234,240,170]; if(x===0||y===0||x===w-1||y===h-1) return [215,238,244,120]; const s=x+y; if(s>=2&&s<=3) return [255,255,255,170]; if(s===5) return [255,255,255,90]; if(x-y===w-4) return [255,255,255,60]; return [200,230,240,38]; },
+  fab_o:(x,y,w,h,r)=>[...hex(r()<.25?'#dc7414':'#f08a24'),255],
+  fab_w:(x,y,w,h,r)=>[...hex(r()<.25?'#dedede':'#f4f4f4'),255],
+  grass_top:(x,y,w,h,r)=>[...hex(pick(r,['#5d9b39','#6aac42','#57923a','#64a33e'])),255],
+  grass_side:(x,y,w,h,r)=>{ const g = (h-1-y) < 3 + ((x*7)%3===0?1:0); return [...hex(g?pick(r,['#5d9b39','#6aac42']):pick(r,['#866043','#9b7653','#6f4f36','#7d5a3e'])),255]; },
+  dirt:(x,y,w,h,r)=>[...hex(pick(r,['#866043','#9b7653','#6f4f36'])),255],
+  dial:(x,y,w,h,r)=>{ /* 10x10, один тексель на пиксель блока, как у компаса и часов */
+    const M=["..dddddd..",".dyyuuppd.","dyyyuupppd","dyywwwwppd","dwwwwwwwwd","dwwwwwwwwd","dwnwwwwnwd","dwwwwwwwwd",".dwwnnwwd.","..dddddd.."];
+    const C={d:'#4a2f22',y:'#4fd6d6',u:'#3f6fd8',p:'#8e4fd0',w:'#f3efe3',n:'#a39680'};
+    const ch=(M[y]||'')[x]||'.';
+    return ch==='.' ? P.copper(x,y,w,h,r) : [...hex(C[ch]),255];
+  },
+  cold:(x,y,w,h,r)=>[...hex(r()<.3?'#5aa2d6':'#6fb6e6'),255],
+  lensflat:()=>[200,230,240,42],
+  glint:()=>[255,255,255,160],
+};
+const TRANSP = new Set(['glass','water','lens','lensflat','glint','tubeglass','glasswall']);
+function makeCanvas(pat, w, h, seed){
+  const c=document.createElement('canvas'); c.width=w; c.height=h;
+  const g=c.getContext('2d'), img=g.createImageData(w,h), r=rng(seed);
+  for(let y=0;y<h;y++) for(let x=0;x<w;x++){ const col=P[pat](x,y,w,h,r), i=(y*w+x)*4; img.data[i]=col[0]; img.data[i+1]=col[1]; img.data[i+2]=col[2]; img.data[i+3]=col[3]; }
+  g.putImageData(img,0,0); return c;
+}
+const SHADE=[0.62,0.62,1,0.5,0.82,0.82];
+let matCache=new Map();
+function getMat(pat, fw, fh, shade){
+  let tw=Math.max(1,Math.round(fw)), th=Math.max(1,Math.round(fh));
+  if(pat==='dial'){ tw=10; th=10; }
+  const key=pat+'|'+(pat==='copper'||pat==='dial'?stage:'')+'|'+tw+'x'+th+'|'+shade;
+  if(matCache.has(key)) return matCache.get(key);
+  const tex=new THREE.CanvasTexture(makeCanvas(pat,tw,th,(tw*31+th*17+pat.length*101)|0));
+  tex.magFilter=THREE.NearestFilter; tex.minFilter=THREE.NearestMipmapLinearFilter; tex.generateMipmaps=true;
+  const t=TRANSP.has(pat);
+  const m=new THREE.MeshBasicMaterial({map:tex, color:new THREE.Color(shade,shade,shade), transparent:t, depthWrite:!t});
+  matCache.set(key,m); return m;
+}
+/* x,y,z в пикселях блока (0..16). local=true: без сдвига на центр блока */
+function box(parent, x0,y0,z0,x1,y1,z1, mat, local){
+  const w=x1-x0,h=y1-y0,d=z1-z0;
+  const geo=new THREE.BoxGeometry(w/16,h/16,d/16);
+  const dims=[[d,h],[d,h],[w,d],[w,d],[w,h],[w,h]], names=['px','nx','py','ny','pz','nz'];
+  const mats=dims.map((fd,i)=>{ const p= typeof mat==='string'?mat:(mat[names[i]]||mat.side); return getMat(p,fd[0],fd[1],SHADE[i]); });
+  const m=new THREE.Mesh(geo,mats);
+  const o=local?0:8;
+  m.position.set(((x0+x1)/2-o)/16,((y0+y1)/2)/16,((z0+z1)/2-o)/16);
+  if(typeof mat==='string'&&TRANSP.has(mat)){
+    m.renderOrder=2;
+    if(INNER.has(mat)){ /* изнанка стекла: чуть меньше, чтобы не совпадать по плоскости с соседними деталями */
+      const e=0.1, ig=new THREE.BoxGeometry(Math.max(0.01,w-2*e)/16,Math.max(0.01,h-2*e)/16,Math.max(0.01,d-2*e)/16);
+      const im=new THREE.Mesh(ig, mats.map(innerMat)); im.position.copy(m.position); im.renderOrder=1; parent.add(im);
+    }
+  }
+  parent.add(m); return m;
+}
+const INNER=new Set(['glass']), innerCache=new Map();
+function innerMat(mt){ if(!innerCache.has(mt.uuid)){ const c=mt.clone(); c.side=THREE.BackSide; innerCache.set(mt.uuid,c); } return innerCache.get(mt.uuid); }
+const pivot=(parent,x,y,z)=>{ const g=new THREE.Group(); g.position.set((x-8)/16,y/16,(z-8)/16); parent.add(g); return g; };
+
+/* ---------- состояние мира ---------- */
+const S={weather:'clear', target:'clear', changeAt:0, windDir:0.9, windStr:0.22, windD:0.22, temp:0.62, rain:0.12, needle:NEEDLE.clear, t:0};
+const WIND={clear:0.22, rain:0.6, storm:0.95}, TEMP={clear:0.62, rain:0.5, storm:0.44};
+
+/* ---------- модели ---------- */
+const MODELS={
+  barometer(){
+    const g=new THREE.Group();
+    box(g,4,2,0,12,14,2.3,'copper'); box(g,3,3,0,13,13,2.3,'copper'); box(g,2,4,0,14,12,2.3,'copper');
+    box(g,7,14,0.5,9,15,1.5,'copper');
+    box(g,3,3,2.3,13,13,2.4,{pz:'dial', side:'copper'});
+    const pv=pivot(g,8,8,2.45);
+    box(pv,-0.5,-1.5,0,0.5,3,0.5,'dark',true);
+    box(pv,-0.5,2,0.05,0.5,4,0.55,'red',true);
+    box(g,7.5,7.5,2.4,8.5,8.5,3.05,'copper');
+    const GL=[[5,11,12,13],[4,12,11,12],[3,13,5,11],[4,12,4,5],[5,11,3,4]], gt=0.15;
+    GL.forEach(([x0,x1,y0,y1])=>box(g,x0,y0,3.1,x1,y1,3.35,'lensflat'));
+    /* стенки стекла по контуру восьмиугольника, от корпуса до лицевого стекла */
+    GL.forEach(([x0,x1,y0,y1],i)=>{
+      box(g,x0,y0,2.3,x0+gt,y1,3.35,'glasswall'); box(g,x1-gt,y0,2.3,x1,y1,3.35,'glasswall');
+      const edge=(n,yy)=>{ if(!n){ box(g,x0,yy,2.3,x1,yy+gt,3.35,'glasswall'); return; }
+        if(n[0]>x0) box(g,x0,yy,2.3,n[0],yy+gt,3.35,'glasswall'); if(n[1]<x1) box(g,n[1],yy,2.3,x1,yy+gt,3.35,'glasswall'); };
+      edge(GL[i-1],y1-gt); edge(GL[i+1],y0);
+    });
+    [[5,10,6,11],[6,11,7,12],[4,9,5,10]].forEach(([x0,y0,x1,y1])=>box(g,x0,y0,3.35,x1,y1,3.4,'glint'));
+    return {g, update(){ pv.rotation.z=S.needle; }};
+  },
+  stormglass(){
+    const g=new THREE.Group();
+    box(g,4,0,4,12,2,12,'oak');
+    box(g,3.6,1.6,3.6,12.4,2.4,12.4,'copper');
+    box(g,5,2,5,11,14,11,'glass');
+    box(g,4.5,14,4.5,11.5,15.2,11.5,'copper');
+    box(g,7,15.2,7,9,16,9,'copper');
+    const liqMat=new THREE.MeshBasicMaterial({color:0xe4f3f7, transparent:true, opacity:0.1, depthWrite:false});
+    const liq=new THREE.Mesh(new THREE.BoxGeometry(5.6/16,11.6/16,5.6/16), liqMat);
+    liq.position.set(0,8/16,0); liq.renderOrder=1; g.add(liq);
+    const r=rng(42), C=8;
+    const mk=(p,x0,y0,z0,x1,y1,z1)=>box(p,x0,y0,z0,x1,y1,z1,'crystal',true);
+    /* осадок на дне */
+    const settled=[];
+    for(let i=0;i<7;i++){ const s=0.6+r()*0.7, p=pivot(g,5.7+s/2+r()*(4.6-s),2.05,5.7+s/2+r()*(4.6-s)); mk(p,-s/2,0,-s/2,s/2,s*(0.6+r()*0.6),s/2); p.rotation.y=r()*Math.PI; p.scale.setScalar(1); settled.push(p); }
+    /* взвесь */
+    const specks=[];
+    for(let i=0;i<26;i++){ const s=0.28+r()*0.3, p=pivot(g,C,3,C); mk(p,-s/2,-s/2,-s/2,s/2,s/2,s/2); p.scale.setScalar(0.001);
+      specks.push({p, a:r()*Math.PI*2, rad:0.4+r()*2.1, y:2.8+r()*10.6, w:(0.4+r()*0.6)*(r()<.5?-1:1), ph:r()*6, cur:0}); }
+    /* ветвистые кристаллы: со дна растут вверх, с крышки свисают вниз */
+    const ferns=[];
+    const fern=(x,z,up,h)=>{
+      const p=pivot(g,x,up?2.05:13.9,z); if(!up) p.rotation.x=Math.PI;
+      const n=Math.max(2,Math.round(h/1.15));
+      for(let k=0;k<n;k++){ const w=0.62-k*0.07, y=k*1.15; mk(p,-w/2,y,-w/2,w/2,y+1.15,w/2);
+        if(k%2===1){ const bl=1.0-k*0.08, yb=y+0.45; mk(p,w/2,yb,-0.15,w/2+bl,yb+0.3,0.15); mk(p,-w/2-bl,yb,-0.15,-w/2,yb+0.3,0.15); } }
+      p.rotation.y=r()*Math.PI; p.scale.set(0.3,0.001,0.3); ferns.push({p,up});
+    };
+    fern(6.6,6.8,true,6.5); fern(9.3,7.2,true,5.2); fern(7.4,9.4,true,7.4); fern(9.0,9.2,true,4.4);
+    fern(7.0,7.6,false,3.6); fern(9.0,8.6,false,2.6); fern(7.8,9.4,false,3.0);
+    const TG={clear:{settled:1,specks:0,ferns:0,liquid:0.1}, rain:{settled:0.6,specks:1,ferns:0.22,liquid:0.42}, storm:{settled:0.35,specks:0.8,ferns:1,liquid:0.26}};
+    return {g, update(dt){
+      const k=S.target, T=TG[k], sp=Math.min(1,dt*0.9);
+      settled.forEach((p,i)=>{ const tg=T.settled*(0.93+0.07*Math.sin(S.t*1.3+i*1.7)); p.scale.setScalar(Math.max(0.001,p.scale.x+(tg-p.scale.x)*sp)); });
+      const swirl=k==='storm'?1.6:k==='rain'?0.8:0.35, vy=k==='clear'?0.35:k==='rain'?-0.25:0;
+      specks.forEach((o,i)=>{
+        const vis=k==='clear'?(i<5?0.8:0):T.specks; o.cur+=(vis-o.cur)*sp;
+        o.a+=dt*o.w*swirl; o.y+=dt*(vy+(k==='storm'?0.25*Math.sin(S.t*0.8+o.ph):0));
+        if(o.y>13.4) o.y=2.8; if(o.y<2.8) o.y=13.4;
+        const edge=Math.max(0,Math.min(1,(o.y-2.8)/1.2,(13.4-o.y)/1.2));
+        o.p.position.set((C+Math.cos(o.a)*o.rad-8)/16,(o.y+Math.sin(S.t*1.7+o.ph)*0.25)/16,(C+Math.sin(o.a)*o.rad-8)/16);
+        o.p.rotation.y+=dt*o.w; o.p.scale.setScalar(Math.max(0.001,o.cur*edge*(0.8+0.2*Math.sin(S.t*3+o.ph))));
+      });
+      ferns.forEach(f=>{ const tg=f.up?T.ferns:(k==='storm'?1:0), c=f.p.scale.y, rate=tg>c?0.35:0.8;
+        const n=Math.max(0.001,c+(tg-c)*Math.min(1,dt*rate)); f.p.scale.set(Math.min(1,0.3+n),n,Math.min(1,0.3+n)); });
+      liqMat.opacity+=(T.liquid-liqMat.opacity)*sp;
+    }};
+  },
+  vane(){
+    const g=new THREE.Group();
+    box(g,6,0,6,10,1,10,'iron'); box(g,7.5,1,7.5,8.5,15,8.5,'iron');
+    box(g,7.75,9,2,8.25,9.5,14,'iron'); box(g,2,9,7.75,14,9.5,8.25,'iron');
+    [[8,2.5],[8,13.5],[2.5,8],[13.5,8]].forEach(([x,z],i)=>box(g,x-0.6,9.5,z-0.6,x+0.6,10.7,z+0.6, i===0?'red':'copper'));
+    const pv=pivot(g,8,15.5,8);
+    box(pv,-6,-0.25,-0.25,5,0.25,0.25,'copper',true);
+    box(pv,5,-0.5,-1.5,6,0.5,1.5,'copper',true); box(pv,6,-0.5,-1,7,0.5,1,'copper',true); box(pv,7,-0.5,-0.5,8,0.5,0.5,'copper',true);
+    box(pv,-6.5,-1.8,-0.15,-3,1.8,0.15,'copper',true);
+    return {g, update(){ pv.rotation.y=S.windDir + (S.weather==='storm'?Math.sin(S.t*7)*0.08:Math.sin(S.t*2)*0.02); }};
+  },
+  anemometer(){
+    const g=new THREE.Group();
+    box(g,6,0,6,10,1,10,'iron'); box(g,7.25,1,7.25,8.75,13,8.75,'iron');
+    const hub=pivot(g,8,13.2,8);
+    box(hub,-1,0,-1,1,1.4,1,'copper',true);
+    for(let k=0;k<3;k++){
+      const arm=new THREE.Group(); arm.rotation.y=k*Math.PI*2/3; hub.add(arm);
+      box(arm,0.8,0.5,-0.2,5.2,0.9,0.2,'iron',true);
+      box(arm,4.6,-0.4,-0.2,7,1.8,2.2,'copper',true);
+    }
+    return {g, update(dt){ hub.rotation.y += dt*(0.6+S.windD*11); }};
+  },
+  gauge(){
+    const g=new THREE.Group();
+    const ring=(o0,o1,y0,y1,t,m)=>{ box(g,o0,y0,o0,o1,y1,o0+t,m); box(g,o0,y0,o1-t,o1,y1,o1,m); box(g,o0,y0,o0+t,o0+t,y1,o1-t,m); box(g,o1-t,y0,o0+t,o1,y1,o1-t,m); };
+    box(g,4,0,4,12,2,12,'oak');
+    box(g,3.6,1.6,3.6,12.4,2.4,12.4,'copper');
+    box(g,5.5,2.4,5.5,10.5,12,10.5,'glass');
+    [[5,5],[10.4,5],[5,10.4],[10.4,10.4]].forEach(([x,z])=>box(g,x,2.4,z,x+0.6,12,z+0.6,'copper'));
+    ring(5,11,7,7.5,0.5,'copper');
+    ring(5,11,12,13,0.8,'copper');
+    ring(4.5,11.5,13,14,0.8,'copper');
+    ring(4,12,14,14.8,0.8,'copper');
+    box(g,5.8,12.1,5.8,10.2,12.4,10.2,'dark');
+    [[4,true],[5.5,false],[8.5,false],[10,true]].forEach(([y,l])=>box(g,6,y,10.5,l?7.4:6.8,y+0.6,10.6,'dark'));
+    const w=box(g,5.8,2.5,5.8,10.2,11.8,10.2,'water');
+    const bob=new THREE.Group(); g.add(bob);
+    box(bob,-0.6,0,-0.6,0.6,0.8,0.6,'red',true); box(bob,-0.6,0.8,-0.6,0.6,1.4,0.6,'fab_w',true);
+    return {g, update(dt){ const l=Math.max(0.02,S.rain); w.scale.y=l; w.position.y=(2.5+9.3*l/2)/16;
+      bob.position.set(0,(2.5+9.3*l-0.5+Math.sin(S.t*2.2)*0.15)/16,0); bob.rotation.y+=dt*0.3; }};
+  },
+  thermo(){
+    const g=new THREE.Group();
+    box(g,5,1.5,0,11,14.5,1,'copper');
+    box(g,4.5,14,0,11.5,15.5,1.5,'copper'); box(g,7.25,15.5,0.3,8.75,16,1.2,'copper');
+    box(g,4.5,0.5,0,11.5,1.5,1.5,'copper');
+    box(g,6.5,1.5,1,9.5,4.5,1.4,'copper');
+    box(g,7,2,1.4,9,4,2.3,'red');
+    box(g,7.5,4,1,8.5,13.5,1.8,'tubeglass');
+    [[5,true],[7,false],[9,true],[11,false],[13,true]].forEach(([y,l])=>box(g,l?5.6:6.2,y,1,7.2,y+0.7,1.2,'dark'));
+    box(g,9,12.6,1,10,13.6,1.2,'fab_o'); box(g,9,4.6,1,10,5.6,1.2,'cold');
+    const col=box(g,7.7,4,1.15,8.3,13.3,1.6,'red');
+    return {g, update(){ const l=Math.max(0.05,S.temp); col.scale.y=l; col.position.y=(4+9.3*l/2)/16; }};
+  },
+  sock(){
+    const g=new THREE.Group();
+    box(g,6.5,0,6.5,9.5,1,9.5,'iron'); box(g,7.5,1,7.5,8.5,15.5,8.5,'iron');
+    const pv=pivot(g,8,14,8);
+    box(pv,0.4,-1.6,-1.6,0.9,1.6,1.6,'iron',true);
+    let parent=pv, segs=[];
+    const sizes=[3,2.6,2.2,1.8];
+    sizes.forEach((s,i)=>{
+      const sg=new THREE.Group(); sg.position.x=(i===0?0.9:2.5)/16; parent.add(sg);
+      box(sg,0,-s/2,-s/2,2.5,s/2,s/2,i%2?'fab_w':'fab_o',true);
+      segs.push(sg); parent=sg;
+    });
+    let ph=0, amp=0.01, droop=-0.33;
+    return {g, update(dt){
+      pv.rotation.y=S.windDir+Math.PI;
+      ph += dt*(2.2+S.windStr*3.5);
+      amp += (0.05*S.windStr-amp)*Math.min(1,dt*1.5);
+      droop += (-(1-S.windStr)*0.42-droop)*Math.min(1,dt*1.2);
+      segs.forEach((sg,i)=>{ sg.rotation.z = droop + Math.sin(ph-i*0.8)*amp; sg.rotation.y = Math.sin(ph*0.7-i*0.9)*amp*0.8; });
+    }};
+  },
+};
+function fullBlock(parent, mat){ return box(parent,0,0,0,16,16,16,mat); }
+const GRASS={py:'grass_top', ny:'dirt', side:'grass_side'}, LOG={py:'logtop', ny:'logtop', side:'log'};
+
+const INFO={
+  station:{name:'Метеостанция', text:'Все приборы на одной площадке. Переключите погоду и посмотрите, как они реагируют.'},
+  barometer:{name:'Барометр', text:'Круглый медный корпус со стеклом по форме циферблата, вешается на стену за петельку. Стрелка заранее уходит к будущей погоде: голубой сектор ясно, синий дождь, фиолетовый гроза. Медь со временем окисляется, и прогноз становится короче; воск останавливает старение.'},
+  stormglass:{name:'Штормовое стекло', text:'Декоративный предсказатель на дубовой подставке с медной оправой. В ясную погоду кристаллы спокойно лежат на дне и изредка поднимаются искорки. Перед дождём жидкость мутнеет и в ней кружится взвесь. Перед грозой со дна и с крышки медленно вырастают ветвистые кристаллы.'},
+  vane:{name:'Флюгер', text:'Медная стрелка поворачивается навстречу ветру, под ней крест сторон света, север отмечен красным. Компаратор выдаёт направление по 16 румбам.'},
+  anemometer:{name:'Анемометр', text:'Три медные чашки на железной стойке. Скорость вращения и сигнал зависят от силы ветра.'},
+  gauge:{name:'Дождемер', text:'Стеклянный цилиндр в медной оправе на дубовой подставке, сверху медная воронка. Внутри плавает красно-белый поплавок, по нему уровень видно издалека. Наполняется в дождь, в ясную погоду медленно испаряется.'},
+  thermo:{name:'Термометр', text:'Медная планка с накладками и петлёй для подвеса, крупная колба и метки тепла и холода. Показывает температуру биома; в дождь и грозу столбик немного опускается.'},
+  sock:{name:'Ветроуказатель', text:'Полосатый рукав на шесте. Вытягивается и треплется при сильном ветре, обвисает в штиль.'},
+};
+const ORDER=['station','barometer','stormglass','vane','anemometer','gauge','thermo','sock'];
+
+/* ---------- three.js ---------- */
+const stageEl=document.getElementById('stage');
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+stageEl.prepend(renderer.domElement);
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(40,4/3,0.05,100);
+const controls=new THREE.OrbitControls(camera,renderer.domElement);
+controls.enableDamping=true; controls.dampingFactor=0.08; controls.minDistance=1.2; controls.maxDistance=14;
+const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+controls.autoRotate=!reduce; controls.autoRotateSpeed=0.7;
+controls.addEventListener('start',()=>{controls.autoRotate=false;});
+let root=null, live=[], view='station';
+
+function place(parent, name, cx, cy, cz, rotY){
+  const m=MODELS[name](); m.g.position.set(cx,cy,cz); if(rotY) m.g.rotation.y=rotY; parent.add(m.g); live.push(m); return m;
+}
+function build(){
+  if(root){ scene.remove(root); }
+  matCache.forEach((m,k)=>{ if(k.startsWith('copper')||k.startsWith('dial')){ m.map.dispose(); m.dispose(); matCache.delete(k);} });
+  root=new THREE.Group(); scene.add(root); live=[];
+  const ground=(x,z)=>{ const c=new THREE.Group(); c.position.set(x,-1,z); root.add(c); fullBlock(c,GRASS); };
+  if(view==='station'){
+    for(let x=-2;x<=2;x++) for(let z=-1;z<=1;z++) ground(x,z);
+    const lg=new THREE.Group(); lg.position.set(-1,0,0); root.add(lg); fullBlock(lg,LOG);
+    const lg2=new THREE.Group(); lg2.position.set(0,0,-1); root.add(lg2); fullBlock(lg2,LOG);
+    const pl=new THREE.Group(); pl.position.set(1,0,0); root.add(pl); fullBlock(pl,'oak');
+    place(root,'anemometer',-2,0,-1);
+    place(root,'vane',0,1,-1);
+    place(root,'sock',2,0,-1);
+    place(root,'barometer',-1,0,1);
+    place(root,'thermo',-2,0,0,-Math.PI/2);
+    place(root,'stormglass',1,1,0);
+    place(root,'gauge',2,0,1);
+    controls.target.set(0,0.45,0);
+  } else {
+    ground(0,0);
+    if(view==='barometer'||view==='thermo'){
+      const lg=new THREE.Group(); lg.position.set(0,0,-1); root.add(lg); fullBlock(lg,LOG);
+      const c=new THREE.Group(); c.position.set(0,-1,-1); root.add(c); fullBlock(c,GRASS);
+      place(root,view,0,0,0);
+    } else place(root,view,0,0,0);
+    controls.target.set(0,0.5,-0.15);
+  }
+  rainSys.visible=false; root.add(rainSys);
+}
+function resetCamera(){
+  if(view==='station') camera.position.set(4.6,3.3,5.6);
+  else camera.position.set(1.55,1.25,2.05);
+  controls.autoRotate=!reduce;
+}
+
+/* дождь */
+const RN=420, rainGeo=new THREE.BufferGeometry(), rainPos=new Float32Array(RN*6), rainSeed=rng(5);
+const drops=[]; for(let i=0;i<RN;i++) drops.push({x:rainSeed()*7-3.5, y:rainSeed()*6, z:rainSeed()*5-2.5, v:4+rainSeed()*2});
+rainGeo.setAttribute('position',new THREE.BufferAttribute(rainPos,3));
+const rainSys=new THREE.LineSegments(rainGeo,new THREE.LineBasicMaterial({color:0x9db7e0, transparent:true, opacity:0.75}));
+rainSys.frustumCulled=false;
+
+const SKY={clear:new THREE.Color('#8fbfe6'), rain:new THREE.Color('#77879a'), storm:new THREE.Color('#454c5a')};
+scene.background=SKY.clear.clone();
+
+function resize(){
+  const w=stageEl.clientWidth, h=stageEl.clientHeight; if(!w||!h) return;
+  renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(stageEl);
+
+/* ---------- UI ---------- */
+const pickEl=document.getElementById('pick');
+ORDER.forEach(k=>{ const b=document.createElement('button'); b.className='chip'; b.id='pick-'+k; b.textContent=INFO[k].name; b.setAttribute('aria-pressed',k===view); b.onclick=()=>select(k); pickEl.appendChild(b); });
+function select(k){
+  view=k; [...pickEl.children].forEach(b=>b.setAttribute('aria-pressed',b.id==='pick-'+k));
+  document.querySelector('#desc h3').textContent=INFO[k].name; document.querySelector('#desc p').textContent=INFO[k].text;
+  document.getElementById('hud').textContent=INFO[k].name;
+  build(); resetCamera();
+}
+document.querySelectorAll('#wx .chip').forEach(b=>b.onclick=()=>setWeather(b.dataset.w));
+function setWeather(w){
+  if(w===S.target) return;
+  S.target=w; S.changeAt=S.t+COPPER[stage].lead;
+  document.querySelectorAll('#wx .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===w));
+}
+/* swatches стадий меди */
+const ICONS={
+  barometer:[".......bb.......","....dddddddd....","...dbbbbbbbbd...","..dbbddddddbbd..","..dbdyyuuppdbd..","..dbdygwwwpdbd..","..dbdwwkwwwdbd..","..dbdwwkwwwdbd..","..dbdwwkwwwdbd..","..dbdwwwwwwdbd..","..dbbdwwwwdbbd..","..dbbbddddbbbd..","...dbbbbbbbbd...","....dddddddd....","................","................"],
+  stormglass:["....dbbbbbbd....",".....GggggG.....",".....GgggWG.....",".....GgWggG.....",".....GggggG.....",".....GgWggG.....",".....GggWgG.....",".....GWgggG.....",".....GgWWgG.....",".....GWWgWG.....",".....GWWWWG.....",".....GWWWWG.....","...qooooooooq...","...qOOOOOOOOq...","...qqqqqqqqqq...","................"],
+  vane:["................",".cb.........b...","cbaaaaaaaaaabbb.",".cb.....i...b...","........i.......","........i.......","...JJJJJiJJJJJ..","...J....i....J..","........i.......","........i.......","........i.......","........i.......","........i.......","......JJJJJ.....","......JIIIJ.....","................"],
+  anemometer:["................",".bb..........bb.","bccb........bccb","bccbiiiiiiiibccb",".bb....JJ....bb.",".......ii.......",".......iI.......",".......iI.......",".......iI.......",".......iI.......",".......iI.......",".......iI.......",".......iI.......",".....JJJJJJ.....",".....JIIIIJ.....","................"],
+  gauge:["...dbbbbbbbbd...","....dbbbbbbd....",".....dkkkkd.....",".....cggggc.....",".....cgJggc.....",".....cggggc.....",".....cgJggc.....",".....clrrlc.....",".....cllllc.....",".....clJllc.....",".....cllllc.....",".....cLLLLc.....","....bbbbbbbb....","....qooooooq....","....qqqqqqqq....","................"],
+  thermo:[".......bb.......",".....dbbbbd.....",".....aagGfa.....",".....akgGaa.....",".....aagGaa.....",".....akrraa.....",".....aarraa.....",".....akrraa.....",".....aarraa.....",".....akrraa.....",".....aarrsa.....",".....abrrba.....",".....brrrrb.....",".....dbbbbd.....","................","................"],
+  sock:["................","..J.............","..Jfffhhhfff....","..Jfffhhhfffhh..","..Jfffhhhfffhhf.","..J.ffhhhfffhhf.","..J....hhfffhh..","..J.........h...","..J.............","..J.............","..J.............","..J.............","..J.............","..J.............",".JJJ............","................"],
+};
+const BASEPAL={w:'#f3efe3',k:'#2a2a2a',y:'#4fd6d6',u:'#3f6fd8',p:'#8e4fd0',r:'#d43c3c',g:'#d4ecf1',G:'#8fbccb',W:'#ffffff',o:'#b8945f',O:'#8a6a3c',q:'#5e4626',i:'#d8d8d8',I:'#a0a0a0',J:'#6b6b6b',l:'#3f76e4',L:'#2c55b0',f:'#f08a24',h:'#f4f4f4',s:'#6fb6e6'};
+function drawIcon(canvas, rows, st){
+  const c=COPPER[st===undefined?stage:st], pal=Object.assign({},BASEPAL,{a:c.a,b:c.b,c:c.c,d:c.d});
+  canvas.width=16; canvas.height=16; const g=canvas.getContext('2d'); g.clearRect(0,0,16,16);
+  rows.forEach((row,y)=>{ for(let x=0;x<16;x++){ const ch=(row[x]||'.'); if(ch==='.'||!pal[ch]) continue; g.fillStyle=pal[ch]; g.fillRect(x,y,1,1);} });
+}
+const stagesPick=document.getElementById('stagesPick');
+COPPER.forEach((c,i)=>{
+  const b=document.createElement('button'); b.className='sw'; b.id='stage-'+i; b.setAttribute('aria-pressed',i===0);
+  const cv=document.createElement('canvas'); drawIcon(cv,ICONS.barometer,i); b.appendChild(cv);
+  const s=document.createElement('span'); s.textContent=c.name; b.appendChild(s);
+  b.onclick=()=>{ stage=i; [...stagesPick.children].forEach((x,j)=>x.setAttribute('aria-pressed',j===i)); build(); };
+  stagesPick.appendChild(b);
+});
+/* показания */
+const RO=[['barometer','Барометр'],['vane','Флюгер'],['anemometer','Анемометр'],['gauge','Дождемер'],['thermo','Термометр']];
+const roEl=document.getElementById('readouts'), roRefs={};
+RO.forEach(([k,n])=>{
+  const row=document.createElement('div'); row.className='row';
+  row.innerHTML=`<span>${n}</span><span class="bar">${'<i></i>'.repeat(15)}</span><span class="v">0</span>`;
+  roEl.appendChild(row); roRefs[k]={bars:row.querySelectorAll('i'), v:row.querySelector('.v')};
+  if(k==='vane'){ const nt=document.createElement('span'); nt.className='note'; nt.id='vaneNote'; row.appendChild(nt); }
+});
+function setRO(k,val){ const r=roRefs[k]; val=Math.max(0,Math.min(15,Math.round(val))); r.v.textContent=val; r.bars.forEach((b,i)=>b.classList.toggle('on',i<val)); }
+const RUMB=['С','ССВ','СВ','ВСВ','В','ВЮВ','ЮВ','ЮЮВ','Ю','ЮЮЗ','ЮЗ','ЗЮЗ','З','ЗСЗ','СЗ','ССЗ'];
+
+/* лист текстур */
+const iconsEl=document.getElementById('icons');
+[['barometer','Барометр'],['stormglass','Штормовое стекло'],['vane','Флюгер'],['anemometer','Анемометр'],['gauge','Дождемер'],['thermo','Термометр'],['sock','Ветроуказатель']].forEach(([k,n])=>{
+  const t=document.createElement('div'); t.className='tile'; const cv=document.createElement('canvas'); drawIcon(cv,ICONS[k],0);
+  t.appendChild(cv); t.insertAdjacentHTML('beforeend',`<span>${n}</span><small>item/${k}.png</small>`); iconsEl.appendChild(t);
+});
+const matsEl=document.getElementById('mats');
+const MATS=[['copper','Медь',0],['copper','Тронутая медь',1],['copper','Выветренная медь',2],['copper','Окисленная медь',3],['dial','Циферблат',0],['glass','Стекло',0],['iron','Железо',0],['oak','Дуб',0]];
+MATS.forEach(([p,n,st])=>{
+  const keep=stage; stage=st; const cv=makeCanvas(p,p==='dial'?10:16,p==='dial'?10:16,77); stage=keep;
+  const t=document.createElement('div'); t.className='tile'; cv.style.width='80px'; cv.style.height='80px';
+  t.appendChild(cv); t.insertAdjacentHTML('beforeend',`<span>${n}</span><small>материал</small>`); matsEl.appendChild(t);
+});
+
+/* схема барометра */
+(function chart(){
+  const X0=46,X1=630,Y0=230,Y1=70, mx=m=>X0+(X1-X0)*m/30, sy=s=>Y0-(Y0-Y1)*s/15;
+  const cols=['#c4643c','#a27e6a','#4e9f78','#3a9f8a'];
+  let s=`<svg viewBox="0 0 660 286" role="img" aria-label="Сигнал барометра растёт перед сменой погоды; чем свежее медь, тем раньше начинается рост">`;
+  s+=`<rect x="${X0}" y="22" width="${mx(20)-X0}" height="22" fill="#4fd6d6" opacity=".55"/><rect x="${mx(20)}" y="22" width="${X1-mx(20)}" height="22" fill="#3f6fd8" opacity=".6"/>`;
+  s+=`<text class="ttl" x="${X0+8}" y="37">Ясно</text><text class="ttl" x="${mx(20)+8}" y="37">Дождь</text>`;
+  [0,5,10,15].forEach(v=>{ s+=`<line x1="${X0}" x2="${X1}" y1="${sy(v)}" y2="${sy(v)}" stroke="currentColor" opacity=".12"/><text x="${X0-8}" y="${sy(v)+4}" text-anchor="end">${v}</text>`; });
+  [0,5,10,15,20,25,30].forEach(m=>{ s+=`<line x1="${mx(m)}" x2="${mx(m)}" y1="${Y0}" y2="${Y0+5}" stroke="currentColor" opacity=".4"/><text x="${mx(m)}" y="${Y0+19}" text-anchor="middle">${m}</text>`; });
+  s+=`<line x1="${mx(20)}" x2="${mx(20)}" y1="22" y2="${Y0}" stroke="currentColor" stroke-dasharray="3 4" opacity=".5"/>`;
+  COPPER.forEach((c,i)=>{ const st=20-c.horizon;
+    const pts=[[X0,sy(0)],[mx(st),sy(0)],[mx(st),sy(1)],[mx(20),sy(15)],[mx(20),sy(0)],[X1,sy(0)]].map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ');
+    s+=`<polyline points="${pts}" fill="none" stroke="${cols[i]}" stroke-width="2.5" stroke-linejoin="round"/>`;
+    s+=`<rect x="${mx(st)-3}" y="${sy(1)-3}" width="6" height="6" fill="${cols[i]}"/>`;
+  });
+  s+=`<text x="${(X0+X1)/2}" y="${Y0+40}" text-anchor="middle">минуты игрового времени</text>`;
+  s+=`<text x="14" y="${(Y0+Y1)/2}" transform="rotate(-90 14 ${(Y0+Y1)/2})" text-anchor="middle">сигнал</text>`;
+  s+=`</svg>`;
+  const el=document.getElementById('chart'); el.style.color='var(--muted)'; el.innerHTML=s;
+  const list=document.getElementById('stagesList');
+  COPPER.forEach((c,i)=>{
+    const d=document.createElement('div'); d.className='stg'; const cv=document.createElement('canvas'); drawIcon(cv,ICONS.barometer,i);
+    d.appendChild(cv); d.insertAdjacentHTML('beforeend',`<div><b style="color:${cols[i]}">${c.name} медь</b><span>Видит смену погоды за <span class="mono">${c.horizon}</span> мин</span></div>`); list.appendChild(d);
+  });
+  list.insertAdjacentHTML('beforeend','<p class="hint">Медь окисляется сама, как ванильные медные блоки. Соты делают прибор вощёным и останавливают старение, топор счищает патину.</p>');
+})();
+
+/* ---------- цикл ---------- */
+let last=performance.now(), flashT=0, lastStatus='';
+const flashEl=document.getElementById('flash'), statusEl=document.getElementById('status');
+function tick(now){
+  const dt=Math.min(0.05,(now-last)/1000); last=now; S.t+=dt;
+  if(S.target!==S.weather && S.t>=S.changeAt) S.weather=S.target;
+  const ns = S.target!==S.weather ? NEEDLE[S.target] : NEEDLE[S.weather];
+  S.needle += (ns-S.needle)*Math.min(1,dt*2.2);
+  S.windStr += (WIND[S.weather]-S.windStr)*Math.min(1,dt*0.8);
+  S.windD = Math.max(0,Math.min(1, S.windStr + 0.07*Math.sin(S.t*1.7) + 0.05*Math.sin(S.t*4.3)*(S.weather==='storm'?1.6:1)));
+  S.windDir += dt*(0.05*Math.sin(S.t*0.13) + (S.weather==='storm'?0.12*Math.sin(S.t*0.9):0));
+  S.temp += (TEMP[S.weather]-S.temp)*Math.min(1,dt*0.5);
+  S.rain = S.weather==='clear' ? Math.max(0,S.rain-dt*0.012) : Math.min(1,S.rain+dt*(S.weather==='storm'?0.07:0.04));
+  live.forEach(m=>m.update(dt));
+  /* небо и дождь */
+  scene.background.lerp(SKY[S.weather],Math.min(1,dt*1.5));
+  const raining=S.weather!=='clear';
+  rainSys.visible=raining;
+  if(raining){
+    const tx=-Math.cos(S.windDir)*S.windD*1.6, tz=Math.sin(S.windDir)*S.windD*1.6;
+    for(let i=0;i<RN;i++){ const d=drops[i]; d.y-=d.v*dt*(S.weather==='storm'?1.4:1); d.x+=tx*dt; d.z+=tz*dt;
+      if(d.y<0){ d.y=5+Math.random(); d.x=Math.random()*7-3.5; d.z=Math.random()*5-2.5; }
+      if(d.x>3.5)d.x-=7; if(d.x<-3.5)d.x+=7; if(d.z>2.5)d.z-=5; if(d.z<-2.5)d.z+=5;
+      const j=i*6; rainPos[j]=d.x; rainPos[j+1]=d.y; rainPos[j+2]=d.z; rainPos[j+3]=d.x+tx*0.06; rainPos[j+4]=d.y+0.28; rainPos[j+5]=d.z+tz*0.06; }
+    rainGeo.attributes.position.needsUpdate=true;
+  }
+  if(S.weather==='storm' && !reduce){ if(flashT<=0 && Math.random()<dt*0.35){ flashT=0.14; } }
+  if(flashT>0){ flashT-=dt; flashEl.style.opacity=flashT>0?0.55:0; }
+  /* показания */
+  const lead=COPPER[stage].lead, rem=Math.max(0,S.changeAt-S.t);
+  setRO('barometer', S.target!==S.weather ? 1+14*(1-rem/lead) : 0);
+  const bearing=((90 - S.windDir*180/Math.PI)%360+360)%360, ri=Math.round(bearing/22.5)%16;
+  setRO('vane', ri); document.getElementById('vaneNote').textContent=`Ветер с направления ${RUMB[ri]}, ${Math.round(bearing)}°`;
+  setRO('anemometer', S.windD*15); setRO('gauge', S.rain*15); setRO('thermo', S.temp*15);
+  let st;
+  if(S.target!==S.weather) st=`Сейчас <b>${WNAME[S.weather]}</b>. Барометр уже показывает: <b>${WNAME[S.target]}</b>. Смена через <span class="mono">${rem.toFixed(1)}</span> с.`;
+  else st=`Сейчас <b>${WNAME[S.weather]}</b>. ${S.weather==='clear'?'Нажмите «Дождь» или «Гроза»: барометр среагирует раньше, чем сменится погода.':'Попробуйте другую стадию меди: у окисленной прогноз почти не опережает погоду.'}`;
+  if(st!==lastStatus){ statusEl.innerHTML=st; lastStatus=st; }
+  controls.update(); renderer.render(scene,camera);
+  requestAnimationFrame(tick);
+}
+select('station'); resize(); requestAnimationFrame(tick);
+})();
+</script>
+
+</body>
+</html>

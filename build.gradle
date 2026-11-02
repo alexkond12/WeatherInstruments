@@ -1,0 +1,76 @@
+// =====================================================================================
+//  Weather Instruments — root build script
+//  Plugins are declared here (but not applied) so that every sub-project shares the
+//  same plugin versions. Per-project logic lives in build-logic/ (convention plugins)
+//  and in each sub-project's own build.gradle.
+// =====================================================================================
+
+plugins {
+    // Fabric: https://maven.fabricmc.net/net/fabricmc/fabric-loom/
+    id 'net.fabricmc.fabric-loom' version '1.19.3' apply false
+    // NeoForge (also used by 'common' in vanilla mode): https://projects.neoforged.net/neoforged/moddevgradle
+    id 'net.neoforged.moddev' version '2.0.148' apply false
+    // Forge: https://maven.minecraftforge.net/net/minecraftforge/gradle/
+    id 'net.minecraftforge.gradle' version '7.0.40' apply false
+}
+
+// Finished jars of every loader are copied here by each loader's `build` task.
+tasks.register('cleanDist', Delete) {
+    group = 'weather instruments'
+    description = 'Deletes the ./dist folder with the collected release jars.'
+    delete rootProject.layout.projectDirectory.dir('dist')
+}
+
+tasks.register('printTarget') {
+    group = 'weather instruments'
+    description = 'Prints the Minecraft version this build is configured for.'
+    def mc = minecraft_version
+    doLast { println "Weather Instruments is configured for Minecraft ${mc}" }
+}
+
+// ---- Build every Minecraft target ----------------------------------------------------
+// The Minecraft version is fixed when Gradle reads settings.gradle, so each target needs
+// its own Gradle invocation. buildAllTargets runs `gradlew build -Pmc_target=<v>` once per
+// file in versions/ (all loaders) and collects the jars in ./dist.
+def allTargets = file('versions').listFiles()
+        .findAll { it.name.endsWith('.properties') }
+        .collect { it.name - '.properties' }
+        .sort { a, b -> compareVersions(a, b) }
+def gradlew = file(System.getProperty('os.name').toLowerCase().contains('windows') ? 'gradlew.bat' : 'gradlew').absolutePath
+
+def targetBuilds = allTargets.collect { target ->
+    tasks.register("buildTarget_${target.replace('.', '_')}", Exec) {
+        group = 'weather instruments'
+        description = "Builds every loader for Minecraft ${target} in a separate Gradle run."
+        dependsOn('cleanDist')
+        workingDir = rootDir
+        commandLine(gradlew, 'build', "-Pmc_target=${target}", '-Pwi_loaders=fabric,neoforge,forge')
+    }
+}
+// Run the targets one after another, never in parallel.
+for (int i = 1; i < targetBuilds.size(); i++) {
+    def previous = targetBuilds[i - 1]
+    targetBuilds[i].configure { mustRunAfter(previous) }
+}
+
+tasks.register('buildAllTargets') {
+    group = 'weather instruments'
+    description = "Builds every loader for every Minecraft target (${allTargets.join(', ')}) into ./dist."
+    dependsOn(targetBuilds)
+    def dist = rootProject.layout.projectDirectory.dir('dist').asFile
+    doLast {
+        def jars = (dist.listFiles() ?: []).findAll { it.name.endsWith('.jar') && !it.name.contains('-sources') }*.name.sort()
+        println "dist/ contains ${jars.size()} jars:"
+        jars.each { println "  ${it}" }
+    }
+}
+
+/** Compares dotted version strings numerically, e.g. 26.1.2 < 26.2 < 26.3. */
+static int compareVersions(String a, String b) {
+    def pa = a.tokenize('.')*.toInteger(), pb = b.tokenize('.')*.toInteger()
+    for (int i = 0; i < Math.max(pa.size(), pb.size()); i++) {
+        int d = (i < pa.size() ? pa[i] : 0) <=> (i < pb.size() ? pb[i] : 0)
+        if (d != 0) return d
+    }
+    return 0
+}
