@@ -110,3 +110,28 @@ Create a world: *Creative*, *Superflat*.
 | G2 | Two glasses side by side | Each has its own crystal pattern, always the same after reloading. |
 | G3 | Breaks with a hand; glass sound | Drops itself. |
 | G4 | Client config `animations: false`, then `stormGlass.particleMultiplier: 0.5` | No movement, final state shown; fewer floating specks. |
+
+## Full checklist before a release (SPEC.md 14.2)
+
+On every loader and Minecraft version of the branch (at least one target for milestone M3):
+
+```mcfunction
+/give @s weatherinstruments:barometer
+/give @s weatherinstruments:storm_glass
+/give @s weatherinstruments:weather_vane
+/give @s weatherinstruments:anemometer
+/give @s weatherinstruments:rain_gauge
+/give @s weatherinstruments:thermometer
+/give @s weatherinstruments:wind_sock
+/give @s minecraft:comparator 8
+```
+
+- [ ] Every instrument can be placed and broken and drops itself; wall instruments (barometer, thermometer) only on walls and break with their support; floor instruments break without the block below.
+- [ ] The barometer forecast matches `/weatherinstruments forecast`; copper stages change the horizon (tooltip and forecast).
+- [ ] Honeycomb and axe on the barometer; the rain gauge fills in rain, dries up, works with buckets and bottles.
+- [ ] Under a roof the wind is 0 (anemometer stops, wind sock droops, vane stands still).
+- [ ] Comparators show the values of SPEC.md section 6.
+- [ ] Animations are smooth; no flickering glass (barometer, rain gauge, storm glass, thermometer tube), from close by and from far away.
+- [ ] Everything is translated: switch the language to Русский and 日本語 (names, tooltips, command output).
+- [ ] The weather station of the concept board (5 x 3 blocks) looks like `docs/gallery/review/m3/station_*.png`.
+- [ ] Optional: with Sodium / Iris (Fabric) the instruments and glass render correctly.

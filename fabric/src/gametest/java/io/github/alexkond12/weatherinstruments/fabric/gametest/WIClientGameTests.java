@@ -101,8 +101,40 @@ public final class WIClientGameTests implements FabricClientGameTest {
             }
             command(world, "weather clear");
             command(world, "setblock 0 " + Y + " 0 minecraft:air");
+
+            weatherStation(context, world);
         }
         checkClientLog();
+    }
+
+    /**
+     * The weather station of the concept board (5 x 3 blocks): all instruments together, in clear
+     * weather and, after 200 ticks, in a thunderstorm. Same layout and camera direction as the
+     * concept's station view (camera 4.6 / 3.3 / 5.6 blocks from the centre, looking at it).
+     */
+    private static void weatherStation(ClientGameTestContext context, TestSingleplayerContext world) {
+        String[] blocks = {
+                "-1 0 0 minecraft:oak_log", "0 0 -1 minecraft:oak_log", "1 0 0 minecraft:oak_planks",
+                "-2 0 -1 weatherinstruments:anemometer", "0 1 -1 weatherinstruments:weather_vane",
+                "2 0 -1 weatherinstruments:wind_sock", "-1 0 1 weatherinstruments:barometer[facing=south]",
+                "-2 0 0 weatherinstruments:thermometer[facing=west]", "1 1 0 weatherinstruments:storm_glass",
+                "2 0 1 weatherinstruments:rain_gauge[facing=south]"};
+        for (String block : blocks) {
+            String[] part = block.split(" ");
+            command(world, "setblock " + part[0] + " " + (Y + Integer.parseInt(part[1])) + " " + part[2] + " " + part[3]);
+        }
+        command(world, "data merge block 2 " + Y + " 1 {level:7,contents:\"water\"}");
+        // The concept camera has a 40 degree field of view, the game 70: move in by tan(20)/tan(35) ~ 0.52.
+        double k = 0.52;
+        double x = 0.5 + 4.6 * k, z = 0.5 + 5.6 * k, eye = Y + 0.45 + (3.3 - 0.45) * k;
+        float yaw = (float) Math.toDegrees(Math.atan2(4.6, -5.6));      // looking towards -x, -z
+        float pitch = (float) Math.toDegrees(Math.atan2(3.3 - 0.45, Math.hypot(4.6, 5.6)));
+        context.waitTicks(60);
+        shoot(context, world, "station_clear", x, eye, z, yaw, pitch);
+        command(world, "weather thunder");
+        context.waitTicks(200);
+        shoot(context, world, "station_storm", x, eye, z, yaw, pitch);
+        command(world, "weather clear");
     }
 
     /** A floor instrument at the scene centre: from the south (front) and at 45 degrees from above. */
