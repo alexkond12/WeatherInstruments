@@ -27,5 +27,7 @@
   "weatherinstruments.command.forecast.header": "Wetter in %s",
   "weatherinstruments.command.forecast.counters": "Regen-Timer: %1$s, Gewitter-Timer: %2$s, Klar-Timer: %3$s",
   "weatherinstruments.command.forecast.stage": "%1$s (%2$s): %3$s",
-  "weatherinstruments.command.forecast.disabled": "Der Wetterzyklus ist deaktiviert"
+  "weatherinstruments.command.forecast.disabled": "Der Wetterzyklus ist deaktiviert",
+  "block.weatherinstruments.thermometer": "Thermometer",
+  "tooltip.weatherinstruments.thermometer": "Zeigt die örtliche Temperatur"
 }

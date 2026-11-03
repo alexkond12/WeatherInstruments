@@ -27,5 +27,7 @@
   "weatherinstruments.command.forecast.header": "%s hava durumu",
   "weatherinstruments.command.forecast.counters": "Yağmur: %1$s, fırtına: %2$s, açık hava: %3$s",
   "weatherinstruments.command.forecast.stage": "%1$s (%2$s): %3$s",
-  "weatherinstruments.command.forecast.disabled": "Hava döngüsü devre dışı"
+  "weatherinstruments.command.forecast.disabled": "Hava döngüsü devre dışı",
+  "block.weatherinstruments.thermometer": "Termometre",
+  "tooltip.weatherinstruments.thermometer": "Bulunduğu yerin sıcaklığını gösterir"
 }

@@ -7,6 +7,7 @@ import io.github.alexkond12.weatherinstruments.platform.RegistrySink;
 import io.github.alexkond12.weatherinstruments.text.LangKeys;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -34,6 +35,14 @@ public final class WIItems {
                         () -> new Item.Properties().useBlockDescriptionPrefix()));
             }
         }
+        instrument(sink, "thermometer", WIBlocks.THERMOMETER);
+    }
+
+    /** A block item with the one-line tooltip {@code tooltip.weatherinstruments.<id>}. */
+    private static void instrument(RegistrySink sink, String id, Supplier<? extends Block> block) {
+        CREATIVE_ORDER.add(sink.item(id,
+                p -> new InstrumentBlockItem(block.get(), p, () -> List.of(Component.translatable(LangKeys.tooltip(id)))),
+                () -> new Item.Properties().useBlockDescriptionPrefix()));
     }
 
     /** "Shows upcoming weather changes" and "Sees N minutes ahead" for the stage's horizon. */

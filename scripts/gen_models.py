@@ -7,8 +7,10 @@ Run `python scripts/gen_models.py`. Do not edit the generated JSON by hand; chan
 
 Conventions (SPEC.md 5.0):
 - Geometry is written exactly as on the concept board: wall instruments face +Z (south) with their
-  back on z = 0. Block models are built facing north by mirroring z' = 16 - z; the block state turns
-  them with y = 0 / 90 / 180 / 270 for north / east / south / west.
+  back on z = 0. Block models are built facing north by turning them 180 degrees around the block
+  centre (x' = 16 - x, z' = 16 - z); the block state turns them with y = 0 / 90 / 180 / 270 for
+  north / east / south / west. A rotation, not a mirror image (as SPEC.md 5.0 suggests), keeps
+  asymmetric parts on the side where the concept has them, as seen from the front.
 - Copper, oak and iron use vanilla textures with UVs following the element coordinates.
 - Glass rules (SPEC.md 7.3): no translucent face lies in the plane of an opaque face or of another
   translucent face; such faces are left out.
@@ -23,6 +25,7 @@ STAGES = ["", "exposed_", "weathered_", "oxidized_"]
 COPPER_TEXTURES = ["minecraft:block/copper_block", "minecraft:block/exposed_copper",
                    "minecraft:block/weathered_copper", "minecraft:block/oxidized_copper"]
 FACES = ["north", "south", "west", "east", "up", "down"]
+MARKS = {"dark": (0, 0), "red": (4, 0), "white": (8, 0), "orange": (12, 0), "cold": (0, 4)}
 
 
 def write(rel, data):
@@ -42,16 +45,17 @@ def r(v):
 class Model:
     """Collects elements given in concept coordinates (south-facing) and writes a north-facing model."""
 
+    # Turning 180 degrees swaps the faces on both horizontal axes.
+    TURN = {"north": "south", "south": "north", "west": "east", "east": "west"}
+
     def __init__(self):
         self.elements = []
 
     def box(self, x0, y0, z0, x1, y1, z1, texture, faces=None, uv=None, cull_back=False):
         """faces: concept face names to draw (default all); uv: {face: [u0, v0, u1, v1]}."""
-        # Mirror z' = 16 - z: concept south becomes north and the other way round.
-        mirror = {"north": "south", "south": "north"}
         f = {}
         for face in (faces or FACES):
-            out = mirror.get(face, face)
+            out = self.TURN.get(face, face)
             entry = {"texture": texture if isinstance(texture, str) else texture.get(face, texture["side"])}
             if uv and face in uv:
                 entry["uv"] = uv[face]
@@ -60,10 +64,17 @@ class Model:
                 entry["cullface"] = "south"
             f[out] = entry
         self.elements.append({
-            "from": [r(x0), r(y0), r(16 - z1)],
-            "to": [r(x1), r(y1), r(16 - z0)],
+            "from": [r(16 - x1), r(y0), r(16 - z1)],
+            "to": [r(16 - x0), r(y1), r(16 - z0)],
             "faces": f,
         })
+
+    def mark(self, x0, y0, z0, x1, y1, z1, colour, faces=None):
+        """A box in one colour of marks.png (same swatches as client/render/Marks.java)."""
+        u, v = MARKS[colour]
+        region = [u, v, u + 4, v + 4]
+        drawn = faces or FACES
+        self.box(x0, y0, z0, x1, y1, z1, "#marks", faces=drawn, uv={face: region for face in drawn})
 
     def json(self, textures, particle):
         textures = dict(textures)
@@ -114,6 +125,38 @@ def barometer_model():
     return m
 
 
+# ---- Thermometer (SPEC.md 5.6) -----------------------------------------------------------------
+
+def thermometer_model():
+    m = Model()
+    m.box(5, 1.5, 0, 11, 14.5, 1, "#copper", cull_back=True)          # plank
+    m.box(4.5, 14, 0, 11.5, 15.5, 1.5, "#copper", cull_back=True)     # top plate
+    m.box(7.25, 15.5, 0.3, 8.75, 16, 1.2, "#copper")                  # loop
+    m.box(4.5, 0.5, 0, 11.5, 1.5, 1.5, "#copper", cull_back=True)     # bottom plate
+    m.box(6.5, 1.5, 1, 9.5, 4.5, 1.4, "#copper", faces=["south", "west", "east", "up", "down"])  # bulb rim
+    m.mark(7, 2, 1.4, 9, 4, 2.3, "red", faces=["south", "west", "east", "up", "down"])            # bulb
+    # Tube: clearer glass without a frame. Its back face lies on the plank and its bottom face on the
+    # bulb (SPEC.md 7.3 rule 4), so neither is drawn. The red column inside is the block entity renderer.
+    m.box(7.5, 4, 1, 8.5, 13.5, 1.8, "#tube", faces=["south", "west", "east", "up"])
+    front = ["south", "west", "east", "up", "down"]
+    for y, long in ((5, True), (7, False), (9, True), (11, False), (13, True)):
+        m.mark(5.6 if long else 6.2, y, 1, 7.2, y + 0.7, 1.2, "dark", faces=front)  # scale
+    m.mark(9, 12.6, 1, 10, 13.6, 1.2, "orange", faces=front)  # warm mark
+    m.mark(9, 4.6, 1, 10, 5.6, 1.2, "cold", faces=front)      # cold mark
+    return m
+
+
+def facing_variants(model):
+    return {"variants": {
+        "facing=%s" % facing: dict({"model": model}, **({"y": y} if y else {}))
+        for facing, y in (("north", 0), ("east", 90), ("south", 180), ("west", 270))}}
+
+
+def simple_item(block, icon):
+    write("models/item/%s.json" % block, {"parent": "minecraft:item/generated", "textures": {"layer0": NS + ":item/" + icon}})
+    write("items/%s.json" % block, {"model": {"type": "minecraft:model", "model": NS + ":item/" + block}})
+
+
 def main():
     template = barometer_model()
     write("models/block/barometer_template.json",
@@ -125,14 +168,17 @@ def main():
               {"parent": NS + ":block/barometer_template", "textures": {"copper": COPPER_TEXTURES[stage]}})
         for waxed in ("", "waxed_"):
             block = waxed + name
-            write("blockstates/%s.json" % block, {"variants": {
-                "facing=%s" % facing: dict({"model": NS + ":block/" + name}, **({"y": y} if y else {}))
-                for facing, y in (("north", 0), ("east", 90), ("south", 180), ("west", 270))}})
+            write("blockstates/%s.json" % block, facing_variants(NS + ":block/" + name))
             # Item: flat icon of its stage (SPEC.md 7.2), the waxed one uses the same icon.
-            write("models/item/%s.json" % block,
-                  {"parent": "minecraft:item/generated", "textures": {"layer0": NS + ":item/" + name}})
-            write("items/%s.json" % block, {"model": {"type": "minecraft:model", "model": NS + ":item/" + block}})
+            simple_item(block, name)
     print("barometer: %d elements" % len(template.elements))
+
+    thermometer = thermometer_model()
+    write("models/block/thermometer.json", thermometer.json(
+        {"copper": COPPER_TEXTURES[0], "marks": NS + ":block/marks", "tube": NS + ":block/thermometer_tube"}, "#copper"))
+    write("blockstates/thermometer.json", facing_variants(NS + ":block/thermometer"))
+    simple_item("thermometer", "thermometer")
+    print("thermometer: %d elements" % len(thermometer.elements))
 
 
 if __name__ == "__main__":

@@ -13,6 +13,8 @@ Writes (under assets/weatherinstruments/):
   textures/block/barometer_glass.png  octagon mask, ~16% fill, 3 glint pixels
   textures/block/glass_wall.png       glass walls, flat ~45%
   textures/block/marks.png            colour swatches 4x4 (see client/render/Marks.java)
+  textures/block/thermometer_tube.png thermometer tube, flat ~27%
+  textures/item/<instrument>.png      item icons of the other instruments
 
 The dial is transparent outside its shape instead of copying the copper of each stage: the body
 behind it shows through, so one texture serves all stages and resource packs keep working.
@@ -135,6 +137,8 @@ def main():
     write_png(os.path.join(block, "barometer_glass.png"), barometer_glass())
     write_png(os.path.join(block, "glass_wall.png"), flat("#d7eef4", 115))  # ~45%
     write_png(os.path.join(block, "marks.png"), marks())
+    write_png(os.path.join(block, "thermometer_tube.png"), flat("#d7eef4", 69))  # ~27%
+    write_png(os.path.join(assets, "textures", "item", "thermometer.png"), render(ICONS["thermometer"]))
 
 if __name__ == "__main__":
     main()

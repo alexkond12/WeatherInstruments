@@ -64,6 +64,11 @@ public final class LangKeys {
         return TEMP_PREFIX + word.id();
     }
 
+    /** One-line item tooltip of an instrument, e.g. {@code tooltip.weatherinstruments.thermometer}. */
+    public static String tooltip(String instrumentId) {
+        return "tooltip.weatherinstruments." + instrumentId;
+    }
+
     public static String barometer(int stage) {
         return BAROMETER_BY_STAGE[stage];
     }

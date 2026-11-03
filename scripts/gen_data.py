@@ -14,7 +14,7 @@ DATA = os.path.join(HERE, "..", "common", "src", "main", "resources", "data")
 
 STAGE_PREFIXES = ["", "exposed_", "weathered_", "oxidized_"]
 BAROMETERS = [w + p + "barometer" for w in ("", "waxed_") for p in STAGE_PREFIXES]
-INSTRUMENTS = BAROMETERS  # more instruments are added in milestone M3
+INSTRUMENTS = BAROMETERS + ["thermometer"]
 
 
 def write(rel, data):
@@ -79,8 +79,15 @@ def main():
             "ingredients": [NS + ":" + prefix + "barometer", "minecraft:honeycomb"],
             "result": {"id": NS + ":" + name},
         })
+    write("%s/recipe/thermometer.json" % NS, {
+        "type": "minecraft:crafting_shaped",
+        "category": "redstone",
+        "pattern": [" C ", "CPC", " D "],
+        "key": {"C": "minecraft:copper_ingot", "P": "minecraft:glass_pane", "D": "minecraft:red_dye"},
+        "result": {"id": NS + ":thermometer"},
+    })
     write("%s/advancement/recipes/redstone/barometer.json" % NS,
-          recipe_unlock(["barometer"], "has_copper_ingot", "minecraft:copper_ingot"))
+          recipe_unlock(["barometer", "thermometer"], "has_copper_ingot", "minecraft:copper_ingot"))
     write("%s/advancement/recipes/redstone/waxed_barometer.json" % NS,
           recipe_unlock(waxing, "has_honeycomb", "minecraft:honeycomb"))
 

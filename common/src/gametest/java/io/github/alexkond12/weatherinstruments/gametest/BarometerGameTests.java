@@ -57,8 +57,9 @@ final class BarometerGameTests {
     }
 
     static void register(Map<String, Consumer<GameTestHelper>> functions) {
-        functions.put("barometer_wall_placement", BarometerGameTests::wallPlacement);
-        functions.put("barometer_drops_itself", BarometerGameTests::dropsItself);
+        functions.put("barometer_wall_placement", helper -> wallPlacement(helper, WIBlocks.barometer(0, false)));
+        functions.put("thermometer_wall_placement", helper -> wallPlacement(helper, WIBlocks.THERMOMETER.get()));
+        functions.put("blocks_drop_themselves", BarometerGameTests::dropsItself);
         functions.put("barometer_honeycomb_waxes", BarometerGameTests::honeycombWaxes);
         functions.put("barometer_axe_scrapes", BarometerGameTests::axeScrapes);
         functions.put("barometer_oxidizes", BarometerGameTests::oxidizes);
@@ -71,40 +72,44 @@ final class BarometerGameTests {
 
     // ---- G2: wall only, breaks with its support ----------------------------------------------
 
-    private static void wallPlacement(GameTestHelper helper) {
+    static void wallPlacement(GameTestHelper helper, Block block) {
         Player player = helper.makeMockPlayer(GameType.SURVIVAL);
-        ItemStack stack = new ItemStack(WIBlocks.barometer(0, false).asItem(), 3);
+        ItemStack stack = new ItemStack(block.asItem(), 3);
         // The placement context reads the item from the player's hand, not from the stack passed in.
         player.setItemInHand(InteractionHand.MAIN_HAND, stack);
         // On the floor and under a ceiling there is no wall to hang on: nothing is placed.
         BlockPos onFloor = new BlockPos(1, 1, 5);
         helper.placeAt(player, stack, onFloor.below(), Direction.UP);
-        helper.assertBlockNotPresent(WIBlocks.barometer(0, false), onFloor);
+        helper.assertBlockNotPresent(block, onFloor);
         BlockPos ceiling = new BlockPos(5, 3, 5);
         helper.setBlock(ceiling, Blocks.STONE);
         helper.placeAt(player, stack, ceiling, Direction.DOWN);
-        helper.assertBlockNotPresent(WIBlocks.barometer(0, false), ceiling.below());
+        helper.assertBlockNotPresent(block, ceiling.below());
         // On the north face of a wall block it hangs facing north.
         helper.setBlock(WALL, Blocks.STONE);
         helper.placeAt(player, stack, WALL, Direction.NORTH);
-        helper.assertBlockPresent(WIBlocks.barometer(0, false), BAROMETER);
+        helper.assertBlockPresent(block, BAROMETER);
         helper.assertValueEqual(helper.getBlockState(BAROMETER).getValue(BarometerBlock.FACING), Direction.NORTH, "facing");
         // Removing the wall breaks it and drops it.
         helper.setBlock(WALL, Blocks.AIR);
         helper.runAfterDelay(2, () -> {
-            helper.assertBlockNotPresent(WIBlocks.barometer(0, false), BAROMETER);
-            helper.assertItemEntityPresent(WIBlocks.barometer(0, false).asItem(), BAROMETER, 2.0);
+            helper.assertBlockNotPresent(block, BAROMETER);
+            helper.assertItemEntityPresent(block.asItem(), BAROMETER, 2.0);
             helper.succeed();
         });
     }
 
-    // ---- G3: every barometer drops exactly itself ------------------------------------------------
+    // ---- G3: every block of the mod drops exactly itself ---------------------------------------------
 
     private static void dropsItself(GameTestHelper helper) {
         helper.setBlock(WALL, Blocks.STONE);
         ServerLevel level = helper.getLevel();
-        for (Block block : WIBlocks.barometers()) {
-            helper.setBlock(BAROMETER, block.defaultBlockState().setValue(BarometerBlock.FACING, Direction.NORTH));
+        for (Block block : WIBlocks.all()) {
+            BlockState state = block.defaultBlockState();
+            if (state.hasProperty(BarometerBlock.FACING)) {
+                state = state.setValue(BarometerBlock.FACING, Direction.NORTH);
+            }
+            helper.setBlock(BAROMETER, state);
             level.destroyBlock(helper.absolutePos(BAROMETER), true);
             // EntityType.ITEM moved to EntityTypes in 26.3: look the drops up by class instead.
             List<ItemEntity> drops = level.getEntitiesOfClass(ItemEntity.class, new AABB(helper.absolutePos(BAROMETER)).inflate(2.0));
@@ -265,7 +270,7 @@ final class BarometerGameTests {
      */
     private static boolean fastUpdates;
 
-    private static void useFastUpdates() {
+    static void useFastUpdates() {
         if (!fastUpdates) {
             fastUpdates = true;
             WIConfig.overrideForTests(c -> c.updateIntervalTicks = 1);

@@ -1,6 +1,6 @@
 {
   "type": "minecraft:function",
-  "function": "weatherinstruments:barometer_drops_itself",
+  "function": "weatherinstruments:thermometer_wall_placement",
   "environment": "minecraft:default",
   "structure": "weatherinstruments:empty7",
   "max_ticks": 100

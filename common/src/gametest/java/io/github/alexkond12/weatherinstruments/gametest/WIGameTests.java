@@ -45,6 +45,7 @@ public final class WIGameTests {
         FUNCTIONS.put("disabled_cycle_never_changes", WIGameTests::disabledCycleNeverChanges);
         FUNCTIONS.put("forecast_command_prints_counters", WIGameTests::forecastCommandPrintsCounters);
         BarometerGameTests.register(FUNCTIONS);
+        InstrumentGameTests.register(FUNCTIONS);
     }
 
     private WIGameTests() {

@@ -58,3 +58,11 @@ Create a world: *Creative*, *Superflat*.
 | B6 | Honeycomb on the barometer, then an axe twice on a waxed exposed one | Wax particles and sound; axe: wax off, then scrape, with particles and sounds. Facing and needle stay. |
 | B7 | Hover the item in the inventory | Two grey lines: what it does and how many minutes ahead it sees. Creative tab: *Functional Blocks*. |
 | B8 | Look at the glass from the side and from far away | Walls of the glass visible, no flickering, no missing frame lines. |
+
+### Thermometer
+
+| # | Action | Expected |
+|---|---|---|
+| T1 | Hang it on a wall in plains, a snowy biome and a desert | Column about half, low, full; the scale on the left, the warm (orange) mark top right, the cold (blue) mark bottom right. |
+| T2 | `/weather rain` while it hangs under the open sky | The column drops a little, smoothly; under a roof it stays. |
+| T3 | Comparator next to it | Signal matches the column height (0..15). |

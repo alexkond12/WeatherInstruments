@@ -1,8 +1,7 @@
 package io.github.alexkond12.weatherinstruments.neoforge;
 
 import io.github.alexkond12.weatherinstruments.WeatherInstruments;
-import io.github.alexkond12.weatherinstruments.block.entity.WIBlockEntities;
-import io.github.alexkond12.weatherinstruments.client.render.BarometerRenderer;
+import io.github.alexkond12.weatherinstruments.client.render.WIRenderers;
 import io.github.alexkond12.weatherinstruments.config.WIClientConfig;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
@@ -16,6 +15,6 @@ public final class WeatherInstrumentsNeoForgeClient {
     public WeatherInstrumentsNeoForgeClient(IEventBus modBus) {
         WIClientConfig.load(FMLPaths.CONFIGDIR.get());
         modBus.addListener((EntityRenderersEvent.RegisterRenderers event) ->
-                event.registerBlockEntityRenderer(WIBlockEntities.BAROMETER.get(), BarometerRenderer::new));
+                WIRenderers.registerAll(event::registerBlockEntityRenderer));
     }
 }

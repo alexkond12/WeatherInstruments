@@ -27,5 +27,7 @@
   "weatherinstruments.command.forecast.header": "Meteo in %s",
   "weatherinstruments.command.forecast.counters": "Pioggia: %1$s, temporale: %2$s, sereno: %3$s",
   "weatherinstruments.command.forecast.stage": "%1$s (%2$s): %3$s",
-  "weatherinstruments.command.forecast.disabled": "Il ciclo meteorologico è disattivato"
+  "weatherinstruments.command.forecast.disabled": "Il ciclo meteorologico è disattivato",
+  "block.weatherinstruments.thermometer": "Termometro",
+  "tooltip.weatherinstruments.thermometer": "Mostra la temperatura locale"
 }

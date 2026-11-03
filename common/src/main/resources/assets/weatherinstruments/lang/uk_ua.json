@@ -27,5 +27,7 @@
   "weatherinstruments.command.forecast.header": "Погода в %s",
   "weatherinstruments.command.forecast.counters": "Таймер дощу: %1$s, таймер грози: %2$s, ясна погода: %3$s",
   "weatherinstruments.command.forecast.stage": "%1$s (%2$s): %3$s",
-  "weatherinstruments.command.forecast.disabled": "Цикл погоди вимкнено"
+  "weatherinstruments.command.forecast.disabled": "Цикл погоди вимкнено",
+  "block.weatherinstruments.thermometer": "Термометр",
+  "tooltip.weatherinstruments.thermometer": "Показує температуру місцевості"
 }

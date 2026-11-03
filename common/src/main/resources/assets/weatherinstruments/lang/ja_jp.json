@@ -27,5 +27,7 @@
   "weatherinstruments.command.forecast.header": "%sの天候",
   "weatherinstruments.command.forecast.counters": "雨: %1$s、雷: %2$s、晴れ: %3$s",
   "weatherinstruments.command.forecast.stage": "%1$s（%2$s）: %3$s",
-  "weatherinstruments.command.forecast.disabled": "天候サイクルは無効です"
+  "weatherinstruments.command.forecast.disabled": "天候サイクルは無効です",
+  "block.weatherinstruments.thermometer": "温度計",
+  "tooltip.weatherinstruments.thermometer": "その場所の気温を示す"
 }

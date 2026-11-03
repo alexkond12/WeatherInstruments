@@ -54,8 +54,25 @@ public final class WIClientGameTests implements FabricClientGameTest {
             shoot(context, world, "barometer_front", 0.5, Y + 0.5, -0.75, 0.0F, 0.0F);
             shoot(context, world, "barometer_angle", -0.6, Y + 1.6, -1.0, -45.0F, 40.0F);
             shoot(context, world, "barometer_side", -0.9, Y + 0.5, 0.05, -90.0F, 0.0F);
+
+            // Thermometer on the same wall: front, angle, then in a cold and a hot biome.
+            command(world, "setblock 0 " + Y + " 0 weatherinstruments:thermometer[facing=north]");
+            shoot(context, world, "thermometer_front", 0.5, Y + 0.5, -0.75, 0.0F, 0.0F);
+            shoot(context, world, "thermometer_angle", -0.6, Y + 1.6, -1.0, -45.0F, 40.0F);
+            biome(world, "minecraft:snowy_plains");
+            context.waitTicks(60);
+            shoot(context, world, "thermometer_cold", 0.5, Y + 0.5, -0.75, 0.0F, 0.0F);
+            biome(world, "minecraft:desert");
+            context.waitTicks(60);
+            shoot(context, world, "thermometer_hot", 0.5, Y + 0.5, -0.75, 0.0F, 0.0F);
+            biome(world, "minecraft:plains");
         }
         checkClientLog();
+    }
+
+    /** Changes the biome around the scene (the client gets the new biomes right away). */
+    private static void biome(TestSingleplayerContext world, String biome) {
+        command(world, "fillbiome -8 " + (Y - 4) + " -8 8 " + (Y + 8) + " 8 " + biome);
     }
 
     private static void command(TestSingleplayerContext world, String command) {

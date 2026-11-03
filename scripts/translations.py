@@ -24,6 +24,7 @@ KEYS = [
  P + "temp.freezing", P + "temp.cold", P + "temp.cool", P + "temp.mild", P + "temp.warm", P + "temp.hot",
  P + "time.minutes", P + "time.seconds",
  P + "command.forecast.header", P + "command.forecast.counters", P + "command.forecast.stage", P + "command.forecast.disabled",
+ "block.weatherinstruments.thermometer", "tooltip.weatherinstruments.thermometer",
 ]
 
 T = {}
@@ -38,6 +39,7 @@ T["en_us"] = [
  "Freezing", "Cold", "Cool", "Mild", "Warm", "Hot",
  "%s min", "%s s",
  "Weather in %s", "Rain timer: %1$s, thunder timer: %2$s, clear timer: %3$s", "%1$s (%2$s): %3$s", "Weather cycle is disabled",
+ "Thermometer", "Shows the local temperature",
 ]
 
 T["ru_ru"] = [
@@ -50,6 +52,7 @@ T["ru_ru"] = [
  "Мороз", "Холодно", "Прохладно", "Умеренно", "Тепло", "Жарко",
  "%s мин", "%s с",
  "Погода в %s", "Таймер дождя: %1$s, таймер грозы: %2$s, ясная погода: %3$s", "%1$s (%2$s): %3$s", "Цикл погоды отключён",
+ "Термометр", "Показывает температуру местности",
 ]
 
 T["uk_ua"] = [
@@ -62,6 +65,7 @@ T["uk_ua"] = [
  "Мороз", "Холодно", "Прохолодно", "Помірно", "Тепло", "Спекотно",
  "%s хв", "%s с",
  "Погода в %s", "Таймер дощу: %1$s, таймер грози: %2$s, ясна погода: %3$s", "%1$s (%2$s): %3$s", "Цикл погоди вимкнено",
+ "Термометр", "Показує температуру місцевості",
 ]
 
 T["be_by"] = [
@@ -74,6 +78,7 @@ T["be_by"] = [
  "Мароз", "Холадна", "Прахалодна", "Умерана", "Цёпла", "Горача",
  "%s хв", "%s с",
  "Надвор'е ў %s", "Таймер дажджу: %1$s, таймер навальніцы: %2$s, ясна: %3$s", "%1$s (%2$s): %3$s", "Цыкл надвор'я адключаны",
+ "Тэрмометр", "Паказвае тэмпературу мясцовасці",
 ]
 
 T["de_de"] = [
@@ -86,6 +91,7 @@ T["de_de"] = [
  "Frostig", "Kalt", "Kühl", "Mild", "Warm", "Heiß",
  "%s Min.", "%s s",
  "Wetter in %s", "Regen-Timer: %1$s, Gewitter-Timer: %2$s, Klar-Timer: %3$s", "%1$s (%2$s): %3$s", "Der Wetterzyklus ist deaktiviert",
+ "Thermometer", "Zeigt die örtliche Temperatur",
 ]
 
 T["es_es"] = [
@@ -98,6 +104,7 @@ T["es_es"] = [
  "Helado", "Frío", "Fresco", "Templado", "Cálido", "Caluroso",
  "%s min", "%s s",
  "Clima en %s", "Lluvia: %1$s, tormenta: %2$s, despejado: %3$s", "%1$s (%2$s): %3$s", "El ciclo del clima está desactivado",
+ "Termómetro", "Muestra la temperatura del lugar",
 ]
 
 T["fr_fr"] = [
@@ -110,6 +117,7 @@ T["fr_fr"] = [
  "Glacial", "Froid", "Frais", "Doux", "Chaud", "Torride",
  "%s min", "%s s",
  "Météo dans %s", "Pluie : %1$s, orage : %2$s, beau temps : %3$s", "%1$s (%2$s) : %3$s", "Le cycle météo est désactivé",
+ "Thermomètre", "Indique la température locale",
 ]
 
 T["it_it"] = [
@@ -122,6 +130,7 @@ T["it_it"] = [
  "Gelido", "Freddo", "Fresco", "Mite", "Caldo", "Torrido",
  "%s min", "%s s",
  "Meteo in %s", "Pioggia: %1$s, temporale: %2$s, sereno: %3$s", "%1$s (%2$s): %3$s", "Il ciclo meteorologico è disattivato",
+ "Termometro", "Mostra la temperatura locale",
 ]
 
 T["pl_pl"] = [
@@ -134,6 +143,7 @@ T["pl_pl"] = [
  "Mróz", "Zimno", "Chłodno", "Umiarkowanie", "Ciepło", "Gorąco",
  "%s min", "%s s",
  "Pogoda w %s", "Deszcz: %1$s, burza: %2$s, bezchmurnie: %3$s", "%1$s (%2$s): %3$s", "Cykl pogody jest wyłączony",
+ "Termometr", "Pokazuje temperaturę otoczenia",
 ]
 
 T["pt_br"] = [
@@ -146,6 +156,7 @@ T["pt_br"] = [
  "Congelante", "Frio", "Fresco", "Ameno", "Quente", "Escaldante",
  "%s min", "%s s",
  "Clima em %s", "Chuva: %1$s, tempestade: %2$s, céu limpo: %3$s", "%1$s (%2$s): %3$s", "O ciclo do clima está desativado",
+ "Termômetro", "Mostra a temperatura local",
 ]
 
 T["tr_tr"] = [
@@ -158,6 +169,7 @@ T["tr_tr"] = [
  "Dondurucu", "Soğuk", "Serin", "Ilık", "Sıcak", "Kavurucu",
  "%s dk", "%s sn",
  "%s hava durumu", "Yağmur: %1$s, fırtına: %2$s, açık hava: %3$s", "%1$s (%2$s): %3$s", "Hava döngüsü devre dışı",
+ "Termometre", "Bulunduğu yerin sıcaklığını gösterir",
 ]
 
 T["ja_jp"] = [
@@ -170,6 +182,7 @@ T["ja_jp"] = [
  "極寒", "寒い", "涼しい", "穏やか", "暖かい", "暑い",
  "%s分", "%s秒",
  "%sの天候", "雨: %1$s、雷: %2$s、晴れ: %3$s", "%1$s（%2$s）: %3$s", "天候サイクルは無効です",
+ "温度計", "その場所の気温を示す",
 ]
 
 T["ko_kr"] = [
@@ -182,6 +195,7 @@ T["ko_kr"] = [
  "혹한", "추움", "쌀쌀함", "온화함", "따뜻함", "더움",
  "%s분", "%s초",
  "%s의 날씨", "비: %1$s, 뇌우: %2$s, 맑음: %3$s", "%1$s (%2$s): %3$s", "날씨 주기가 비활성화되어 있습니다",
+ "온도계", "주변 온도를 보여 줍니다",
 ]
 
 T["zh_cn"] = [
@@ -194,6 +208,7 @@ T["zh_cn"] = [
  "严寒", "寒冷", "凉爽", "温和", "温暖", "炎热",
  "%s分钟", "%s秒",
  "%s的天气", "降雨：%1$s，雷暴：%2$s，晴天：%3$s", "%1$s（%2$s）：%3$s", "天气循环已禁用",
+ "温度计", "显示当地温度",
 ]
 
 T["zh_tw"] = [
@@ -206,6 +221,7 @@ T["zh_tw"] = [
  "嚴寒", "寒冷", "涼爽", "溫和", "溫暖", "炎熱",
  "%s分鐘", "%s秒",
  "%s的天氣", "降雨：%1$s，雷雨：%2$s，晴天：%3$s", "%1$s（%2$s）：%3$s", "天氣循環已停用",
+ "溫度計", "顯示當地溫度",
 ]
 
 def main():

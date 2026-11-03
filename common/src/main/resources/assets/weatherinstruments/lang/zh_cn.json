@@ -27,5 +27,7 @@
   "weatherinstruments.command.forecast.header": "%s的天气",
   "weatherinstruments.command.forecast.counters": "降雨：%1$s，雷暴：%2$s，晴天：%3$s",
   "weatherinstruments.command.forecast.stage": "%1$s（%2$s）：%3$s",
-  "weatherinstruments.command.forecast.disabled": "天气循环已禁用"
+  "weatherinstruments.command.forecast.disabled": "天气循环已禁用",
+  "block.weatherinstruments.thermometer": "温度计",
+  "tooltip.weatherinstruments.thermometer": "显示当地温度"
 }

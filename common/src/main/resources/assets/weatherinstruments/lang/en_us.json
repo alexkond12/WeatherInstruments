@@ -27,5 +27,7 @@
   "weatherinstruments.command.forecast.header": "Weather in %s",
   "weatherinstruments.command.forecast.counters": "Rain timer: %1$s, thunder timer: %2$s, clear timer: %3$s",
   "weatherinstruments.command.forecast.stage": "%1$s (%2$s): %3$s",
-  "weatherinstruments.command.forecast.disabled": "Weather cycle is disabled"
+  "weatherinstruments.command.forecast.disabled": "Weather cycle is disabled",
+  "block.weatherinstruments.thermometer": "Thermometer",
+  "tooltip.weatherinstruments.thermometer": "Shows the local temperature"
 }

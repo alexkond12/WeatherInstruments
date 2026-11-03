@@ -27,5 +27,7 @@
   "weatherinstruments.command.forecast.header": "Надвор'е ў %s",
   "weatherinstruments.command.forecast.counters": "Таймер дажджу: %1$s, таймер навальніцы: %2$s, ясна: %3$s",
   "weatherinstruments.command.forecast.stage": "%1$s (%2$s): %3$s",
-  "weatherinstruments.command.forecast.disabled": "Цыкл надвор'я адключаны"
+  "weatherinstruments.command.forecast.disabled": "Цыкл надвор'я адключаны",
+  "block.weatherinstruments.thermometer": "Тэрмометр",
+  "tooltip.weatherinstruments.thermometer": "Паказвае тэмпературу мясцовасці"
 }

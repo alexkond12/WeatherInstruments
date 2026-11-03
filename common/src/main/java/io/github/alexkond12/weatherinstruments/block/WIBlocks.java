@@ -20,6 +20,7 @@ public final class WIBlocks {
     @SuppressWarnings("unchecked")
     private static final Supplier<? extends BarometerBlock>[][] BAROMETERS = new Supplier[CopperAging.STAGES][2];
     private static final List<Supplier<? extends Block>> ALL = new ArrayList<>();
+    public static Supplier<ThermometerBlock> THERMOMETER;
 
     private WIBlocks() {
     }
@@ -55,6 +56,12 @@ public final class WIBlocks {
                 ALL.add(block);
             }
         }
+        THERMOMETER = add(sink.block("thermometer", ThermometerBlock::new, () -> copper(0)));
+    }
+
+    private static <B extends Block> Supplier<B> add(Supplier<B> block) {
+        ALL.add(block);
+        return block;
     }
 
     /** SPEC.md 5.0: copper sound, strength 3.0 / 6.0, needs a stone pickaxe, not a full block. */

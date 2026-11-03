@@ -27,5 +27,7 @@
   "weatherinstruments.command.forecast.header": "Clima em %s",
   "weatherinstruments.command.forecast.counters": "Chuva: %1$s, tempestade: %2$s, céu limpo: %3$s",
   "weatherinstruments.command.forecast.stage": "%1$s (%2$s): %3$s",
-  "weatherinstruments.command.forecast.disabled": "O ciclo do clima está desativado"
+  "weatherinstruments.command.forecast.disabled": "O ciclo do clima está desativado",
+  "block.weatherinstruments.thermometer": "Termômetro",
+  "tooltip.weatherinstruments.thermometer": "Mostra a temperatura local"
 }

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    " C ",
+    "CPC",
+    " D "
+  ],
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "P": "minecraft:glass_pane",
+    "D": "minecraft:red_dye"
+  },
+  "result": {
+    "id": "weatherinstruments:thermometer"
+  }
+}

@@ -17,3 +17,5 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - Barometer in 4 copper stages, each also waxed: hangs on walls, needle points at the coming weather,
   comparator output rises as the change approaches. Ages like vanilla copper; honeycomb waxes, an axe
   removes wax or scrapes patina. Recipes, recipe unlocks, tags, loot tables, tooltips in 15 languages.
+- Thermometer: hangs on walls, the red column shows the biome temperature (colder at height and in
+  rain or storms), comparator output 0..15.

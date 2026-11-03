@@ -27,5 +27,7 @@
   "weatherinstruments.command.forecast.header": "%s의 날씨",
   "weatherinstruments.command.forecast.counters": "비: %1$s, 뇌우: %2$s, 맑음: %3$s",
   "weatherinstruments.command.forecast.stage": "%1$s (%2$s): %3$s",
-  "weatherinstruments.command.forecast.disabled": "날씨 주기가 비활성화되어 있습니다"
+  "weatherinstruments.command.forecast.disabled": "날씨 주기가 비활성화되어 있습니다",
+  "block.weatherinstruments.thermometer": "온도계",
+  "tooltip.weatherinstruments.thermometer": "주변 온도를 보여 줍니다"
 }

@@ -6,15 +6,7 @@ import io.github.alexkond12.weatherinstruments.config.WIConfig;
 import io.github.alexkond12.weatherinstruments.weather.WeatherKind;
 import io.github.alexkond12.weatherinstruments.world.WeatherReader;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.protocol.Packet;
-import net.minecraft.network.protocol.game.ClientGamePacketListener;
-import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
@@ -27,7 +19,7 @@ import net.minecraft.world.level.storage.ValueOutput;
  * <p>NBT keys (stable, settable with {@code /data}): {@code target}, {@code current}, {@code ticksUntil},
  * {@code signal}, {@code noWeather}, {@code updatedAt}.</p>
  */
-public class BarometerBlockEntity extends BlockEntity {
+public class BarometerBlockEntity extends InstrumentBlockEntity {
     private BarometerLogic.Reading reading = new BarometerLogic.Reading(false, WeatherKind.CLEAR, WeatherKind.CLEAR, -1, 0);
     /** Game time of the last change; lets clients count {@code ticksUntil} down between syncs. */
     private long updatedAt;
@@ -53,14 +45,12 @@ public class BarometerBlockEntity extends BlockEntity {
         return getBlockState().getBlock() instanceof BarometerBlock barometer ? barometer.stage() : 0;
     }
 
-    public static void serverTick(Level level, BlockPos pos, BlockState state, BarometerBlockEntity barometer) {
-        int interval = WIConfig.get().updateIntervalTicks;
-        if (level instanceof ServerLevel serverLevel && BarometerLogic.isUpdateTick(level.getGameTime(), pos.hashCode(), interval)) {
-            barometer.update(serverLevel);
-        }
+    @Override
+    public int signal() {
+        return reading.signal();
     }
 
-    /** Recomputes the reading now; public for game tests. */
+    @Override
     public void update(ServerLevel level) {
         int horizon = WIConfig.get().barometerHorizon(stage());
         BarometerLogic.Reading next = BarometerLogic.read(
@@ -71,11 +61,7 @@ public class BarometerBlockEntity extends BlockEntity {
         reading = next;
         if (visibleChange) {
             updatedAt = level.getGameTime();
-            setChanged();
-            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
-            if (next.signal() != previous.signal()) {
-                level.updateNeighbourForOutputSignal(worldPosition, getBlockState().getBlock());
-            }
+            changed(level, next.signal() != previous.signal());
         }
     }
 
@@ -119,16 +105,6 @@ public class BarometerBlockEntity extends BlockEntity {
                 input.getIntOr("ticksUntil", -1),
                 Math.max(0, Math.min(15, input.getIntOr("signal", 0))));
         updatedAt = input.getLongOr("updatedAt", 0L);
-    }
-
-    @Override
-    public Packet<ClientGamePacketListener> getUpdatePacket() {
-        return ClientboundBlockEntityDataPacket.create(this);
-    }
-
-    @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-        return saveWithoutMetadata(registries);
     }
 
     /** Data carried over when the block changes stage or wax (see BarometerBlock#replace). */

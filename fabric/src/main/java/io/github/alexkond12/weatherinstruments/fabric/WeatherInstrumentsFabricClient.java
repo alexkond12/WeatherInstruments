@@ -1,7 +1,6 @@
 package io.github.alexkond12.weatherinstruments.fabric;
 
-import io.github.alexkond12.weatherinstruments.block.entity.WIBlockEntities;
-import io.github.alexkond12.weatherinstruments.client.render.BarometerRenderer;
+import io.github.alexkond12.weatherinstruments.client.render.WIRenderers;
 import io.github.alexkond12.weatherinstruments.config.WIClientConfig;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.rendering.v1.BlockEntityRendererRegistry;
@@ -12,6 +11,6 @@ public final class WeatherInstrumentsFabricClient implements ClientModInitialize
     @Override
     public void onInitializeClient() {
         WIClientConfig.load(FabricLoader.getInstance().getConfigDir());
-        BlockEntityRendererRegistry.register(WIBlockEntities.BAROMETER.get(), BarometerRenderer::new);
+        WIRenderers.registerAll(BlockEntityRendererRegistry::register);
     }
 }

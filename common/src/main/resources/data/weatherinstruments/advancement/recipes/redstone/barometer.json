@@ -19,7 +19,8 @@
   ],
   "rewards": {
     "recipes": [
-      "weatherinstruments:barometer"
+      "weatherinstruments:barometer",
+      "weatherinstruments:thermometer"
     ]
   }
 }

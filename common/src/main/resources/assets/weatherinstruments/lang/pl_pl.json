@@ -27,5 +27,7 @@
   "weatherinstruments.command.forecast.header": "Pogoda w %s",
   "weatherinstruments.command.forecast.counters": "Deszcz: %1$s, burza: %2$s, bezchmurnie: %3$s",
   "weatherinstruments.command.forecast.stage": "%1$s (%2$s): %3$s",
-  "weatherinstruments.command.forecast.disabled": "Cykl pogody jest wyłączony"
+  "weatherinstruments.command.forecast.disabled": "Cykl pogody jest wyłączony",
+  "block.weatherinstruments.thermometer": "Termometr",
+  "tooltip.weatherinstruments.thermometer": "Pokazuje temperaturę otoczenia"
 }
