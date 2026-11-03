@@ -29,4 +29,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - Rain gauge: fills with rain (faster in storms) or snow, dries up in fair weather (faster in the sun,
   at once in the Nether); water level and a red and white float visible through the glass; buckets
   and bottles work like on a cauldron; comparator output is the level.
+- Storm glass: crystals settle in clear weather, the liquid clouds and specks swirl before rain, branching
+  crystals grow from the bottom and the lid before a storm (12000-tick forecast); comparator 0/8/15.
 - Instruments count as sheltered when anything that stops rain is above them (rain height map).

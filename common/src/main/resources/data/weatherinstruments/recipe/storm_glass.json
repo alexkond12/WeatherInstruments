@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    " C ",
+    "GAG",
+    " S "
+  ],
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "G": "minecraft:glass",
+    "A": "minecraft:amethyst_shard",
+    "S": "#minecraft:wooden_slabs"
+  },
+  "result": {
+    "id": "weatherinstruments:storm_glass"
+  }
+}

@@ -117,6 +117,14 @@ def instrument_glass():
                 img[y][x] = (255, 255, 255, 110)
     return img
 
+def crystal():
+    """Storm glass crystals (SPEC.md 7.1): white and #DFF3F8. Texel (0, 0) stays white: the liquid uses it."""
+    import random
+    rnd = random.Random(7)
+    img = [[rgba("#ffffff") if rnd.random() < 0.6 else rgba("#dff3f8") for _ in range(16)] for _ in range(16)]
+    img[0][0] = rgba("#ffffff")
+    return img
+
 def flat(hex_color, alpha):
     return [[with_alpha(hex_color, alpha)] * 16 for _ in range(16)]
 
@@ -155,6 +163,8 @@ def main():
     write_png(os.path.join(assets, "textures", "item", "wind_sock.png"), render(ICONS["wind_sock"]))
     write_png(os.path.join(assets, "textures", "item", "rain_gauge.png"), render(ICONS["rain_gauge"]))
     write_png(os.path.join(block, "instrument_glass.png"), instrument_glass())
+    write_png(os.path.join(assets, "textures", "item", "storm_glass.png"), render(ICONS["storm_glass"]))
+    write_png(os.path.join(block, "crystal.png"), crystal())
 
 if __name__ == "__main__":
     main()

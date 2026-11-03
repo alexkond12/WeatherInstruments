@@ -25,6 +25,7 @@ public final class WIBlocks {
     public static Supplier<AnemometerBlock> ANEMOMETER;
     public static Supplier<WindSockBlock> WIND_SOCK;
     public static Supplier<RainGaugeBlock> RAIN_GAUGE;
+    public static Supplier<StormGlassBlock> STORM_GLASS;
 
     private WIBlocks() {
     }
@@ -65,6 +66,9 @@ public final class WIBlocks {
         ANEMOMETER = add(sink.block("anemometer", AnemometerBlock::new, () -> copper(0)));
         WIND_SOCK = add(sink.block("wind_sock", WindSockBlock::new, () -> copper(0)));
         RAIN_GAUGE = add(sink.block("rain_gauge", RainGaugeBlock::new, () -> copper(0)));
+        // SPEC.md 5.0: glass sound, strength 0.8, any tool, always drops.
+        STORM_GLASS = add(sink.block("storm_glass", StormGlassBlock::new, () -> BlockBehaviour.Properties.of()
+                .mapColor(MapColor.COLOR_LIGHT_BLUE).strength(0.8F).sound(SoundType.GLASS).noOcclusion()));
     }
 
     private static <B extends Block> Supplier<B> add(Supplier<B> block) {

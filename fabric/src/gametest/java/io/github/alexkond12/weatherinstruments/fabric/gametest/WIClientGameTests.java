@@ -90,6 +90,17 @@ public final class WIClientGameTests implements FabricClientGameTest {
             shoot(context, world, "rain_gauge_snow", 0.5, Y + 0.6, 1.4, 180.0F, 15.0F);
             command(world, "setblock 0 " + Y + " 0 minecraft:air");
             context.runOnClient(client -> WIClientConfig.get().animations = true);
+
+            // Storm glass: front and angle, then clear, rain and storm after 200 ticks (crystals have grown).
+            floorInstrument(context, world, "storm_glass");
+            command(world, "setblock 0 " + Y + " 0 weatherinstruments:storm_glass");
+            for (String weather : new String[]{"clear", "rain", "thunder"}) {
+                command(world, "weather " + weather);
+                context.waitTicks(200);
+                shoot(context, world, "storm_glass_" + (weather.equals("thunder") ? "storm" : weather), 0.5, Y + 0.6, 1.75, 180.0F, 8.0F);
+            }
+            command(world, "weather clear");
+            command(world, "setblock 0 " + Y + " 0 minecraft:air");
         }
         checkClientLog();
     }

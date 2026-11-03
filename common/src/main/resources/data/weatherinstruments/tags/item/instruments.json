@@ -12,6 +12,7 @@
     "weatherinstruments:weather_vane",
     "weatherinstruments:anemometer",
     "weatherinstruments:wind_sock",
-    "weatherinstruments:rain_gauge"
+    "weatherinstruments:rain_gauge",
+    "weatherinstruments:storm_glass"
   ]
 }

@@ -37,5 +37,6 @@
   "block.weatherinstruments.wind_sock": "Ветраказальнік",
   "tooltip.weatherinstruments.wind_sock": "Паказвае сілу ветру",
   "block.weatherinstruments.rain_gauge": "Дажджамер",
-  "tooltip.weatherinstruments.rain_gauge": "Збірае дождж і снег"
+  "tooltip.weatherinstruments.rain_gauge": "Збірае дождж і снег",
+  "tooltip.weatherinstruments.storm_glass": "Крышталі падказваюць будучае надвор'е"
 }

@@ -101,3 +101,12 @@ Create a world: *Creative*, *Superflat*.
 | R3 | In a snowy biome while it snows | It fills with snow; the float lies on the snow without bobbing. |
 | R4 | Full gauge: empty bucket; 5+ levels: glass bottle; less than full: water bucket | Water bucket (powder snow bucket if snow); water bottle and 5 levels less; full gauge. Cauldron sounds. |
 | R5 | Clear weather, day, then night; in the Nether | Dries up slowly, slower at night; in the Nether almost at once. |
+
+### Storm glass
+
+| # | Action | Expected |
+|---|---|---|
+| G1 | Place it; `/weather clear`, `/weather rain`, `/weather thunder`, ~10 s each | Clear: crystals rest on the bottom, a few sparks rise. Rain: cloudy liquid, swirling specks, small crystals. Storm: tall branching crystals grow from the bottom and hang from the lid. Changes are slow and smooth. |
+| G2 | Two glasses side by side | Each has its own crystal pattern, always the same after reloading. |
+| G3 | Breaks with a hand; glass sound | Drops itself. |
+| G4 | Client config `animations: false`, then `stormGlass.particleMultiplier: 0.5` | No movement, final state shown; fewer floating specks. |

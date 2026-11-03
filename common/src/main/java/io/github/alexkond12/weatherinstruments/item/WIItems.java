@@ -40,6 +40,7 @@ public final class WIItems {
         instrument(sink, "anemometer", WIBlocks.ANEMOMETER);
         instrument(sink, "wind_sock", WIBlocks.WIND_SOCK);
         instrument(sink, "rain_gauge", WIBlocks.RAIN_GAUGE);
+        instrument(sink, "storm_glass", WIBlocks.STORM_GLASS);
     }
 
     /** A block item with the one-line tooltip {@code tooltip.weatherinstruments.<id>}. */

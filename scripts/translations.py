@@ -29,6 +29,7 @@ KEYS = [
  "block.weatherinstruments.anemometer", "tooltip.weatherinstruments.anemometer",
  "block.weatherinstruments.wind_sock", "tooltip.weatherinstruments.wind_sock",
  "block.weatherinstruments.rain_gauge", "tooltip.weatherinstruments.rain_gauge",
+ "tooltip.weatherinstruments.storm_glass",
 ]
 
 T = {}
@@ -48,6 +49,7 @@ T["en_us"] = [
  "Anemometer", "Spins faster in strong wind",
  "Wind Sock", "Shows wind strength",
  "Rain Gauge", "Collects rain and snow",
+ "Crystals hint at the coming weather",
 ]
 
 T["ru_ru"] = [
@@ -65,6 +67,7 @@ T["ru_ru"] = [
  "Анемометр", "Крутится тем быстрее, чем сильнее ветер",
  "Ветроуказатель", "Показывает силу ветра",
  "Дождемер", "Собирает дождь и снег",
+ "Кристаллы подсказывают будущую погоду",
 ]
 
 T["uk_ua"] = [
@@ -82,6 +85,7 @@ T["uk_ua"] = [
  "Анемометр", "Крутиться тим швидше, чим сильніший вітер",
  "Вітровказ", "Показує силу вітру",
  "Дощомір", "Збирає дощ і сніг",
+ "Кристали підказують майбутню погоду",
 ]
 
 T["be_by"] = [
@@ -99,6 +103,7 @@ T["be_by"] = [
  "Анемометр", "Круціцца тым хутчэй, чым мацнейшы вецер",
  "Ветраказальнік", "Паказвае сілу ветру",
  "Дажджамер", "Збірае дождж і снег",
+ "Крышталі падказваюць будучае надвор'е",
 ]
 
 T["de_de"] = [
@@ -116,6 +121,7 @@ T["de_de"] = [
  "Anemometer", "Dreht sich schneller, je stärker der Wind",
  "Windsack", "Zeigt die Windstärke",
  "Regenmesser", "Sammelt Regen und Schnee",
+ "Kristalle deuten das kommende Wetter an",
 ]
 
 T["es_es"] = [
@@ -133,6 +139,7 @@ T["es_es"] = [
  "Anemómetro", "Gira más rápido cuanto más fuerte es el viento",
  "Manga de viento", "Muestra la fuerza del viento",
  "Pluviómetro", "Recoge lluvia y nieve",
+ "Los cristales anticipan el tiempo que viene",
 ]
 
 T["fr_fr"] = [
@@ -150,6 +157,7 @@ T["fr_fr"] = [
  "Anémomètre", "Tourne plus vite quand le vent forcit",
  "Manche à air", "Indique la force du vent",
  "Pluviomètre", "Recueille la pluie et la neige",
+ "Les cristaux annoncent le temps à venir",
 ]
 
 T["it_it"] = [
@@ -167,6 +175,7 @@ T["it_it"] = [
  "Anemometro", "Gira più veloce con il vento forte",
  "Manica a vento", "Mostra la forza del vento",
  "Pluviometro", "Raccoglie pioggia e neve",
+ "I cristalli annunciano il tempo in arrivo",
 ]
 
 T["pl_pl"] = [
@@ -184,6 +193,7 @@ T["pl_pl"] = [
  "Anemometr", "Kręci się tym szybciej, im silniejszy wiatr",
  "Rękaw wiatrowy", "Pokazuje siłę wiatru",
  "Deszczomierz", "Zbiera deszcz i śnieg",
+ "Kryształy zapowiadają nadchodzącą pogodę",
 ]
 
 T["pt_br"] = [
@@ -201,6 +211,7 @@ T["pt_br"] = [
  "Anemômetro", "Gira mais rápido com vento forte",
  "Biruta", "Mostra a força do vento",
  "Pluviômetro", "Coleta chuva e neve",
+ "Os cristais indicam o tempo que vem",
 ]
 
 T["tr_tr"] = [
@@ -218,6 +229,7 @@ T["tr_tr"] = [
  "Anemometre", "Rüzgâr güçlendikçe daha hızlı döner",
  "Rüzgâr Tulumu", "Rüzgârın gücünü gösterir",
  "Yağmur Ölçer", "Yağmur ve kar toplar",
+ "Kristaller gelecek havayı haber verir",
 ]
 
 T["ja_jp"] = [
@@ -235,6 +247,7 @@ T["ja_jp"] = [
  "風速計", "風が強いほど速く回る",
  "吹き流し", "風の強さを示す",
  "雨量計", "雨や雪をためる",
+ "結晶がこれからの天気を知らせる",
 ]
 
 T["ko_kr"] = [
@@ -252,6 +265,7 @@ T["ko_kr"] = [
  "풍속계", "바람이 셀수록 빠르게 돕니다",
  "바람자루", "바람의 세기를 보여 줍니다",
  "우량계", "비와 눈을 모읍니다",
+ "결정이 다가올 날씨를 알려 줍니다",
 ]
 
 T["zh_cn"] = [
@@ -269,6 +283,7 @@ T["zh_cn"] = [
  "风速计", "风越大转得越快",
  "风向袋", "显示风力大小",
  "雨量计", "收集雨水和雪",
+ "晶体预示即将到来的天气",
 ]
 
 T["zh_tw"] = [
@@ -286,6 +301,7 @@ T["zh_tw"] = [
  "風速計", "風越大轉得越快",
  "風向袋", "顯示風力大小",
  "雨量計", "收集雨水和雪",
+ "晶體預示即將到來的天氣",
 ]
 
 def main():

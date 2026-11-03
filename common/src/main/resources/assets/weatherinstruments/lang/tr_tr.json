@@ -37,5 +37,6 @@
   "block.weatherinstruments.wind_sock": "Rüzgâr Tulumu",
   "tooltip.weatherinstruments.wind_sock": "Rüzgârın gücünü gösterir",
   "block.weatherinstruments.rain_gauge": "Yağmur Ölçer",
-  "tooltip.weatherinstruments.rain_gauge": "Yağmur ve kar toplar"
+  "tooltip.weatherinstruments.rain_gauge": "Yağmur ve kar toplar",
+  "tooltip.weatherinstruments.storm_glass": "Kristaller gelecek havayı haber verir"
 }

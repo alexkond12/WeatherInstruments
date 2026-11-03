@@ -37,5 +37,6 @@
   "block.weatherinstruments.wind_sock": "Biruta",
   "tooltip.weatherinstruments.wind_sock": "Mostra a força do vento",
   "block.weatherinstruments.rain_gauge": "Pluviômetro",
-  "tooltip.weatherinstruments.rain_gauge": "Coleta chuva e neve"
+  "tooltip.weatherinstruments.rain_gauge": "Coleta chuva e neve",
+  "tooltip.weatherinstruments.storm_glass": "Os cristais indicam o tempo que vem"
 }

@@ -37,5 +37,6 @@
   "block.weatherinstruments.wind_sock": "바람자루",
   "tooltip.weatherinstruments.wind_sock": "바람의 세기를 보여 줍니다",
   "block.weatherinstruments.rain_gauge": "우량계",
-  "tooltip.weatherinstruments.rain_gauge": "비와 눈을 모읍니다"
+  "tooltip.weatherinstruments.rain_gauge": "비와 눈을 모읍니다",
+  "tooltip.weatherinstruments.storm_glass": "결정이 다가올 날씨를 알려 줍니다"
 }

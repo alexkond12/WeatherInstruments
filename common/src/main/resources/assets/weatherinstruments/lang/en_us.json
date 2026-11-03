@@ -37,5 +37,6 @@
   "block.weatherinstruments.wind_sock": "Wind Sock",
   "tooltip.weatherinstruments.wind_sock": "Shows wind strength",
   "block.weatherinstruments.rain_gauge": "Rain Gauge",
-  "tooltip.weatherinstruments.rain_gauge": "Collects rain and snow"
+  "tooltip.weatherinstruments.rain_gauge": "Collects rain and snow",
+  "tooltip.weatherinstruments.storm_glass": "Crystals hint at the coming weather"
 }

@@ -53,6 +53,59 @@ final class InstrumentGameTests {
         functions.put("rain_gauge_evaporates", InstrumentGameTests::rainGaugeEvaporates);
         functions.put("rain_gauge_bucket", InstrumentGameTests::rainGaugeBucket);
         functions.put("rain_gauge_bottle", InstrumentGameTests::rainGaugeBottle);
+        functions.put("storm_glass_floor_placement", helper -> floorPlacement(helper, WIBlocks.STORM_GLASS.get()));
+        functions.put("storm_glass_signal", InstrumentGameTests::stormGlassSignal);
+        functions.put("storm_glass_cycle_disabled", InstrumentGameTests::stormGlassCycleDisabled);
+    }
+
+    /** G11: the storm glass says which weather is coming: clear 0, rain 8, storm 15. */
+    private static void stormGlassSignal(GameTestHelper helper) {
+        BarometerGameTests.useFastUpdates();
+        BlockPos glass = new BlockPos(3, 1, 3);
+        BlockPos comparator = new BlockPos(3, 1, 2);
+        helper.setBlock(glass, WIBlocks.STORM_GLASS.get());
+        comparator(helper, comparator, Direction.SOUTH);
+        var data = helper.getLevel().getServer().getWeatherData();
+        // Clear, rain far beyond the 12000-tick horizon: shows clear.
+        weather(data, false, false, 50000, 170000);
+        helper.runAfterDelay(5, () -> {
+            helper.assertValueEqual(comparatorSignal(helper, comparator), 0, "storm glass, clear ahead");
+            // Rain in 1000 ticks: shows rain.
+            weather(data, false, false, 1000, 170000);
+            helper.runAfterDelay(5, () -> {
+                helper.assertValueEqual(comparatorSignal(helper, comparator), 8, "storm glass, rain ahead");
+                // Raining, thunder in 500 ticks: shows the storm.
+                weather(data, true, false, 9000, 500);
+                helper.runAfterDelay(5, () -> {
+                    helper.assertValueEqual(comparatorSignal(helper, comparator), 15, "storm glass, storm ahead");
+                    helper.getLevel().getServer().setWeatherParameters(0, 0, false, false);
+                    helper.succeed();
+                });
+            });
+        });
+    }
+
+    /** G10 for the storm glass: with the weather cycle off it outputs 0 (clear stays clear). */
+    private static void stormGlassCycleDisabled(GameTestHelper helper) {
+        BarometerGameTests.useFastUpdates();
+        BlockPos glass = new BlockPos(3, 1, 3);
+        BlockPos comparator = new BlockPos(3, 1, 2);
+        weather(helper.getLevel().getServer().getWeatherData(), false, false, 200, 170000);
+        helper.setBlock(glass, WIBlocks.STORM_GLASS.get());
+        comparator(helper, comparator, Direction.SOUTH);
+        helper.runAfterDelay(10, () -> {
+            helper.assertValueEqual(comparatorSignal(helper, comparator), 0, "storm glass, weather cycle off");
+            helper.succeed();
+        });
+    }
+
+    private static void weather(net.minecraft.world.level.saveddata.WeatherData data, boolean raining, boolean thundering,
+                                int rainTime, int thunderTime) {
+        data.setClearWeatherTime(0);
+        data.setRaining(raining);
+        data.setThundering(thundering);
+        data.setRainTime(rainTime);
+        data.setThunderTime(thunderTime);
     }
 
     private static final BlockPos GAUGE = new BlockPos(3, 1, 3);

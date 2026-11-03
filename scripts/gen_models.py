@@ -231,6 +231,18 @@ def rain_gauge_model():
     return m
 
 
+# ---- Storm glass (SPEC.md 5.2) ------------------------------------------------------------------
+
+def storm_glass_model():
+    m = Model(turn=False)
+    m.box(4, 0, 4, 12, 2, 12, "#oak")                    # stand
+    m.box(3.6, 1.6, 3.6, 12.4, 2.4, 12.4, "#copper")     # belt
+    glass_container(m, 5, 2, 5, 11, 14, 11)              # flask; liquid and crystals are the renderer
+    m.box(4.5, 14, 4.5, 11.5, 15.2, 11.5, "#copper")     # lid
+    m.box(7, 15.2, 7, 9, 16, 9, "#copper")               # knob
+    return m
+
+
 def single_state(model):
     return {"variants": {"": {"model": model}}}
 
@@ -292,6 +304,12 @@ def main():
                                                      "#copper"))
     write("blockstates/rain_gauge.json", facing_variants(NS + ":block/rain_gauge"))
     simple_item("rain_gauge", "rain_gauge")
+
+    glass = storm_glass_model()
+    write("models/block/storm_glass.json", glass.json({"copper": COPPER_TEXTURES[0], "oak": "minecraft:block/oak_planks",
+                                                       "glass": NS + ":block/instrument_glass"}, "#copper"))
+    write("blockstates/storm_glass.json", single_state(NS + ":block/storm_glass"))
+    simple_item("storm_glass", "storm_glass")
 
 
 if __name__ == "__main__":

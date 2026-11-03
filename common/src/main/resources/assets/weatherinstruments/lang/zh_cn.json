@@ -37,5 +37,6 @@
   "block.weatherinstruments.wind_sock": "风向袋",
   "tooltip.weatherinstruments.wind_sock": "显示风力大小",
   "block.weatherinstruments.rain_gauge": "雨量计",
-  "tooltip.weatherinstruments.rain_gauge": "收集雨水和雪"
+  "tooltip.weatherinstruments.rain_gauge": "收集雨水和雪",
+  "tooltip.weatherinstruments.storm_glass": "晶体预示即将到来的天气"
 }

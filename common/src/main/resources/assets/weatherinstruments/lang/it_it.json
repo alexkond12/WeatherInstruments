@@ -37,5 +37,6 @@
   "block.weatherinstruments.wind_sock": "Manica a vento",
   "tooltip.weatherinstruments.wind_sock": "Mostra la forza del vento",
   "block.weatherinstruments.rain_gauge": "Pluviometro",
-  "tooltip.weatherinstruments.rain_gauge": "Raccoglie pioggia e neve"
+  "tooltip.weatherinstruments.rain_gauge": "Raccoglie pioggia e neve",
+  "tooltip.weatherinstruments.storm_glass": "I cristalli annunciano il tempo in arrivo"
 }

@@ -14,7 +14,9 @@ DATA = os.path.join(HERE, "..", "common", "src", "main", "resources", "data")
 
 STAGE_PREFIXES = ["", "exposed_", "weathered_", "oxidized_"]
 BAROMETERS = [w + p + "barometer" for w in ("", "waxed_") for p in STAGE_PREFIXES]
-INSTRUMENTS = BAROMETERS + ["thermometer", "weather_vane", "anemometer", "wind_sock", "rain_gauge"]
+INSTRUMENTS = BAROMETERS + ["thermometer", "weather_vane", "anemometer", "wind_sock", "rain_gauge", "storm_glass"]
+# The storm glass breaks with any tool (SPEC.md 5.0), so it is not in the pickaxe tags.
+COPPER_INSTRUMENTS = [i for i in INSTRUMENTS if i != "storm_glass"]
 
 
 def write(rel, data):
@@ -114,6 +116,16 @@ def main():
         "key": {"C": "minecraft:copper_ingot", "G": "minecraft:glass", "S": "#minecraft:wooden_slabs"},
         "result": {"id": NS + ":rain_gauge"},
     })
+    write("%s/recipe/storm_glass.json" % NS, {
+        "type": "minecraft:crafting_shaped",
+        "category": "redstone",
+        "pattern": [" C ", "GAG", " S "],
+        "key": {"C": "minecraft:copper_ingot", "G": "minecraft:glass", "A": "minecraft:amethyst_shard",
+                "S": "#minecraft:wooden_slabs"},
+        "result": {"id": NS + ":storm_glass"},
+    })
+    write("%s/advancement/recipes/redstone/storm_glass.json" % NS,
+          recipe_unlock(["storm_glass"], "has_amethyst_shard", "minecraft:amethyst_shard"))
     write("%s/advancement/recipes/redstone/barometer.json" % NS,
           recipe_unlock(["barometer", "thermometer", "weather_vane", "anemometer", "rain_gauge"], "has_copper_ingot",
                         "minecraft:copper_ingot"))
@@ -123,8 +135,8 @@ def main():
           recipe_unlock(waxing, "has_honeycomb", "minecraft:honeycomb"))
 
     # ---- Tags (SPEC.md 5.0) ----
-    write("minecraft/tags/block/mineable/pickaxe.json", {"values": ids(INSTRUMENTS)})
-    write("minecraft/tags/block/needs_stone_tool.json", {"values": ids(INSTRUMENTS)})
+    write("minecraft/tags/block/mineable/pickaxe.json", {"values": ids(COPPER_INSTRUMENTS)})
+    write("minecraft/tags/block/needs_stone_tool.json", {"values": ids(COPPER_INSTRUMENTS)})
     for kind in ("block", "item"):
         write("%s/tags/%s/barometers.json" % (NS, kind), {"values": ids(BAROMETERS)})
         write("%s/tags/%s/instruments.json" % (NS, kind), {"values": ids(INSTRUMENTS)})
