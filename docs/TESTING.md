@@ -38,3 +38,23 @@ Create a world: *Creative*, *Superflat*.
 | 7 | `/gamerule minecraft:advance_weather false`, then `/weatherinstruments forecast` | "Weather cycle is disabled" and no changes expected. |
 | 8 | In the Nether: `/weatherinstruments forecast` | "No weather in this dimension". |
 | 9 | Look at `config/weatherinstruments.json` | Created with every option and its default value. |
+
+### Barometer
+
+```mcfunction
+/give @s weatherinstruments:barometer 4
+/give @s minecraft:honeycomb 4
+/give @s minecraft:iron_axe
+/give @s minecraft:comparator 2
+```
+
+| # | Action | Expected |
+|---|---|---|
+| B1 | Place the barometer on the side of a block; try the floor and a ceiling | It hangs on walls only, dial towards you, "Clear" sector on the left. |
+| B2 | Break the wall block behind it | The barometer drops as an item. |
+| B3 | `/weather rain 1200`, look at the needle; `/weather clear 100000` | The needle swings smoothly (no jumps) to "Clear" (left, cyan), then while the forced clear weather lasts it stays on "Clear". |
+| B4 | `/weather thunder 600` | Needle on "Clear" if the storm ends within the horizon, otherwise on "Thunderstorm" (right, purple). Compare with `/weatherinstruments forecast`. |
+| B5 | Comparator behind the barometer's wall block, and one right next to the barometer | Both show the same signal; it grows as the forecast change comes closer. |
+| B6 | Honeycomb on the barometer, then an axe twice on a waxed exposed one | Wax particles and sound; axe: wax off, then scrape, with particles and sounds. Facing and needle stay. |
+| B7 | Hover the item in the inventory | Two grey lines: what it does and how many minutes ahead it sees. Creative tab: *Functional Blocks*. |
+| B8 | Look at the glass from the side and from far away | Walls of the glass visible, no flickering, no missing frame lines. |

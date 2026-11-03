@@ -1,0 +1,19 @@
+package io.github.alexkond12.weatherinstruments.block.entity;
+
+import io.github.alexkond12.weatherinstruments.block.WIBlocks;
+import io.github.alexkond12.weatherinstruments.platform.RegistrySink;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+
+import java.util.function.Supplier;
+
+/** Block entity types of the mod; created by the loaders through {@link RegistrySink}. */
+public final class WIBlockEntities {
+    public static Supplier<BlockEntityType<BarometerBlockEntity>> BAROMETER;
+
+    private WIBlockEntities() {
+    }
+
+    public static void registerAll(RegistrySink sink) {
+        BAROMETER = sink.blockEntity("barometer", BarometerBlockEntity::new, WIBlocks::barometers);
+    }
+}

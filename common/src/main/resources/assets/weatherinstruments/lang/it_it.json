@@ -8,6 +8,8 @@
   "block.weatherinstruments.waxed_weathered_barometer": "Barometro corroso cerato",
   "block.weatherinstruments.waxed_oxidized_barometer": "Barometro ossidato cerato",
   "block.weatherinstruments.storm_glass": "Vetro della tempesta",
+  "tooltip.weatherinstruments.barometer": "Mostra i prossimi cambi di meteo",
+  "tooltip.weatherinstruments.barometer.range": "Prevede con %s minuti di anticipo",
   "weatherinstruments.weather.clear": "Sereno",
   "weatherinstruments.weather.rain": "Pioggia",
   "weatherinstruments.weather.storm": "Temporale",

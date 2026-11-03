@@ -8,6 +8,8 @@
   "block.weatherinstruments.waxed_weathered_barometer": "Cilalı Yıpranmış Barometre",
   "block.weatherinstruments.waxed_oxidized_barometer": "Cilalı Oksitlenmiş Barometre",
   "block.weatherinstruments.storm_glass": "Fırtına Camı",
+  "tooltip.weatherinstruments.barometer": "Yaklaşan hava değişimlerini gösterir",
+  "tooltip.weatherinstruments.barometer.range": "%s dakika ilerisini görür",
   "weatherinstruments.weather.clear": "Açık",
   "weatherinstruments.weather.rain": "Yağmur",
   "weatherinstruments.weather.storm": "Fırtına",

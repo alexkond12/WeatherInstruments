@@ -1,0 +1,28 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_honeycomb": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:honeycomb"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_honeycomb"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "weatherinstruments:waxed_barometer",
+      "weatherinstruments:waxed_exposed_barometer",
+      "weatherinstruments:waxed_weathered_barometer",
+      "weatherinstruments:waxed_oxidized_barometer"
+    ]
+  }
+}

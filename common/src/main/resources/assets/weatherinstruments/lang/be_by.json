@@ -8,6 +8,8 @@
   "block.weatherinstruments.waxed_weathered_barometer": "Васкаваны выветраны барометр",
   "block.weatherinstruments.waxed_oxidized_barometer": "Васкаваны акіслены барометр",
   "block.weatherinstruments.storm_glass": "Штормавае шкло",
+  "tooltip.weatherinstruments.barometer": "Паказвае хуткую змену надвор'я",
+  "tooltip.weatherinstruments.barometer.range": "Бачыць на %s хв наперад",
   "weatherinstruments.weather.clear": "Ясна",
   "weatherinstruments.weather.rain": "Дождж",
   "weatherinstruments.weather.storm": "Навальніца",

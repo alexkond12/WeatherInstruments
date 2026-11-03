@@ -8,6 +8,8 @@
   "block.weatherinstruments.waxed_weathered_barometer": "錆止めされた錆びた気圧計",
   "block.weatherinstruments.waxed_oxidized_barometer": "錆止めされた酸化した気圧計",
   "block.weatherinstruments.storm_glass": "ストームグラス",
+  "tooltip.weatherinstruments.barometer": "天候の変化を事前に示す",
+  "tooltip.weatherinstruments.barometer.range": "%s分先まで予測する",
   "weatherinstruments.weather.clear": "晴れ",
   "weatherinstruments.weather.rain": "雨",
   "weatherinstruments.weather.storm": "雷雨",

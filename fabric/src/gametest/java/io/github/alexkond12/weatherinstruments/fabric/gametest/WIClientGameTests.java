@@ -10,18 +10,27 @@ import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.io.UncheckedIOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
 
 /**
- * Client game test with screenshots (SPEC.md 14.4): starts a real client, builds a scene with
- * commands and checks the screenshots for missing textures. Only uses the parts of the Fabric
- * client game test API that are the same on 26.1.2, 26.2 and 26.3.
+ * Client game test with screenshots (SPEC.md 14.4): starts a real client, builds scenes with commands
+ * and checks the screenshots for missing textures and the client log for missing models, textures
+ * and translations. Only uses the parts of the Fabric client game test API that are the same on
+ * 26.1.2, 26.2 and 26.3.
  */
 public final class WIClientGameTests implements FabricClientGameTest {
     /** Superflat surface: the first air block above the grass. */
-    private static final int SURFACE_Y = -60;
+    private static final int Y = -60;
+    private static final float EYE = 1.62F;
     /** Pixels of the "missing texture" magenta tolerated before the test fails (none expected). */
     private static final int MAX_MISSING_TEXTURE_PIXELS = 0;
+    private static final String[] STAGE_PREFIXES = {"", "exposed_", "weathered_", "oxidized_"};
+    private static final String[] STAGE_NAMES = {"unaffected", "exposed", "weathered", "oxidized"};
 
     @Override
     public void runTest(ClientGameTestContext context) {
@@ -29,23 +38,35 @@ public final class WIClientGameTests implements FabricClientGameTest {
             // F1 like a player: hiding the HUD works differently in 26.1 and 26.2+, the key does not
             // (its code differs too, which is why it comes from the InputConstants of each version).
             context.getInput().pressKey(InputConstants.KEY_F1);
-            world.getServer().runCommand("time set noon");
-            world.getServer().runCommand("weather clear");
-            world.getServer().runCommand("gamerule minecraft:advance_time false");
-            world.getServer().runCommand("gamerule minecraft:advance_weather false");
+            command(world, "time set noon");
+            command(world, "weather clear");
+            command(world, "gamerule minecraft:advance_time false");
+            command(world, "gamerule minecraft:advance_weather false");
+            command(world, "gamemode spectator @a");
 
-            // Pilot scene until the instruments exist: a vanilla copper block in front of the camera.
-            world.getServer().runCommand("setblock 0 " + SURFACE_Y + " 0 minecraft:copper_block");
-            shoot(context, world, "smoke_copper_block", 0.5, SURFACE_Y + 0.2, -2.5, 0.0F, 20.0F);
+            // The barometer hangs on the north side of a stone block and faces north.
+            command(world, "setblock 0 " + Y + " 1 minecraft:stone");
+            for (int stage = 0; stage < STAGE_PREFIXES.length; stage++) {
+                command(world, "setblock 0 " + Y + " 0 weatherinstruments:" + STAGE_PREFIXES[stage] + "barometer[facing=north]");
+                shoot(context, world, "barometer_" + STAGE_NAMES[stage] + "_front", 0.5, Y + 0.5, -0.75, 0.0F, 0.0F);
+            }
+            command(world, "setblock 0 " + Y + " 0 weatherinstruments:barometer[facing=north]");
+            shoot(context, world, "barometer_front", 0.5, Y + 0.5, -0.75, 0.0F, 0.0F);
+            shoot(context, world, "barometer_angle", -0.6, Y + 1.6, -1.0, -45.0F, 40.0F);
+            shoot(context, world, "barometer_side", -0.9, Y + 0.5, 0.05, -90.0F, 0.0F);
         }
+        checkClientLog();
     }
 
-    /** Moves the player, waits for the scene to settle, takes a screenshot and checks it. */
+    private static void command(TestSingleplayerContext world, String command) {
+        world.getServer().runCommand(command);
+    }
+
+    /** Moves the player (eye position x, eyeY, z), waits for the scene to settle, takes a screenshot and checks it. */
     private static void shoot(ClientGameTestContext context, TestSingleplayerContext world, String name,
-                              double x, double y, double z, float yaw, float pitch) {
-        world.getServer().runCommand("gamemode spectator @a");
-        world.getServer().runCommand(String.format(java.util.Locale.ROOT, "tp @a %.2f %.2f %.2f %.1f %.1f", x, y, z, yaw, pitch));
-        context.waitTicks(40);
+                              double x, double eyeY, double z, float yaw, float pitch) {
+        command(world, String.format(Locale.ROOT, "tp @a %.3f %.3f %.3f %.1f %.1f", x, eyeY - EYE, z, yaw, pitch));
+        context.waitTicks(30);
         Path file = context.takeScreenshot(name);
         int missing = countMissingTexturePixels(file);
         WeatherInstruments.LOGGER.info("Client game test: screenshot {} -> {} ({} missing-texture pixels)", name, file, missing);
@@ -73,5 +94,27 @@ public final class WIClientGameTests implements FabricClientGameTest {
             }
         }
         return count;
+    }
+
+    /** Fails if the client log reports missing models, textures or translations of the mod. */
+    private static void checkClientLog() {
+        Path log = Path.of("logs", "latest.log");
+        List<String> problems = new ArrayList<>();
+        try {
+            for (String line : Files.readAllLines(log, StandardCharsets.UTF_8)) {
+                String lower = line.toLowerCase(Locale.ROOT);
+                // Resource ids of the mod ("weatherinstruments:block/...") next to a problem word.
+                if (lower.contains(WeatherInstruments.MOD_ID + ":") && (lower.contains("missing") || lower.contains("unable to")
+                        || lower.contains("couldn't") || lower.contains("failed to load") || lower.contains("exception"))) {
+                    problems.add(line);
+                }
+            }
+        } catch (IOException e) {
+            throw new UncheckedIOException("Cannot read the client log " + log.toAbsolutePath(), e);
+        }
+        WeatherInstruments.LOGGER.info("Client game test: client log checked, {} problem lines", problems.size());
+        if (!problems.isEmpty()) {
+            throw new AssertionError("The client log reports problems with the mod:\n" + String.join("\n", problems));
+        }
     }
 }

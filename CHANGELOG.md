@@ -14,3 +14,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - `/weatherinstruments forecast` command (operators): weather timers and the forecast of every
   barometer stage and the storm glass.
 - Automated game tests on Fabric, NeoForge and Forge and a Fabric client test with screenshots.
+- Barometer in 4 copper stages, each also waxed: hangs on walls, needle points at the coming weather,
+  comparator output rises as the change approaches. Ages like vanilla copper; honeycomb waxes, an axe
+  removes wax or scrapes patina. Recipes, recipe unlocks, tags, loot tables, tooltips in 15 languages.

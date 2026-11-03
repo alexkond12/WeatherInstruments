@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "group": "waxed_barometer",
+  "ingredients": [
+    "weatherinstruments:oxidized_barometer",
+    "minecraft:honeycomb"
+  ],
+  "result": {
+    "id": "weatherinstruments:waxed_oxidized_barometer"
+  }
+}

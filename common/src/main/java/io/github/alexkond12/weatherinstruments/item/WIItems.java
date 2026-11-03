@@ -1,0 +1,45 @@
+package io.github.alexkond12.weatherinstruments.item;
+
+import io.github.alexkond12.weatherinstruments.block.CopperAging;
+import io.github.alexkond12.weatherinstruments.block.WIBlocks;
+import io.github.alexkond12.weatherinstruments.config.WIConfig;
+import io.github.alexkond12.weatherinstruments.platform.RegistrySink;
+import io.github.alexkond12.weatherinstruments.text.LangKeys;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.Item;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Supplier;
+
+/** The mod's items: one block item per block, in creative tab order. */
+public final class WIItems {
+    private static final List<Supplier<? extends Item>> CREATIVE_ORDER = new ArrayList<>();
+
+    private WIItems() {
+    }
+
+    /** Items for the creative tab, in display order (the barometers by stage, unwaxed first). */
+    public static List<Item> creativeTabItems() {
+        return CREATIVE_ORDER.stream().<Item>map(Supplier::get).toList();
+    }
+
+    public static void registerAll(RegistrySink sink) {
+        for (int waxed = 0; waxed < 2; waxed++) {
+            for (int stage = 0; stage < CopperAging.STAGES; stage++) {
+                int s = stage;
+                boolean w = waxed == 1;
+                CREATIVE_ORDER.add(sink.item(CopperAging.barometerId(s, w),
+                        p -> new InstrumentBlockItem(WIBlocks.barometer(s, w), p, () -> barometerTooltip(s)),
+                        () -> new Item.Properties().useBlockDescriptionPrefix()));
+            }
+        }
+    }
+
+    /** "Shows upcoming weather changes" and "Sees N minutes ahead" for the stage's horizon. */
+    private static List<Component> barometerTooltip(int stage) {
+        int minutes = Math.max(1, Math.round(WIConfig.get().barometerHorizon(stage) / 1200.0F));
+        return List.of(Component.translatable(LangKeys.TOOLTIP_BAROMETER),
+                Component.translatable(LangKeys.TOOLTIP_BAROMETER_RANGE, minutes));
+    }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "weatherinstruments:block/barometer_template",
+  "textures": {
+    "copper": "minecraft:block/exposed_copper"
+  }
+}

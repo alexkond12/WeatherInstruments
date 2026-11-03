@@ -21,6 +21,10 @@ public final class LangKeys {
     public static final String BLOCK_OXIDIZED_BAROMETER = BLOCK_PREFIX + "oxidized_barometer";
     public static final String BLOCK_STORM_GLASS = BLOCK_PREFIX + "storm_glass";
 
+    // ---- Item tooltips --------------------------------------------------------------------
+    public static final String TOOLTIP_BAROMETER = "tooltip.weatherinstruments.barometer";
+    public static final String TOOLTIP_BAROMETER_RANGE = "tooltip.weatherinstruments.barometer.range";
+
     // ---- Weather kinds (one per WeatherKind) ------------------------------------------------
     public static final String WEATHER_PREFIX = P + "weather.";
     public static final String WEATHER_CLEAR = WEATHER_PREFIX + "clear";

@@ -8,6 +8,8 @@
   "block.weatherinstruments.waxed_weathered_barometer": "Baromètre érodé ciré",
   "block.weatherinstruments.waxed_oxidized_barometer": "Baromètre oxydé ciré",
   "block.weatherinstruments.storm_glass": "Verre tempête",
+  "tooltip.weatherinstruments.barometer": "Indique les prochains changements de météo",
+  "tooltip.weatherinstruments.barometer.range": "Prévoit %s minutes à l'avance",
   "weatherinstruments.weather.clear": "Dégagé",
   "weatherinstruments.weather.rain": "Pluie",
   "weatherinstruments.weather.storm": "Orage",

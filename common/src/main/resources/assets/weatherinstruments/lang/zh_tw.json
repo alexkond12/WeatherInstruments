@@ -8,6 +8,8 @@
   "block.weatherinstruments.waxed_weathered_barometer": "上蠟的風化氣壓計",
   "block.weatherinstruments.waxed_oxidized_barometer": "上蠟的氧化氣壓計",
   "block.weatherinstruments.storm_glass": "風暴瓶",
+  "tooltip.weatherinstruments.barometer": "顯示即將到來的天氣變化",
+  "tooltip.weatherinstruments.barometer.range": "可預知%s分鐘後的天氣",
   "weatherinstruments.weather.clear": "晴",
   "weatherinstruments.weather.rain": "雨",
   "weatherinstruments.weather.storm": "雷雨",

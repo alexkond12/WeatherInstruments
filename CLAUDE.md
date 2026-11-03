@@ -29,7 +29,9 @@
 ./gradlew buildAllTargets                               # все цели в ./dist
 ./gradlew :fabric:runClient -Pmc_target=26.3 -Pwi_loaders=fabric
 python scripts/translations.py                          # пересобрать lang/*.json
-python scripts/gen_textures.py                          # иконки из символьных карт концепта
+python scripts/gen_textures.py                          # иконки и текстуры из символьных карт концепта
+python scripts/gen_models.py                            # blockstates и модели из геометрии концепта
+python scripts/gen_data.py                              # рецепты, теги, таблицы добычи
 python scripts/gen_test_structure.py                    # площадка 7x7x7 для GameTest
 # игровые автотесты (ТЗ 14.3-14.4; имена задач проверены на 26.1.2, 26.2, 26.3):
 ./gradlew :fabric:runGameTest -Pmc_target=26.3 -Pwi_loaders=fabric           # серверные GameTest

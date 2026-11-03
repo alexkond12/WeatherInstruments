@@ -1,0 +1,69 @@
+package io.github.alexkond12.weatherinstruments.block;
+
+import io.github.alexkond12.weatherinstruments.platform.RegistrySink;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Supplier;
+
+/** The mod's blocks: factories and registration order, without loader code (SPEC.md 3.4). */
+public final class WIBlocks {
+    /** Map colours of the vanilla copper stages. */
+    private static final MapColor[] COPPER_COLORS = {
+            MapColor.COLOR_ORANGE, MapColor.TERRACOTTA_LIGHT_GRAY, MapColor.WARPED_STEM, MapColor.WARPED_NYLIUM};
+
+    /** [stage][waxed ? 1 : 0] */
+    @SuppressWarnings("unchecked")
+    private static final Supplier<? extends BarometerBlock>[][] BAROMETERS = new Supplier[CopperAging.STAGES][2];
+    private static final List<Supplier<? extends Block>> ALL = new ArrayList<>();
+
+    private WIBlocks() {
+    }
+
+    public static BarometerBlock barometer(int stage, boolean waxed) {
+        return BAROMETERS[stage][waxed ? 1 : 0].get();
+    }
+
+    /** All 8 barometer blocks: unwaxed stages 0..3, then waxed stages 0..3. */
+    public static List<Block> barometers() {
+        List<Block> list = new ArrayList<>();
+        for (int waxed = 0; waxed < 2; waxed++) {
+            for (int stage = 0; stage < CopperAging.STAGES; stage++) {
+                list.add(BAROMETERS[stage][waxed].get());
+            }
+        }
+        return list;
+    }
+
+    /** Every block of the mod, in registration order. */
+    public static List<Block> all() {
+        return ALL.stream().<Block>map(Supplier::get).toList();
+    }
+
+    public static void registerAll(RegistrySink sink) {
+        for (int waxed = 0; waxed < 2; waxed++) {
+            for (int stage = 0; stage < CopperAging.STAGES; stage++) {
+                int s = stage;
+                Supplier<? extends BarometerBlock> block = waxed == 1
+                        ? sink.block(CopperAging.barometerId(s, true), p -> new BarometerBlock(s, true, p), () -> copper(s))
+                        : sink.block(CopperAging.barometerId(s, false), p -> new WeatheringBarometerBlock(s, p), () -> copper(s).randomTicks());
+                BAROMETERS[stage][waxed] = block;
+                ALL.add(block);
+            }
+        }
+    }
+
+    /** SPEC.md 5.0: copper sound, strength 3.0 / 6.0, needs a stone pickaxe, not a full block. */
+    private static BlockBehaviour.Properties copper(int stage) {
+        return BlockBehaviour.Properties.of()
+                .mapColor(COPPER_COLORS[stage])
+                .strength(3.0F, 6.0F)
+                .sound(SoundType.COPPER)
+                .requiresCorrectToolForDrops()
+                .noOcclusion();
+    }
+}

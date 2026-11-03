@@ -8,6 +8,8 @@
   "block.weatherinstruments.waxed_weathered_barometer": "Gewachstes verwittertes Barometer",
   "block.weatherinstruments.waxed_oxidized_barometer": "Gewachstes oxidiertes Barometer",
   "block.weatherinstruments.storm_glass": "Sturmglas",
+  "tooltip.weatherinstruments.barometer": "Zeigt bevorstehende Wetterwechsel",
+  "tooltip.weatherinstruments.barometer.range": "Sieht %s Minuten voraus",
   "weatherinstruments.weather.clear": "Klar",
   "weatherinstruments.weather.rain": "Regen",
   "weatherinstruments.weather.storm": "Gewitter",

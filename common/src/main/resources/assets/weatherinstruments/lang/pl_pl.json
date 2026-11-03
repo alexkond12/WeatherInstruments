@@ -8,6 +8,8 @@
   "block.weatherinstruments.waxed_weathered_barometer": "Woskowany zaśniedziały barometr",
   "block.weatherinstruments.waxed_oxidized_barometer": "Woskowany utleniony barometr",
   "block.weatherinstruments.storm_glass": "Szkło burzowe",
+  "tooltip.weatherinstruments.barometer": "Pokazuje nadchodzące zmiany pogody",
+  "tooltip.weatherinstruments.barometer.range": "Widzi %s min naprzód",
   "weatherinstruments.weather.clear": "Bezchmurnie",
   "weatherinstruments.weather.rain": "Deszcz",
   "weatherinstruments.weather.storm": "Burza",

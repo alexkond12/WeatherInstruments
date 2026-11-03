@@ -18,6 +18,9 @@
   "entrypoints": {
     "main": [
       "io.github.alexkond12.weatherinstruments.fabric.WeatherInstrumentsFabric"
+    ],
+    "client": [
+      "io.github.alexkond12.weatherinstruments.fabric.WeatherInstrumentsFabricClient"
     ]
   },
   "depends": {

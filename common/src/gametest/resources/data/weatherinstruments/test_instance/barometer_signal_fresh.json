@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "function": "weatherinstruments:barometer_signal_fresh",
+  "environment": "weatherinstruments:weather/barometer_signal_fresh",
+  "structure": "weatherinstruments:empty7",
+  "max_ticks": 400
+}

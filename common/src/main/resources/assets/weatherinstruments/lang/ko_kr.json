@@ -8,6 +8,8 @@
   "block.weatherinstruments.waxed_weathered_barometer": "밀랍칠한 녹슨 기압계",
   "block.weatherinstruments.waxed_oxidized_barometer": "밀랍칠한 산화된 기압계",
   "block.weatherinstruments.storm_glass": "스톰 글라스",
+  "tooltip.weatherinstruments.barometer": "다가오는 날씨 변화를 보여 줍니다",
+  "tooltip.weatherinstruments.barometer.range": "%s분 앞까지 내다봅니다",
   "weatherinstruments.weather.clear": "맑음",
   "weatherinstruments.weather.rain": "비",
   "weatherinstruments.weather.storm": "뇌우",

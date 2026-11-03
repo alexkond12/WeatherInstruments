@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "weatherinstruments:block/oxidized_barometer"
+    },
+    "facing=east": {
+      "model": "weatherinstruments:block/oxidized_barometer",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "weatherinstruments:block/oxidized_barometer",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "weatherinstruments:block/oxidized_barometer",
+      "y": 270
+    }
+  }
+}

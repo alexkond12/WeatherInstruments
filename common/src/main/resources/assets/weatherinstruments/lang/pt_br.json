@@ -8,6 +8,8 @@
   "block.weatherinstruments.waxed_weathered_barometer": "Barômetro Desgastado Encerado",
   "block.weatherinstruments.waxed_oxidized_barometer": "Barômetro Oxidado Encerado",
   "block.weatherinstruments.storm_glass": "Vidro de Tempestade",
+  "tooltip.weatherinstruments.barometer": "Mostra as próximas mudanças de clima",
+  "tooltip.weatherinstruments.barometer.range": "Prevê com %s minutos de antecedência",
   "weatherinstruments.weather.clear": "Limpo",
   "weatherinstruments.weather.rain": "Chuva",
   "weatherinstruments.weather.storm": "Tempestade",

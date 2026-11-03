@@ -8,6 +8,8 @@
   "block.weatherinstruments.waxed_weathered_barometer": "Вощёный состаренный барометр",
   "block.weatherinstruments.waxed_oxidized_barometer": "Вощёный окисленный барометр",
   "block.weatherinstruments.storm_glass": "Штормовое стекло",
+  "tooltip.weatherinstruments.barometer": "Показывает скорую смену погоды",
+  "tooltip.weatherinstruments.barometer.range": "Видит на %s мин вперёд",
   "weatherinstruments.weather.clear": "Ясно",
   "weatherinstruments.weather.rain": "Дождь",
   "weatherinstruments.weather.storm": "Гроза",
