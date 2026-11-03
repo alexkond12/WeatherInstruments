@@ -29,5 +29,7 @@
   "weatherinstruments.command.forecast.stage": "%1$s (%2$s): %3$s",
   "weatherinstruments.command.forecast.disabled": "Цикл погоди вимкнено",
   "block.weatherinstruments.thermometer": "Термометр",
-  "tooltip.weatherinstruments.thermometer": "Показує температуру місцевості"
+  "tooltip.weatherinstruments.thermometer": "Показує температуру місцевості",
+  "block.weatherinstruments.weather_vane": "Флюгер",
+  "tooltip.weatherinstruments.weather_vane": "Показує, звідки дме вітер"
 }

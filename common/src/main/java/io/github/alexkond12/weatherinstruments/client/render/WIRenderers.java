@@ -20,5 +20,6 @@ public final class WIRenderers {
     public static void registerAll(Registrar registrar) {
         registrar.register(WIBlockEntities.BAROMETER.get(), BarometerRenderer::new);
         registrar.register(WIBlockEntities.THERMOMETER.get(), ThermometerRenderer::new);
+        registrar.register(WIBlockEntities.WEATHER_VANE.get(), WeatherVaneRenderer::new);
     }
 }

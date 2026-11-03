@@ -21,6 +21,7 @@ public final class WIBlocks {
     private static final Supplier<? extends BarometerBlock>[][] BAROMETERS = new Supplier[CopperAging.STAGES][2];
     private static final List<Supplier<? extends Block>> ALL = new ArrayList<>();
     public static Supplier<ThermometerBlock> THERMOMETER;
+    public static Supplier<WeatherVaneBlock> WEATHER_VANE;
 
     private WIBlocks() {
     }
@@ -57,6 +58,7 @@ public final class WIBlocks {
             }
         }
         THERMOMETER = add(sink.block("thermometer", ThermometerBlock::new, () -> copper(0)));
+        WEATHER_VANE = add(sink.block("weather_vane", WeatherVaneBlock::new, () -> copper(0)));
     }
 
     private static <B extends Block> Supplier<B> add(Supplier<B> block) {

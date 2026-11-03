@@ -29,5 +29,7 @@
   "weatherinstruments.command.forecast.stage": "%1$s (%2$s): %3$s",
   "weatherinstruments.command.forecast.disabled": "날씨 주기가 비활성화되어 있습니다",
   "block.weatherinstruments.thermometer": "온도계",
-  "tooltip.weatherinstruments.thermometer": "주변 온도를 보여 줍니다"
+  "tooltip.weatherinstruments.thermometer": "주변 온도를 보여 줍니다",
+  "block.weatherinstruments.weather_vane": "풍향계",
+  "tooltip.weatherinstruments.weather_vane": "바람이 불어오는 방향을 가리킵니다"
 }

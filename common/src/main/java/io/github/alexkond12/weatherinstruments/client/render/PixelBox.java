@@ -19,15 +19,21 @@ public final class PixelBox {
 
     /**
      * A sprite plus, optionally, a fixed texel region {@code [u0,v0]..[u1,v1]} (pixels of the 16x16 texture).
-     * Without a region the UVs follow the box coordinates.
+     * Without a region the UVs follow the box coordinates, shifted by {@code [ox,oy,oz]}: parts drawn
+     * relative to a rotation point pass that point, so their UVs follow their block coordinates.
      */
-    public record Material(TextureAtlasSprite sprite, boolean fixedRegion, float u0, float v0, float u1, float v1) {
+    public record Material(TextureAtlasSprite sprite, boolean fixedRegion, float u0, float v0, float u1, float v1,
+                           float ox, float oy, float oz) {
         public static Material byPosition(TextureAtlasSprite sprite) {
-            return new Material(sprite, false, 0, 0, 0, 0);
+            return byPosition(sprite, 0, 0, 0);
+        }
+
+        public static Material byPosition(TextureAtlasSprite sprite, float ox, float oy, float oz) {
+            return new Material(sprite, false, 0, 0, 0, 0, ox, oy, oz);
         }
 
         public static Material region(TextureAtlasSprite sprite, float u0, float v0, float u1, float v1) {
-            return new Material(sprite, true, u0, v0, u1, v1);
+            return new Material(sprite, true, u0, v0, u1, v1, 0, 0, 0);
         }
     }
 
@@ -38,6 +44,10 @@ public final class PixelBox {
     public static void draw(PoseStack.Pose pose, VertexConsumer buffer, Material material, int light,
                             float x0, float y0, float z0, float x1, float y1, float z1) {
         float ax = x0 * PX, ay = y0 * PX, az = z0 * PX, bx = x1 * PX, by = y1 * PX, bz = z1 * PX;
+        // Texture coordinates use the shifted box.
+        x0 += material.ox(); x1 += material.ox();
+        y0 += material.oy(); y1 += material.oy();
+        z0 += material.oz(); z1 += material.oz();
         // Each face: four corners counter-clockwise seen from outside, with UV following JSON model defaults.
         // North (-Z)
         face(pose, buffer, material, light, 0, 0, -1,

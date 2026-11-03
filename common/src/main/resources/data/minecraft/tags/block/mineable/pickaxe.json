@@ -8,6 +8,7 @@
     "weatherinstruments:waxed_exposed_barometer",
     "weatherinstruments:waxed_weathered_barometer",
     "weatherinstruments:waxed_oxidized_barometer",
-    "weatherinstruments:thermometer"
+    "weatherinstruments:thermometer",
+    "weatherinstruments:weather_vane"
   ]
 }

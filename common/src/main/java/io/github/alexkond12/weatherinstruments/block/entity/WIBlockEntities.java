@@ -11,6 +11,7 @@ import java.util.function.Supplier;
 public final class WIBlockEntities {
     public static Supplier<BlockEntityType<BarometerBlockEntity>> BAROMETER;
     public static Supplier<BlockEntityType<ThermometerBlockEntity>> THERMOMETER;
+    public static Supplier<BlockEntityType<WeatherVaneBlockEntity>> WEATHER_VANE;
 
     private WIBlockEntities() {
     }
@@ -18,5 +19,6 @@ public final class WIBlockEntities {
     public static void registerAll(RegistrySink sink) {
         BAROMETER = sink.blockEntity("barometer", BarometerBlockEntity::new, WIBlocks::barometers);
         THERMOMETER = sink.blockEntity("thermometer", ThermometerBlockEntity::new, () -> List.of(WIBlocks.THERMOMETER.get()));
+        WEATHER_VANE = sink.blockEntity("weather_vane", WeatherVaneBlockEntity::new, () -> List.of(WIBlocks.WEATHER_VANE.get()));
     }
 }

@@ -19,3 +19,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
   removes wax or scrapes patina. Recipes, recipe unlocks, tags, loot tables, tooltips in 15 languages.
 - Thermometer: hangs on walls, the red column shows the biome temperature (colder at height and in
   rain or storms), comparator output 0..15.
+- Weather vane: the arrow turns into the deterministic wind (smoothly, sways more in storms), the
+  compass cross points to the real north; comparator output is the compass point 0..15. Sheltered,
+  it stays where it is.

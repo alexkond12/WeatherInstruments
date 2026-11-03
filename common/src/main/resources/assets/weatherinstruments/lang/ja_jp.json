@@ -29,5 +29,7 @@
   "weatherinstruments.command.forecast.stage": "%1$s（%2$s）: %3$s",
   "weatherinstruments.command.forecast.disabled": "天候サイクルは無効です",
   "block.weatherinstruments.thermometer": "温度計",
-  "tooltip.weatherinstruments.thermometer": "その場所の気温を示す"
+  "tooltip.weatherinstruments.thermometer": "その場所の気温を示す",
+  "block.weatherinstruments.weather_vane": "風見",
+  "tooltip.weatherinstruments.weather_vane": "風が吹いてくる方角を示す"
 }

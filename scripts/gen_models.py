@@ -48,24 +48,30 @@ class Model:
     # Turning 180 degrees swaps the faces on both horizontal axes.
     TURN = {"north": "south", "south": "north", "west": "east", "east": "west"}
 
-    def __init__(self):
+    def __init__(self, turn=True):
+        """turn=False for floor instruments: the concept already uses north = -Z, nothing to turn."""
         self.elements = []
+        self.turn = turn
 
     def box(self, x0, y0, z0, x1, y1, z1, texture, faces=None, uv=None, cull_back=False):
         """faces: concept face names to draw (default all); uv: {face: [u0, v0, u1, v1]}."""
         f = {}
         for face in (faces or FACES):
-            out = self.TURN.get(face, face)
+            out = self.TURN.get(face, face) if self.turn else face
             entry = {"texture": texture if isinstance(texture, str) else texture.get(face, texture["side"])}
             if uv and face in uv:
                 entry["uv"] = uv[face]
             # The concept back face (z = 0) lies against the wall: cull it like a full face.
             if cull_back and face == "north" and z0 == 0:
                 entry["cullface"] = "south"
+            if face == "down" and y0 == 0:
+                entry["cullface"] = "down"
             f[out] = entry
+        if self.turn:
+            x0, x1, z0, z1 = 16 - x1, 16 - x0, 16 - z1, 16 - z0
         self.elements.append({
-            "from": [r(16 - x1), r(y0), r(16 - z1)],
-            "to": [r(16 - x0), r(y1), r(16 - z0)],
+            "from": [r(x0), r(y0), r(z0)],
+            "to": [r(x1), r(y1), r(z1)],
             "faces": f,
         })
 
@@ -146,6 +152,25 @@ def thermometer_model():
     return m
 
 
+# ---- Weather vane (SPEC.md 5.3) ----------------------------------------------------------------
+
+def weather_vane_model():
+    m = Model(turn=False)
+    m.box(6, 0, 6, 10, 1, 10, "#iron")              # base
+    m.box(7.5, 1, 7.5, 8.5, 15, 8.5, "#iron")       # pole
+    m.box(7.75, 9, 2, 8.25, 9.5, 14, "#iron")       # north-south bar
+    m.box(2, 9, 7.75, 14, 9.5, 8.25, "#iron")       # west-east bar
+    # Compass marks 1.2 px wide on top of the bars; north is red. The arrow is the block entity renderer.
+    m.mark(7.4, 9.5, 1.9, 8.6, 10.7, 3.1, "red")
+    for x, z in ((8, 13.5), (2.5, 8), (13.5, 8)):
+        m.box(x - 0.6, 9.5, z - 0.6, x + 0.6, 10.7, z + 0.6, "#copper")
+    return m
+
+
+def single_state(model):
+    return {"variants": {"": {"model": model}}}
+
+
 def facing_variants(model):
     return {"variants": {
         "facing=%s" % facing: dict({"model": model}, **({"y": y} if y else {}))
@@ -179,6 +204,13 @@ def main():
     write("blockstates/thermometer.json", facing_variants(NS + ":block/thermometer"))
     simple_item("thermometer", "thermometer")
     print("thermometer: %d elements" % len(thermometer.elements))
+
+    vane = weather_vane_model()
+    write("models/block/weather_vane.json", vane.json(
+        {"copper": COPPER_TEXTURES[0], "iron": "minecraft:block/iron_block", "marks": NS + ":block/marks"}, "#copper"))
+    write("blockstates/weather_vane.json", single_state(NS + ":block/weather_vane"))
+    simple_item("weather_vane", "weather_vane")
+    print("weather vane: %d elements" % len(vane.elements))
 
 
 if __name__ == "__main__":

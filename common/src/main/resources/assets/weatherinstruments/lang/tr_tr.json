@@ -29,5 +29,7 @@
   "weatherinstruments.command.forecast.stage": "%1$s (%2$s): %3$s",
   "weatherinstruments.command.forecast.disabled": "Hava döngüsü devre dışı",
   "block.weatherinstruments.thermometer": "Termometre",
-  "tooltip.weatherinstruments.thermometer": "Bulunduğu yerin sıcaklığını gösterir"
+  "tooltip.weatherinstruments.thermometer": "Bulunduğu yerin sıcaklığını gösterir",
+  "block.weatherinstruments.weather_vane": "Rüzgâr Gülü",
+  "tooltip.weatherinstruments.weather_vane": "Rüzgârın nereden estiğini gösterir"
 }

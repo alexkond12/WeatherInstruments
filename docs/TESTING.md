@@ -66,3 +66,12 @@ Create a world: *Creative*, *Superflat*.
 | T1 | Hang it on a wall in plains, a snowy biome and a desert | Column about half, low, full; the scale on the left, the warm (orange) mark top right, the cold (blue) mark bottom right. |
 | T2 | `/weather rain` while it hangs under the open sky | The column drops a little, smoothly; under a roof it stays. |
 | T3 | Comparator next to it | Signal matches the column height (0..15). |
+
+### Weather vane
+
+| # | Action | Expected |
+|---|---|---|
+| V1 | Place it on a block, break the block below | Stands on the floor only, drops when the support goes. |
+| V2 | Watch it for a minute in clear weather, then `/weather thunder` | The arrow turns slowly and smoothly; in the storm it sways more. The red mark is on the north side (`F3`: facing north). |
+| V3 | Put a block above it | The arrow stops where it is; the comparator keeps its value. |
+| V4 | Comparator next to it, compare with `F3` and the arrow | 0 = wind from the north, 4 = east, 8 = south, 12 = west. |

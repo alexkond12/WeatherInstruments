@@ -36,6 +36,7 @@ public final class WIItems {
             }
         }
         instrument(sink, "thermometer", WIBlocks.THERMOMETER);
+        instrument(sink, "weather_vane", WIBlocks.WEATHER_VANE);
     }
 
     /** A block item with the one-line tooltip {@code tooltip.weatherinstruments.<id>}. */

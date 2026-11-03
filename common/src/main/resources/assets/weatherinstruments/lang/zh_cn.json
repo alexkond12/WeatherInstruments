@@ -29,5 +29,7 @@
   "weatherinstruments.command.forecast.stage": "%1$s（%2$s）：%3$s",
   "weatherinstruments.command.forecast.disabled": "天气循环已禁用",
   "block.weatherinstruments.thermometer": "温度计",
-  "tooltip.weatherinstruments.thermometer": "显示当地温度"
+  "tooltip.weatherinstruments.thermometer": "显示当地温度",
+  "block.weatherinstruments.weather_vane": "风向标",
+  "tooltip.weatherinstruments.weather_vane": "指示风吹来的方向"
 }

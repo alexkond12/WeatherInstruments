@@ -29,5 +29,7 @@
   "weatherinstruments.command.forecast.stage": "%1$s (%2$s): %3$s",
   "weatherinstruments.command.forecast.disabled": "Cykl pogody jest wyłączony",
   "block.weatherinstruments.thermometer": "Termometr",
-  "tooltip.weatherinstruments.thermometer": "Pokazuje temperaturę otoczenia"
+  "tooltip.weatherinstruments.thermometer": "Pokazuje temperaturę otoczenia",
+  "block.weatherinstruments.weather_vane": "Wiatrowskaz",
+  "tooltip.weatherinstruments.weather_vane": "Wskazuje, skąd wieje wiatr"
 }

@@ -29,5 +29,7 @@
   "weatherinstruments.command.forecast.stage": "%1$s (%2$s): %3$s",
   "weatherinstruments.command.forecast.disabled": "Weather cycle is disabled",
   "block.weatherinstruments.thermometer": "Thermometer",
-  "tooltip.weatherinstruments.thermometer": "Shows the local temperature"
+  "tooltip.weatherinstruments.thermometer": "Shows the local temperature",
+  "block.weatherinstruments.weather_vane": "Weather Vane",
+  "tooltip.weatherinstruments.weather_vane": "Points into the wind"
 }

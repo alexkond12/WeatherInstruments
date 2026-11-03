@@ -66,8 +66,21 @@ public final class WIClientGameTests implements FabricClientGameTest {
             context.waitTicks(60);
             shoot(context, world, "thermometer_hot", 0.5, Y + 0.5, -0.75, 0.0F, 0.0F);
             biome(world, "minecraft:plains");
+
+            // Floor instruments stand on the grass in the middle of the scene.
+            command(world, "setblock 0 " + Y + " 0 minecraft:air");
+            command(world, "setblock 0 " + Y + " 1 minecraft:air");
+            floorInstrument(context, world, "weather_vane");
         }
         checkClientLog();
+    }
+
+    /** A floor instrument at the scene centre: from the south (front) and at 45 degrees from above. */
+    private static void floorInstrument(ClientGameTestContext context, TestSingleplayerContext world, String id) {
+        command(world, "setblock 0 " + Y + " 0 weatherinstruments:" + id);
+        shoot(context, world, id + "_front", 0.5, Y + 0.6, 2.0, 180.0F, 5.0F);
+        shoot(context, world, id + "_angle", 1.7, Y + 1.8, 1.7, 135.0F, 35.0F);
+        command(world, "setblock 0 " + Y + " 0 minecraft:air");
     }
 
     /** Changes the biome around the scene (the client gets the new biomes right away). */
