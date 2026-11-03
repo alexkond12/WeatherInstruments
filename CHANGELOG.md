@@ -22,3 +22,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - Weather vane: the arrow turns into the deterministic wind (smoothly, sways more in storms), the
   compass cross points to the real north; comparator output is the compass point 0..15. Sheltered,
   it stays where it is.
+- Anemometer: three cups spin faster in stronger wind and slow down smoothly when sheltered;
+  comparator output is the wind strength with gusts.
+- Instruments count as sheltered when anything that stops rain is above them (rain height map).

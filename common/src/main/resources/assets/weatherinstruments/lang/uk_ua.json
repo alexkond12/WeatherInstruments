@@ -31,5 +31,7 @@
   "block.weatherinstruments.thermometer": "Термометр",
   "tooltip.weatherinstruments.thermometer": "Показує температуру місцевості",
   "block.weatherinstruments.weather_vane": "Флюгер",
-  "tooltip.weatherinstruments.weather_vane": "Показує, звідки дме вітер"
+  "tooltip.weatherinstruments.weather_vane": "Показує, звідки дме вітер",
+  "block.weatherinstruments.anemometer": "Анемометр",
+  "tooltip.weatherinstruments.anemometer": "Крутиться тим швидше, чим сильніший вітер"
 }

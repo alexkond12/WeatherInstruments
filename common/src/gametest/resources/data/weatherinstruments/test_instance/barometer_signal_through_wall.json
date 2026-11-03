@@ -3,5 +3,6 @@
   "function": "weatherinstruments:barometer_signal_through_wall",
   "environment": "weatherinstruments:weather/barometer_signal_through_wall",
   "structure": "weatherinstruments:empty7",
-  "max_ticks": 100
+  "max_ticks": 100,
+  "sky_access": true
 }

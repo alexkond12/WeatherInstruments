@@ -75,3 +75,11 @@ Create a world: *Creative*, *Superflat*.
 | V2 | Watch it for a minute in clear weather, then `/weather thunder` | The arrow turns slowly and smoothly; in the storm it sways more. The red mark is on the north side (`F3`: facing north). |
 | V3 | Put a block above it | The arrow stops where it is; the comparator keeps its value. |
 | V4 | Comparator next to it, compare with `F3` and the arrow | 0 = wind from the north, 4 = east, 8 = south, 12 = west. |
+
+### Anemometer
+
+| # | Action | Expected |
+|---|---|---|
+| A1 | Watch it in clear weather, then `/weather thunder` | Spins slowly, then clearly faster; speed changes never jerk. |
+| A2 | Put a block above it | It slows down smoothly and stops; the comparator goes to 0. Remove the block: it spins up again. |
+| A3 | Comparator next to it in a storm | High values that flicker with the gusts. |

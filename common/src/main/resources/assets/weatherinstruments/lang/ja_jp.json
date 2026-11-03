@@ -31,5 +31,7 @@
   "block.weatherinstruments.thermometer": "温度計",
   "tooltip.weatherinstruments.thermometer": "その場所の気温を示す",
   "block.weatherinstruments.weather_vane": "風見",
-  "tooltip.weatherinstruments.weather_vane": "風が吹いてくる方角を示す"
+  "tooltip.weatherinstruments.weather_vane": "風が吹いてくる方角を示す",
+  "block.weatherinstruments.anemometer": "風速計",
+  "tooltip.weatherinstruments.anemometer": "風が強いほど速く回る"
 }

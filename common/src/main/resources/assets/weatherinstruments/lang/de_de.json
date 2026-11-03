@@ -31,5 +31,7 @@
   "block.weatherinstruments.thermometer": "Thermometer",
   "tooltip.weatherinstruments.thermometer": "Zeigt die örtliche Temperatur",
   "block.weatherinstruments.weather_vane": "Wetterfahne",
-  "tooltip.weatherinstruments.weather_vane": "Zeigt, woher der Wind weht"
+  "tooltip.weatherinstruments.weather_vane": "Zeigt, woher der Wind weht",
+  "block.weatherinstruments.anemometer": "Anemometer",
+  "tooltip.weatherinstruments.anemometer": "Dreht sich schneller, je stärker der Wind"
 }

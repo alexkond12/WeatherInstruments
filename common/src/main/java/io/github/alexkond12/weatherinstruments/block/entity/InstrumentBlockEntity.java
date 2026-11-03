@@ -47,6 +47,15 @@ public abstract class InstrumentBlockEntity extends BlockEntity {
         }
     }
 
+    /**
+     * Saves and updates comparators without syncing to clients: for instruments whose clients compute
+     * everything they show themselves and whose signal changes often (wind).
+     */
+    protected void changedSignalOnly(ServerLevel level) {
+        setChanged();
+        level.updateNeighbourForOutputSignal(worldPosition, getBlockState().getBlock());
+    }
+
     @Override
     public Packet<ClientGamePacketListener> getUpdatePacket() {
         return ClientboundBlockEntityDataPacket.create(this);

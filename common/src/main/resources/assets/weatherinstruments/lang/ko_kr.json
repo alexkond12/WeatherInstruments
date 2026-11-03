@@ -31,5 +31,7 @@
   "block.weatherinstruments.thermometer": "온도계",
   "tooltip.weatherinstruments.thermometer": "주변 온도를 보여 줍니다",
   "block.weatherinstruments.weather_vane": "풍향계",
-  "tooltip.weatherinstruments.weather_vane": "바람이 불어오는 방향을 가리킵니다"
+  "tooltip.weatherinstruments.weather_vane": "바람이 불어오는 방향을 가리킵니다",
+  "block.weatherinstruments.anemometer": "풍속계",
+  "tooltip.weatherinstruments.anemometer": "바람이 셀수록 빠르게 돕니다"
 }

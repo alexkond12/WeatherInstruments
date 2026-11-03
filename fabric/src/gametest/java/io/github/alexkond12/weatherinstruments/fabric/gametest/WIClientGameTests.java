@@ -71,6 +71,7 @@ public final class WIClientGameTests implements FabricClientGameTest {
             command(world, "setblock 0 " + Y + " 0 minecraft:air");
             command(world, "setblock 0 " + Y + " 1 minecraft:air");
             floorInstrument(context, world, "weather_vane");
+            floorInstrument(context, world, "anemometer");
         }
         checkClientLog();
     }

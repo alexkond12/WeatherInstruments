@@ -31,5 +31,7 @@
   "block.weatherinstruments.thermometer": "Termômetro",
   "tooltip.weatherinstruments.thermometer": "Mostra a temperatura local",
   "block.weatherinstruments.weather_vane": "Cata-vento",
-  "tooltip.weatherinstruments.weather_vane": "Aponta de onde vem o vento"
+  "tooltip.weatherinstruments.weather_vane": "Aponta de onde vem o vento",
+  "block.weatherinstruments.anemometer": "Anemômetro",
+  "tooltip.weatherinstruments.anemometer": "Gira mais rápido com vento forte"
 }

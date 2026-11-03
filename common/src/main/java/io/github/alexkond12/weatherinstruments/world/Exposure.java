@@ -3,6 +3,7 @@ package io.github.alexkond12.weatherinstruments.world;
 import io.github.alexkond12.weatherinstruments.config.WIConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.levelgen.Heightmap;
 
 import java.util.List;
 
@@ -23,8 +24,14 @@ public final class Exposure {
         return level.canHaveWeather();
     }
 
-    /** An instrument is sheltered unless the block above its top can see the sky. */
+    /**
+     * An instrument is sheltered if anything that stops rain is above it. Uses the
+     * {@code MOTION_BLOCKING} height map like vanilla rain ({@code Level#precipitationAt}) instead of
+     * {@code canSeeSky}, which reads sky light: light under a new roof is only updated a few ticks
+     * later, and glass would not count as a roof.
+     */
     public static boolean openToSky(Level level, BlockPos pos) {
-        return level.canSeeSky(pos.above());
+        // The instrument itself is in the height map, so with nothing above it the top is pos.y + 1.
+        return level.getHeight(Heightmap.Types.MOTION_BLOCKING, pos.getX(), pos.getZ()) <= pos.getY() + 1;
     }
 }

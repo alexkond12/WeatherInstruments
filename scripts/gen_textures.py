@@ -140,6 +140,7 @@ def main():
     write_png(os.path.join(block, "thermometer_tube.png"), flat("#d7eef4", 69))  # ~27%
     write_png(os.path.join(assets, "textures", "item", "thermometer.png"), render(ICONS["thermometer"]))
     write_png(os.path.join(assets, "textures", "item", "weather_vane.png"), render(ICONS["weather_vane"]))
+    write_png(os.path.join(assets, "textures", "item", "anemometer.png"), render(ICONS["anemometer"]))
 
 if __name__ == "__main__":
     main()

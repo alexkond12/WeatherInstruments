@@ -21,7 +21,8 @@
     "recipes": [
       "weatherinstruments:barometer",
       "weatherinstruments:thermometer",
-      "weatherinstruments:weather_vane"
+      "weatherinstruments:weather_vane",
+      "weatherinstruments:anemometer"
     ]
   }
 }

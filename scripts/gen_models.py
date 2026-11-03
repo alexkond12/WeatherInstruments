@@ -167,6 +167,15 @@ def weather_vane_model():
     return m
 
 
+# ---- Anemometer (SPEC.md 5.4) -------------------------------------------------------------------
+
+def anemometer_model():
+    m = Model(turn=False)
+    m.box(6, 0, 6, 10, 1, 10, "#iron")              # base
+    m.box(7.25, 1, 7.25, 8.75, 13, 8.75, "#iron")   # mast; the rotor is the block entity renderer
+    return m
+
+
 def single_state(model):
     return {"variants": {"": {"model": model}}}
 
@@ -211,6 +220,11 @@ def main():
     write("blockstates/weather_vane.json", single_state(NS + ":block/weather_vane"))
     simple_item("weather_vane", "weather_vane")
     print("weather vane: %d elements" % len(vane.elements))
+
+    anemometer = anemometer_model()
+    write("models/block/anemometer.json", anemometer.json({"iron": "minecraft:block/iron_block"}, "minecraft:block/copper_block"))
+    write("blockstates/anemometer.json", single_state(NS + ":block/anemometer"))
+    simple_item("anemometer", "anemometer")
 
 
 if __name__ == "__main__":

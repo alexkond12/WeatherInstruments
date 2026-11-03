@@ -31,5 +31,7 @@
   "block.weatherinstruments.thermometer": "Thermomètre",
   "tooltip.weatherinstruments.thermometer": "Indique la température locale",
   "block.weatherinstruments.weather_vane": "Girouette",
-  "tooltip.weatherinstruments.weather_vane": "Indique d'où vient le vent"
+  "tooltip.weatherinstruments.weather_vane": "Indique d'où vient le vent",
+  "block.weatherinstruments.anemometer": "Anémomètre",
+  "tooltip.weatherinstruments.anemometer": "Tourne plus vite quand le vent forcit"
 }

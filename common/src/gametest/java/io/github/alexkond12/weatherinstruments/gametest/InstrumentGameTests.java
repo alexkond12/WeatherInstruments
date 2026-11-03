@@ -39,6 +39,34 @@ final class InstrumentGameTests {
         functions.put("thermometer_signal", InstrumentGameTests::thermometerSignal);
         functions.put("weather_vane_floor_placement", helper -> floorPlacement(helper, WIBlocks.WEATHER_VANE.get()));
         functions.put("weather_vane_signal", InstrumentGameTests::weatherVaneSignal);
+        functions.put("anemometer_floor_placement", helper -> floorPlacement(helper, WIBlocks.ANEMOMETER.get()));
+        functions.put("anemometer_storm_and_shelter", InstrumentGameTests::anemometerStormAndShelter);
+    }
+
+    /**
+     * G17: in a thunderstorm an anemometer under the sky outputs wind, one under a roof outputs 0.
+     * The weather flags are fixed (cycle off); the smooth rain and thunder levels need about 100
+     * ticks to reach full strength.
+     */
+    private static void anemometerStormAndShelter(GameTestHelper helper) {
+        BarometerGameTests.useFastUpdates();
+        helper.getLevel().getServer().setWeatherParameters(0, 6000, true, true);
+        BlockPos open = new BlockPos(1, 1, 3);
+        BlockPos sheltered = new BlockPos(5, 1, 3);
+        helper.setBlock(open, WIBlocks.ANEMOMETER.get());
+        helper.setBlock(sheltered, WIBlocks.ANEMOMETER.get());
+        helper.setBlock(sheltered.above(), Blocks.STONE);
+        comparator(helper, open.north(), Direction.SOUTH);
+        comparator(helper, sheltered.north(), Direction.SOUTH);
+        helper.runAfterDelay(120, () -> {
+            int openSignal = comparatorSignal(helper, open.north());
+            int shelteredSignal = comparatorSignal(helper, sheltered.north());
+            WeatherInstruments.LOGGER.info("Game test: anemometer in a storm {} (open) / {} (sheltered)", openSignal, shelteredSignal);
+            helper.assertTrue(openSignal > 0, "the anemometer under the sky should feel the storm");
+            helper.assertValueEqual(shelteredSignal, 0, "sheltered anemometer");
+            helper.getLevel().getServer().setWeatherParameters(0, 0, false, false);
+            helper.succeed();
+        });
     }
 
     // ---- G1: floor instruments stand on a block and break without it ------------------------------
