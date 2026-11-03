@@ -33,5 +33,7 @@
   "block.weatherinstruments.weather_vane": "Banderuola",
   "tooltip.weatherinstruments.weather_vane": "Indica da dove soffia il vento",
   "block.weatherinstruments.anemometer": "Anemometro",
-  "tooltip.weatherinstruments.anemometer": "Gira più veloce con il vento forte"
+  "tooltip.weatherinstruments.anemometer": "Gira più veloce con il vento forte",
+  "block.weatherinstruments.wind_sock": "Manica a vento",
+  "tooltip.weatherinstruments.wind_sock": "Mostra la forza del vento"
 }

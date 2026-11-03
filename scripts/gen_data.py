@@ -14,7 +14,7 @@ DATA = os.path.join(HERE, "..", "common", "src", "main", "resources", "data")
 
 STAGE_PREFIXES = ["", "exposed_", "weathered_", "oxidized_"]
 BAROMETERS = [w + p + "barometer" for w in ("", "waxed_") for p in STAGE_PREFIXES]
-INSTRUMENTS = BAROMETERS + ["thermometer", "weather_vane", "anemometer"]
+INSTRUMENTS = BAROMETERS + ["thermometer", "weather_vane", "anemometer", "wind_sock"]
 
 
 def write(rel, data):
@@ -100,8 +100,17 @@ def main():
         "key": {"C": "minecraft:copper_ingot", "I": "minecraft:iron_ingot", "N": "minecraft:iron_nugget"},
         "result": {"id": NS + ":anemometer"},
     })
+    write("%s/recipe/wind_sock.json" % NS, {
+        "type": "minecraft:crafting_shaped",
+        "category": "redstone",
+        "pattern": ["NOW", "N  ", "N  "],
+        "key": {"N": "minecraft:iron_nugget", "O": "minecraft:orange_wool", "W": "minecraft:white_wool"},
+        "result": {"id": NS + ":wind_sock"},
+    })
     write("%s/advancement/recipes/redstone/barometer.json" % NS,
           recipe_unlock(["barometer", "thermometer", "weather_vane", "anemometer"], "has_copper_ingot", "minecraft:copper_ingot"))
+    write("%s/advancement/recipes/redstone/wind_sock.json" % NS,
+          recipe_unlock(["wind_sock"], "has_iron_nugget", "minecraft:iron_nugget"))
     write("%s/advancement/recipes/redstone/waxed_barometer.json" % NS,
           recipe_unlock(waxing, "has_honeycomb", "minecraft:honeycomb"))
 

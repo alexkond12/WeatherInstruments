@@ -27,6 +27,7 @@ KEYS = [
  "block.weatherinstruments.thermometer", "tooltip.weatherinstruments.thermometer",
  "block.weatherinstruments.weather_vane", "tooltip.weatherinstruments.weather_vane",
  "block.weatherinstruments.anemometer", "tooltip.weatherinstruments.anemometer",
+ "block.weatherinstruments.wind_sock", "tooltip.weatherinstruments.wind_sock",
 ]
 
 T = {}
@@ -44,6 +45,7 @@ T["en_us"] = [
  "Thermometer", "Shows the local temperature",
  "Weather Vane", "Points into the wind",
  "Anemometer", "Spins faster in strong wind",
+ "Wind Sock", "Shows wind strength",
 ]
 
 T["ru_ru"] = [
@@ -59,6 +61,7 @@ T["ru_ru"] = [
  "Термометр", "Показывает температуру местности",
  "Флюгер", "Указывает, откуда дует ветер",
  "Анемометр", "Крутится тем быстрее, чем сильнее ветер",
+ "Ветроуказатель", "Показывает силу ветра",
 ]
 
 T["uk_ua"] = [
@@ -74,6 +77,7 @@ T["uk_ua"] = [
  "Термометр", "Показує температуру місцевості",
  "Флюгер", "Показує, звідки дме вітер",
  "Анемометр", "Крутиться тим швидше, чим сильніший вітер",
+ "Вітровказ", "Показує силу вітру",
 ]
 
 T["be_by"] = [
@@ -89,6 +93,7 @@ T["be_by"] = [
  "Тэрмометр", "Паказвае тэмпературу мясцовасці",
  "Флюгер", "Паказвае, адкуль дзьме вецер",
  "Анемометр", "Круціцца тым хутчэй, чым мацнейшы вецер",
+ "Ветраказальнік", "Паказвае сілу ветру",
 ]
 
 T["de_de"] = [
@@ -104,6 +109,7 @@ T["de_de"] = [
  "Thermometer", "Zeigt die örtliche Temperatur",
  "Wetterfahne", "Zeigt, woher der Wind weht",
  "Anemometer", "Dreht sich schneller, je stärker der Wind",
+ "Windsack", "Zeigt die Windstärke",
 ]
 
 T["es_es"] = [
@@ -119,6 +125,7 @@ T["es_es"] = [
  "Termómetro", "Muestra la temperatura del lugar",
  "Veleta", "Señala de dónde sopla el viento",
  "Anemómetro", "Gira más rápido cuanto más fuerte es el viento",
+ "Manga de viento", "Muestra la fuerza del viento",
 ]
 
 T["fr_fr"] = [
@@ -134,6 +141,7 @@ T["fr_fr"] = [
  "Thermomètre", "Indique la température locale",
  "Girouette", "Indique d'où vient le vent",
  "Anémomètre", "Tourne plus vite quand le vent forcit",
+ "Manche à air", "Indique la force du vent",
 ]
 
 T["it_it"] = [
@@ -149,6 +157,7 @@ T["it_it"] = [
  "Termometro", "Mostra la temperatura locale",
  "Banderuola", "Indica da dove soffia il vento",
  "Anemometro", "Gira più veloce con il vento forte",
+ "Manica a vento", "Mostra la forza del vento",
 ]
 
 T["pl_pl"] = [
@@ -164,6 +173,7 @@ T["pl_pl"] = [
  "Termometr", "Pokazuje temperaturę otoczenia",
  "Wiatrowskaz", "Wskazuje, skąd wieje wiatr",
  "Anemometr", "Kręci się tym szybciej, im silniejszy wiatr",
+ "Rękaw wiatrowy", "Pokazuje siłę wiatru",
 ]
 
 T["pt_br"] = [
@@ -179,6 +189,7 @@ T["pt_br"] = [
  "Termômetro", "Mostra a temperatura local",
  "Cata-vento", "Aponta de onde vem o vento",
  "Anemômetro", "Gira mais rápido com vento forte",
+ "Biruta", "Mostra a força do vento",
 ]
 
 T["tr_tr"] = [
@@ -194,6 +205,7 @@ T["tr_tr"] = [
  "Termometre", "Bulunduğu yerin sıcaklığını gösterir",
  "Rüzgâr Gülü", "Rüzgârın nereden estiğini gösterir",
  "Anemometre", "Rüzgâr güçlendikçe daha hızlı döner",
+ "Rüzgâr Tulumu", "Rüzgârın gücünü gösterir",
 ]
 
 T["ja_jp"] = [
@@ -209,6 +221,7 @@ T["ja_jp"] = [
  "温度計", "その場所の気温を示す",
  "風見", "風が吹いてくる方角を示す",
  "風速計", "風が強いほど速く回る",
+ "吹き流し", "風の強さを示す",
 ]
 
 T["ko_kr"] = [
@@ -224,6 +237,7 @@ T["ko_kr"] = [
  "온도계", "주변 온도를 보여 줍니다",
  "풍향계", "바람이 불어오는 방향을 가리킵니다",
  "풍속계", "바람이 셀수록 빠르게 돕니다",
+ "바람자루", "바람의 세기를 보여 줍니다",
 ]
 
 T["zh_cn"] = [
@@ -239,6 +253,7 @@ T["zh_cn"] = [
  "温度计", "显示当地温度",
  "风向标", "指示风吹来的方向",
  "风速计", "风越大转得越快",
+ "风向袋", "显示风力大小",
 ]
 
 T["zh_tw"] = [
@@ -254,6 +269,7 @@ T["zh_tw"] = [
  "溫度計", "顯示當地溫度",
  "風向標", "指示風吹來的方向",
  "風速計", "風越大轉得越快",
+ "風向袋", "顯示風力大小",
 ]
 
 def main():

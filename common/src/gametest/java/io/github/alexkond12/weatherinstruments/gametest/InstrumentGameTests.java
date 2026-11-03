@@ -41,6 +41,25 @@ final class InstrumentGameTests {
         functions.put("weather_vane_signal", InstrumentGameTests::weatherVaneSignal);
         functions.put("anemometer_floor_placement", helper -> floorPlacement(helper, WIBlocks.ANEMOMETER.get()));
         functions.put("anemometer_storm_and_shelter", InstrumentGameTests::anemometerStormAndShelter);
+        functions.put("wind_sock_floor_placement", helper -> floorPlacement(helper, WIBlocks.WIND_SOCK.get()));
+        functions.put("wind_sock_signal", InstrumentGameTests::windSockSignal);
+    }
+
+    /** G20: the wind sock outputs 0, 5, 10 or 15, exactly the steady wind strength of the model. */
+    private static void windSockSignal(GameTestHelper helper) {
+        BarometerGameTests.useFastUpdates();
+        BlockPos sock = new BlockPos(3, 1, 3);
+        BlockPos comparator = new BlockPos(3, 1, 2);
+        helper.setBlock(sock, WIBlocks.WIND_SOCK.get());
+        comparator(helper, comparator, Direction.SOUTH);
+        helper.runAfterDelay(10, () -> {
+            int signal = comparatorSignal(helper, comparator);
+            int expected = Signals.windSock(WorldWind.steadyStrength(helper.getLevel(), helper.absolutePos(sock), 0.0F));
+            WeatherInstruments.LOGGER.info("Game test: wind sock signal {}", signal);
+            helper.assertTrue(signal == 0 || signal == 5 || signal == 10 || signal == 15, "wind sock signal " + signal + " is not 0/5/10/15");
+            helper.assertValueEqual(signal, expected, "wind sock signal");
+            helper.succeed();
+        });
     }
 
     /**

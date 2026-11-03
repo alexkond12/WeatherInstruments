@@ -33,5 +33,7 @@
   "block.weatherinstruments.weather_vane": "風見",
   "tooltip.weatherinstruments.weather_vane": "風が吹いてくる方角を示す",
   "block.weatherinstruments.anemometer": "風速計",
-  "tooltip.weatherinstruments.anemometer": "風が強いほど速く回る"
+  "tooltip.weatherinstruments.anemometer": "風が強いほど速く回る",
+  "block.weatherinstruments.wind_sock": "吹き流し",
+  "tooltip.weatherinstruments.wind_sock": "風の強さを示す"
 }

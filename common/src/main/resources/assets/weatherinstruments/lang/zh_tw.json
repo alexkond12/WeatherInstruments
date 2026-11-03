@@ -33,5 +33,7 @@
   "block.weatherinstruments.weather_vane": "風向標",
   "tooltip.weatherinstruments.weather_vane": "指示風吹來的方向",
   "block.weatherinstruments.anemometer": "風速計",
-  "tooltip.weatherinstruments.anemometer": "風越大轉得越快"
+  "tooltip.weatherinstruments.anemometer": "風越大轉得越快",
+  "block.weatherinstruments.wind_sock": "風向袋",
+  "tooltip.weatherinstruments.wind_sock": "顯示風力大小"
 }

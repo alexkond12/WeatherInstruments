@@ -33,5 +33,7 @@
   "block.weatherinstruments.weather_vane": "Флюгер",
   "tooltip.weatherinstruments.weather_vane": "Паказвае, адкуль дзьме вецер",
   "block.weatherinstruments.anemometer": "Анемометр",
-  "tooltip.weatherinstruments.anemometer": "Круціцца тым хутчэй, чым мацнейшы вецер"
+  "tooltip.weatherinstruments.anemometer": "Круціцца тым хутчэй, чым мацнейшы вецер",
+  "block.weatherinstruments.wind_sock": "Ветраказальнік",
+  "tooltip.weatherinstruments.wind_sock": "Паказвае сілу ветру"
 }

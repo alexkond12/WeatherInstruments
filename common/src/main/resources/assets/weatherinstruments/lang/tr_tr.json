@@ -33,5 +33,7 @@
   "block.weatherinstruments.weather_vane": "Rüzgâr Gülü",
   "tooltip.weatherinstruments.weather_vane": "Rüzgârın nereden estiğini gösterir",
   "block.weatherinstruments.anemometer": "Anemometre",
-  "tooltip.weatherinstruments.anemometer": "Rüzgâr güçlendikçe daha hızlı döner"
+  "tooltip.weatherinstruments.anemometer": "Rüzgâr güçlendikçe daha hızlı döner",
+  "block.weatherinstruments.wind_sock": "Rüzgâr Tulumu",
+  "tooltip.weatherinstruments.wind_sock": "Rüzgârın gücünü gösterir"
 }

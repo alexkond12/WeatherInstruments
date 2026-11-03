@@ -176,6 +176,15 @@ def anemometer_model():
     return m
 
 
+# ---- Wind sock (SPEC.md 5.7) --------------------------------------------------------------------
+
+def wind_sock_model():
+    m = Model(turn=False)
+    m.box(6.5, 0, 6.5, 9.5, 1, 9.5, "#iron")        # base
+    m.box(7.5, 1, 7.5, 8.5, 15.5, 8.5, "#iron")     # pole; ring and sleeve are the block entity renderer
+    return m
+
+
 def single_state(model):
     return {"variants": {"": {"model": model}}}
 
@@ -225,6 +234,11 @@ def main():
     write("models/block/anemometer.json", anemometer.json({"iron": "minecraft:block/iron_block"}, "minecraft:block/copper_block"))
     write("blockstates/anemometer.json", single_state(NS + ":block/anemometer"))
     simple_item("anemometer", "anemometer")
+
+    sock = wind_sock_model()
+    write("models/block/wind_sock.json", sock.json({"iron": "minecraft:block/iron_block"}, "minecraft:block/iron_block"))
+    write("blockstates/wind_sock.json", single_state(NS + ":block/wind_sock"))
+    simple_item("wind_sock", "wind_sock")
 
 
 if __name__ == "__main__":

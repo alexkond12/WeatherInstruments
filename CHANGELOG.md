@@ -24,4 +24,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
   it stays where it is.
 - Anemometer: three cups spin faster in stronger wind and slow down smoothly when sheltered;
   comparator output is the wind strength with gusts.
+- Wind sock: a striped sleeve that stretches out and flaps in strong wind and droops in calm,
+  animated only from the smoothed wind (no jerks); comparator output 0/5/10/15.
 - Instruments count as sheltered when anything that stops rain is above them (rain height map).

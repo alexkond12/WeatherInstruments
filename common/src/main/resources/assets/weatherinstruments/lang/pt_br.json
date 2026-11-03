@@ -33,5 +33,7 @@
   "block.weatherinstruments.weather_vane": "Cata-vento",
   "tooltip.weatherinstruments.weather_vane": "Aponta de onde vem o vento",
   "block.weatherinstruments.anemometer": "Anemômetro",
-  "tooltip.weatherinstruments.anemometer": "Gira mais rápido com vento forte"
+  "tooltip.weatherinstruments.anemometer": "Gira mais rápido com vento forte",
+  "block.weatherinstruments.wind_sock": "Biruta",
+  "tooltip.weatherinstruments.wind_sock": "Mostra a força do vento"
 }

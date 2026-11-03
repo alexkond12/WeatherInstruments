@@ -10,6 +10,7 @@
     "weatherinstruments:waxed_oxidized_barometer",
     "weatherinstruments:thermometer",
     "weatherinstruments:weather_vane",
-    "weatherinstruments:anemometer"
+    "weatherinstruments:anemometer",
+    "weatherinstruments:wind_sock"
   ]
 }

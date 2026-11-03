@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "NOW",
+    "N  ",
+    "N  "
+  ],
+  "key": {
+    "N": "minecraft:iron_nugget",
+    "O": "minecraft:orange_wool",
+    "W": "minecraft:white_wool"
+  },
+  "result": {
+    "id": "weatherinstruments:wind_sock"
+  }
+}

@@ -83,3 +83,11 @@ Create a world: *Creative*, *Superflat*.
 | A1 | Watch it in clear weather, then `/weather thunder` | Spins slowly, then clearly faster; speed changes never jerk. |
 | A2 | Put a block above it | It slows down smoothly and stops; the comparator goes to 0. Remove the block: it spins up again. |
 | A3 | Comparator next to it in a storm | High values that flicker with the gusts. |
+
+### Wind sock
+
+| # | Action | Expected |
+|---|---|---|
+| S1 | Watch it in clear weather, then `/weather thunder` | Droops in light wind; in the storm it straightens out and flaps. All changes smooth, no jerks. |
+| S2 | Look at it from close by, half off the screen edge | The sleeve does not disappear when the pole leaves the screen. |
+| S3 | Comparator next to it | Only 0, 5, 10 or 15. |

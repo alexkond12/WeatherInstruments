@@ -33,5 +33,7 @@
   "block.weatherinstruments.weather_vane": "풍향계",
   "tooltip.weatherinstruments.weather_vane": "바람이 불어오는 방향을 가리킵니다",
   "block.weatherinstruments.anemometer": "풍속계",
-  "tooltip.weatherinstruments.anemometer": "바람이 셀수록 빠르게 돕니다"
+  "tooltip.weatherinstruments.anemometer": "바람이 셀수록 빠르게 돕니다",
+  "block.weatherinstruments.wind_sock": "바람자루",
+  "tooltip.weatherinstruments.wind_sock": "바람의 세기를 보여 줍니다"
 }

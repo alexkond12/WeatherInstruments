@@ -33,5 +33,7 @@
   "block.weatherinstruments.weather_vane": "Wetterfahne",
   "tooltip.weatherinstruments.weather_vane": "Zeigt, woher der Wind weht",
   "block.weatherinstruments.anemometer": "Anemometer",
-  "tooltip.weatherinstruments.anemometer": "Dreht sich schneller, je stärker der Wind"
+  "tooltip.weatherinstruments.anemometer": "Dreht sich schneller, je stärker der Wind",
+  "block.weatherinstruments.wind_sock": "Windsack",
+  "tooltip.weatherinstruments.wind_sock": "Zeigt die Windstärke"
 }

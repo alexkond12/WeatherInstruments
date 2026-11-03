@@ -33,5 +33,7 @@
   "block.weatherinstruments.weather_vane": "Weather Vane",
   "tooltip.weatherinstruments.weather_vane": "Points into the wind",
   "block.weatherinstruments.anemometer": "Anemometer",
-  "tooltip.weatherinstruments.anemometer": "Spins faster in strong wind"
+  "tooltip.weatherinstruments.anemometer": "Spins faster in strong wind",
+  "block.weatherinstruments.wind_sock": "Wind Sock",
+  "tooltip.weatherinstruments.wind_sock": "Shows wind strength"
 }

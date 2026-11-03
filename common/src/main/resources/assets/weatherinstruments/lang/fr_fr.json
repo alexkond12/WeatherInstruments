@@ -33,5 +33,7 @@
   "block.weatherinstruments.weather_vane": "Girouette",
   "tooltip.weatherinstruments.weather_vane": "Indique d'où vient le vent",
   "block.weatherinstruments.anemometer": "Anémomètre",
-  "tooltip.weatherinstruments.anemometer": "Tourne plus vite quand le vent forcit"
+  "tooltip.weatherinstruments.anemometer": "Tourne plus vite quand le vent forcit",
+  "block.weatherinstruments.wind_sock": "Manche à air",
+  "tooltip.weatherinstruments.wind_sock": "Indique la force du vent"
 }

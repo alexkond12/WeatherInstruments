@@ -160,12 +160,15 @@ final class BarometerGameTests {
         hang(helper, WIBlocks.barometer(0, false));
         helper.setBlock(waxed.south(), Blocks.STONE);
         helper.setBlock(waxed, WIBlocks.barometer(0, true).defaultBlockState().setValue(BarometerBlock.FACING, Direction.NORTH));
-        try (var ignored = WIConfig.overrideForTests(c -> c.oxidation.speedMultiplier = 10.0F)) {
-            for (int i = 0; i < 2000 && !(helper.getBlockState(BAROMETER).getBlock() == WIBlocks.barometer(CopperAging.OXIDIZED, false)); i++) {
-                helper.randomTick(BAROMETER);
-                helper.randomTick(waxed);
-            }
+        // Only this field is changed and put back: restoring a whole saved config could undo what
+        // tests in other batches set in the meantime.
+        float speed = WIConfig.get().oxidation.speedMultiplier;
+        WIConfig.overrideForTests(c -> c.oxidation.speedMultiplier = 10.0F);
+        for (int i = 0; i < 2000 && !(helper.getBlockState(BAROMETER).getBlock() == WIBlocks.barometer(CopperAging.OXIDIZED, false)); i++) {
+            helper.randomTick(BAROMETER);
+            helper.randomTick(waxed);
         }
+        WIConfig.overrideForTests(c -> c.oxidation.speedMultiplier = speed);
         helper.assertBlockPresent(WIBlocks.barometer(CopperAging.OXIDIZED, false), BAROMETER);
         helper.assertBlockPresent(WIBlocks.barometer(0, true), waxed);
         helper.assertValueEqual(helper.getBlockState(BAROMETER).getValue(BarometerBlock.FACING), Direction.NORTH, "facing");
@@ -266,13 +269,11 @@ final class BarometerGameTests {
 
     /**
      * The game test server updates instruments every tick, so tests need not wait for the default
-     * interval. Installed on first use (not at start-up, where the config file is loaded after it).
+     * interval. Checked on every use: tests in other batches may replace the config values (and the
+     * config file is loaded after the game test mod starts, so it cannot be set once at start-up).
      */
-    private static boolean fastUpdates;
-
     static void useFastUpdates() {
-        if (!fastUpdates) {
-            fastUpdates = true;
+        if (WIConfig.get().updateIntervalTicks != 1) {
             WIConfig.overrideForTests(c -> c.updateIntervalTicks = 1);
         }
     }
