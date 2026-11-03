@@ -23,5 +23,6 @@ public final class WIRenderers {
         registrar.register(WIBlockEntities.WEATHER_VANE.get(), WeatherVaneRenderer::new);
         registrar.register(WIBlockEntities.ANEMOMETER.get(), AnemometerRenderer::new);
         registrar.register(WIBlockEntities.WIND_SOCK.get(), WindSockRenderer::new);
+        registrar.register(WIBlockEntities.RAIN_GAUGE.get(), RainGaugeRenderer::new);
     }
 }

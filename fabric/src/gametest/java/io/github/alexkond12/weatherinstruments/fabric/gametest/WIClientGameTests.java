@@ -2,6 +2,7 @@ package io.github.alexkond12.weatherinstruments.fabric.gametest;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import io.github.alexkond12.weatherinstruments.WeatherInstruments;
+import io.github.alexkond12.weatherinstruments.config.WIClientConfig;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
@@ -73,6 +74,22 @@ public final class WIClientGameTests implements FabricClientGameTest {
             floorInstrument(context, world, "weather_vane");
             floorInstrument(context, world, "anemometer");
             floorInstrument(context, world, "wind_sock");
+
+            // Rain gauge with 0, 7 and 15 levels of water and with snow (set like a player would with /data).
+            // The surface moves at 0.5 levels per second; with animations off it shows the level at once
+            // (this also checks the animations = false option).
+            context.runOnClient(client -> WIClientConfig.get().animations = false);
+            command(world, "setblock 0 " + Y + " 0 weatherinstruments:rain_gauge[facing=south]");
+            String gauge = "data merge block 0 " + Y + " 0 ";
+            shoot(context, world, "rain_gauge_0", 0.5, Y + 0.6, 1.4, 180.0F, 15.0F);
+            command(world, gauge + "{level:7,contents:\"water\"}");
+            shoot(context, world, "rain_gauge_7", 0.5, Y + 0.6, 1.4, 180.0F, 15.0F);
+            command(world, gauge + "{level:15,contents:\"water\"}");
+            shoot(context, world, "rain_gauge_15", 0.5, Y + 0.6, 1.4, 180.0F, 15.0F);
+            command(world, gauge + "{level:10,contents:\"snow\"}");
+            shoot(context, world, "rain_gauge_snow", 0.5, Y + 0.6, 1.4, 180.0F, 15.0F);
+            command(world, "setblock 0 " + Y + " 0 minecraft:air");
+            context.runOnClient(client -> WIClientConfig.get().animations = true);
         }
         checkClientLog();
     }

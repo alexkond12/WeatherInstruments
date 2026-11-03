@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "C C",
+    "CGC",
+    " S "
+  ],
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "G": "minecraft:glass",
+    "S": "#minecraft:wooden_slabs"
+  },
+  "result": {
+    "id": "weatherinstruments:rain_gauge"
+  }
+}

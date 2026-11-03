@@ -35,5 +35,7 @@
   "block.weatherinstruments.anemometer": "Anemómetro",
   "tooltip.weatherinstruments.anemometer": "Gira más rápido cuanto más fuerte es el viento",
   "block.weatherinstruments.wind_sock": "Manga de viento",
-  "tooltip.weatherinstruments.wind_sock": "Muestra la fuerza del viento"
+  "tooltip.weatherinstruments.wind_sock": "Muestra la fuerza del viento",
+  "block.weatherinstruments.rain_gauge": "Pluviómetro",
+  "tooltip.weatherinstruments.rain_gauge": "Recoge lluvia y nieve"
 }

@@ -2,7 +2,10 @@ package io.github.alexkond12.weatherinstruments.gametest;
 
 import io.github.alexkond12.weatherinstruments.WeatherInstruments;
 import io.github.alexkond12.weatherinstruments.block.WallInstrumentBlock;
+import io.github.alexkond12.weatherinstruments.block.RainGaugeLogic;
 import io.github.alexkond12.weatherinstruments.block.WIBlocks;
+import io.github.alexkond12.weatherinstruments.block.entity.RainGaugeBlockEntity;
+import io.github.alexkond12.weatherinstruments.config.WIConfig;
 import io.github.alexkond12.weatherinstruments.redstone.Signals;
 import io.github.alexkond12.weatherinstruments.world.Exposure;
 import io.github.alexkond12.weatherinstruments.world.WorldTemperature;
@@ -14,6 +17,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -43,6 +47,91 @@ final class InstrumentGameTests {
         functions.put("anemometer_storm_and_shelter", InstrumentGameTests::anemometerStormAndShelter);
         functions.put("wind_sock_floor_placement", helper -> floorPlacement(helper, WIBlocks.WIND_SOCK.get()));
         functions.put("wind_sock_signal", InstrumentGameTests::windSockSignal);
+        functions.put("rain_gauge_floor_placement", helper -> floorPlacement(helper, WIBlocks.RAIN_GAUGE.get()));
+        functions.put("rain_gauge_fills_in_rain", helper -> rainGaugeInRain(helper, false));
+        functions.put("rain_gauge_sheltered_from_rain", helper -> rainGaugeInRain(helper, true));
+        functions.put("rain_gauge_evaporates", InstrumentGameTests::rainGaugeEvaporates);
+        functions.put("rain_gauge_bucket", InstrumentGameTests::rainGaugeBucket);
+        functions.put("rain_gauge_bottle", InstrumentGameTests::rainGaugeBottle);
+    }
+
+    private static final BlockPos GAUGE = new BlockPos(3, 1, 3);
+    private static final BlockPos GAUGE_COMPARATOR = new BlockPos(3, 1, 2);
+
+    private static RainGaugeBlockEntity gauge(GameTestHelper helper) {
+        return helper.getBlockEntity(GAUGE, RainGaugeBlockEntity.class);
+    }
+
+    /** G12 (open sky: fills to 15, comparator 15) and G13 (under a roof: stays empty). */
+    private static void rainGaugeInRain(GameTestHelper helper, boolean roof) {
+        BarometerGameTests.useFastUpdates();
+        WIConfig.overrideForTests(c -> c.rainGauge.fillTicksRain = 1);
+        helper.getLevel().getServer().setWeatherParameters(0, 6000, true, false);
+        setBiome(helper, "minecraft:plains"); // the test world has random biomes, some without rain
+        helper.setBlock(GAUGE, WIBlocks.RAIN_GAUGE.get());
+        if (roof) {
+            helper.setBlock(GAUGE.above(2), Blocks.STONE);
+        }
+        comparator(helper, GAUGE_COMPARATOR, Direction.SOUTH);
+        // The smooth rain level needs ~20 ticks before vanilla counts it as raining.
+        helper.runAfterDelay(80, () -> {
+            BlockPos above = helper.absolutePos(GAUGE).above();
+            WeatherInstruments.LOGGER.info("Game test: rain gauge biome {}, precipitation {}, raining {}, rain level {}",
+                    helper.getLevel().getBiome(above).unwrapKey().map(Object::toString).orElse("?"),
+                    helper.getLevel().precipitationAt(above), helper.getLevel().isRaining(), helper.getLevel().getRainLevel(1.0F));
+            WIConfig.overrideForTests(c -> c.rainGauge.fillTicksRain = 600);
+            helper.getLevel().getServer().setWeatherParameters(0, 0, false, false);
+            int expected = roof ? 0 : 15;
+            helper.assertValueEqual(gauge(helper).waterLevel(), expected, "rain gauge level");
+            helper.assertValueEqual(comparatorSignal(helper, GAUGE_COMPARATOR), expected, "rain gauge comparator");
+            helper.succeed();
+        });
+    }
+
+    /** G14: no rain, fast evaporation, starting full: dries up to 0. */
+    private static void rainGaugeEvaporates(GameTestHelper helper) {
+        BarometerGameTests.useFastUpdates();
+        WIConfig.overrideForTests(c -> {
+            c.rainGauge.evaporateTicksDay = 1;
+            c.rainGauge.evaporateTicksNight = 1;
+        });
+        helper.getLevel().getServer().setWeatherParameters(0, 0, false, false);
+        // No precipitation at all: the smooth rain level of an earlier rain test may still be fading.
+        setBiome(helper, "minecraft:desert");
+        helper.setBlock(GAUGE, WIBlocks.RAIN_GAUGE.get());
+        gauge(helper).setWater(helper.getLevel(), 15, RainGaugeLogic.Contents.WATER);
+        helper.runAfterDelay(40, () -> {
+            WIConfig.overrideForTests(c -> {
+                c.rainGauge.evaporateTicksDay = 2400;
+                c.rainGauge.evaporateTicksNight = 6000;
+            });
+            helper.assertValueEqual(gauge(helper).waterLevel(), 0, "rain gauge level");
+            helper.succeed();
+        });
+    }
+
+    /** G15: an empty bucket takes a full gauge. */
+    private static void rainGaugeBucket(GameTestHelper helper) {
+        helper.setBlock(GAUGE, WIBlocks.RAIN_GAUGE.get());
+        gauge(helper).setWater(helper.getLevel(), 15, RainGaugeLogic.Contents.WATER);
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BUCKET));
+        helper.useBlock(GAUGE, player);
+        helper.assertTrue(player.getItemInHand(InteractionHand.MAIN_HAND).is(Items.WATER_BUCKET), "the player should hold a water bucket");
+        helper.assertValueEqual(gauge(helper).waterLevel(), 0, "rain gauge level");
+        helper.succeed();
+    }
+
+    /** G16: a glass bottle takes 5 levels of water. */
+    private static void rainGaugeBottle(GameTestHelper helper) {
+        helper.setBlock(GAUGE, WIBlocks.RAIN_GAUGE.get());
+        gauge(helper).setWater(helper.getLevel(), 7, RainGaugeLogic.Contents.WATER);
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.GLASS_BOTTLE));
+        helper.useBlock(GAUGE, player);
+        helper.assertTrue(player.getItemInHand(InteractionHand.MAIN_HAND).is(Items.POTION), "the player should hold a water bottle");
+        helper.assertValueEqual(gauge(helper).waterLevel(), 2, "rain gauge level");
+        helper.succeed();
     }
 
     /** G20: the wind sock outputs 0, 5, 10 or 15, exactly the steady wind strength of the model. */
@@ -140,6 +229,17 @@ final class InstrumentGameTests {
             helper.assertValueEqual(comparatorSignal(helper, COMPARATOR), expected, "thermometer signal (T = " + temperature + ")");
             helper.succeed();
         });
+    }
+
+    /** Sets the biome of the whole arena, with the vanilla /fillbiome command. */
+    static void setBiome(GameTestHelper helper, String biome) {
+        BlockPos from = helper.absolutePos(BlockPos.ZERO);
+        BlockPos to = helper.absolutePos(new BlockPos(6, 6, 6));
+        var server = helper.getLevel().getServer();
+        String command = String.format(java.util.Locale.ROOT, "fillbiome %d %d %d %d %d %d %s",
+                Math.min(from.getX(), to.getX()), Math.min(from.getY(), to.getY()), Math.min(from.getZ(), to.getZ()),
+                Math.max(from.getX(), to.getX()), Math.max(from.getY(), to.getY()), Math.max(from.getZ(), to.getZ()), biome);
+        server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withLevel(helper.getLevel()).withSuppressedOutput(), command);
     }
 
     static void comparator(GameTestHelper helper, BlockPos pos, Direction towardsInput) {

@@ -35,5 +35,7 @@
   "block.weatherinstruments.anemometer": "風速計",
   "tooltip.weatherinstruments.anemometer": "風が強いほど速く回る",
   "block.weatherinstruments.wind_sock": "吹き流し",
-  "tooltip.weatherinstruments.wind_sock": "風の強さを示す"
+  "tooltip.weatherinstruments.wind_sock": "風の強さを示す",
+  "block.weatherinstruments.rain_gauge": "雨量計",
+  "tooltip.weatherinstruments.rain_gauge": "雨や雪をためる"
 }

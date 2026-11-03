@@ -14,6 +14,7 @@ public final class WIBlockEntities {
     public static Supplier<BlockEntityType<WeatherVaneBlockEntity>> WEATHER_VANE;
     public static Supplier<BlockEntityType<AnemometerBlockEntity>> ANEMOMETER;
     public static Supplier<BlockEntityType<WindSockBlockEntity>> WIND_SOCK;
+    public static Supplier<BlockEntityType<RainGaugeBlockEntity>> RAIN_GAUGE;
 
     private WIBlockEntities() {
     }
@@ -24,5 +25,6 @@ public final class WIBlockEntities {
         WEATHER_VANE = sink.blockEntity("weather_vane", WeatherVaneBlockEntity::new, () -> List.of(WIBlocks.WEATHER_VANE.get()));
         ANEMOMETER = sink.blockEntity("anemometer", AnemometerBlockEntity::new, () -> List.of(WIBlocks.ANEMOMETER.get()));
         WIND_SOCK = sink.blockEntity("wind_sock", WindSockBlockEntity::new, () -> List.of(WIBlocks.WIND_SOCK.get()));
+        RAIN_GAUGE = sink.blockEntity("rain_gauge", RainGaugeBlockEntity::new, () -> List.of(WIBlocks.RAIN_GAUGE.get()));
     }
 }

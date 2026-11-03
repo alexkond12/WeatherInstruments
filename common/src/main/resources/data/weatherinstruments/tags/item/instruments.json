@@ -11,6 +11,7 @@
     "weatherinstruments:thermometer",
     "weatherinstruments:weather_vane",
     "weatherinstruments:anemometer",
-    "weatherinstruments:wind_sock"
+    "weatherinstruments:wind_sock",
+    "weatherinstruments:rain_gauge"
   ]
 }

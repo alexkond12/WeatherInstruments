@@ -24,6 +24,7 @@ public final class WIBlocks {
     public static Supplier<WeatherVaneBlock> WEATHER_VANE;
     public static Supplier<AnemometerBlock> ANEMOMETER;
     public static Supplier<WindSockBlock> WIND_SOCK;
+    public static Supplier<RainGaugeBlock> RAIN_GAUGE;
 
     private WIBlocks() {
     }
@@ -63,6 +64,7 @@ public final class WIBlocks {
         WEATHER_VANE = add(sink.block("weather_vane", WeatherVaneBlock::new, () -> copper(0)));
         ANEMOMETER = add(sink.block("anemometer", AnemometerBlock::new, () -> copper(0)));
         WIND_SOCK = add(sink.block("wind_sock", WindSockBlock::new, () -> copper(0)));
+        RAIN_GAUGE = add(sink.block("rain_gauge", RainGaugeBlock::new, () -> copper(0)));
     }
 
     private static <B extends Block> Supplier<B> add(Supplier<B> block) {

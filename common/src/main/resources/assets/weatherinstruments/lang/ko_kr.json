@@ -35,5 +35,7 @@
   "block.weatherinstruments.anemometer": "풍속계",
   "tooltip.weatherinstruments.anemometer": "바람이 셀수록 빠르게 돕니다",
   "block.weatherinstruments.wind_sock": "바람자루",
-  "tooltip.weatherinstruments.wind_sock": "바람의 세기를 보여 줍니다"
+  "tooltip.weatherinstruments.wind_sock": "바람의 세기를 보여 줍니다",
+  "block.weatherinstruments.rain_gauge": "우량계",
+  "tooltip.weatherinstruments.rain_gauge": "비와 눈을 모읍니다"
 }

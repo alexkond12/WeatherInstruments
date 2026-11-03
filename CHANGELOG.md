@@ -26,4 +26,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
   comparator output is the wind strength with gusts.
 - Wind sock: a striped sleeve that stretches out and flaps in strong wind and droops in calm,
   animated only from the smoothed wind (no jerks); comparator output 0/5/10/15.
+- Rain gauge: fills with rain (faster in storms) or snow, dries up in fair weather (faster in the sun,
+  at once in the Nether); water level and a red and white float visible through the glass; buckets
+  and bottles work like on a cauldron; comparator output is the level.
 - Instruments count as sheltered when anything that stops rain is above them (rain height map).

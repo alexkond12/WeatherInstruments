@@ -185,6 +185,52 @@ def wind_sock_model():
     return m
 
 
+# ---- Rain gauge (SPEC.md 5.5) -------------------------------------------------------------------
+
+def glass_container(m, x0, y0, z0, x1, y1, z1, sides=("north", "south", "west", "east")):
+    """
+    A glass vessel (SPEC.md 7.3): the outer walls (framed glass texture over the whole face) plus an
+    inner lining 0.1 px further in whose faces point inwards, so the far wall shows through the near
+    one. No bottom or top faces: they would lie on the base and under the lid (rule 4).
+    """
+    full = [0, 0, 16, 16]
+    m.box(x0, y0, z0, x1, y1, z1, "#glass", faces=list(sides), uv={f: full for f in sides})
+    e, t = 0.1, 0.01
+    a0, b0, c0, a1, b1, c1 = x0 + e, y0 + e, z0 + e, x1 - e, y1 - e, z1 - e
+    m.box(a0, b0, c1 - t, a1, b1, c1, "#glass", faces=["north"], uv={"north": full})  # far side of the south wall
+    m.box(a0, b0, c0, a1, b1, c0 + t, "#glass", faces=["south"], uv={"south": full})
+    m.box(a0, b0, c0, a0 + t, b1, c1, "#glass", faces=["east"], uv={"east": full})
+    m.box(a1 - t, b0, c0, a1, b1, c1, "#glass", faces=["west"], uv={"west": full})
+
+
+def ring(m, o0, o1, y0, y1, t, texture, inner=True):
+    """Four bars of thickness t around the square o0..o1 (concept helper ring())."""
+    outer_only = {"north": ["north", "west", "east", "up", "down"], "south": ["south", "west", "east", "up", "down"],
+                  "west": ["west", "north", "south", "up", "down"], "east": ["east", "north", "south", "up", "down"]}
+    m.box(o0, y0, o0, o1, y1, o0 + t, texture, faces=None if inner else outer_only["north"])
+    m.box(o0, y0, o1 - t, o1, y1, o1, texture, faces=None if inner else outer_only["south"])
+    m.box(o0, y0, o0 + t, o0 + t, y1, o1 - t, texture, faces=None if inner else outer_only["west"])
+    m.box(o1 - t, y0, o0 + t, o1, y1, o1 - t, texture, faces=None if inner else outer_only["east"])
+
+
+def rain_gauge_model():
+    m = Model()  # turned like the wall instruments: the scale (concept +Z) faces the block's facing
+    m.box(4, 0, 4, 12, 2, 12, "#oak")                    # base
+    m.box(3.6, 1.6, 3.6, 12.4, 2.4, 12.4, "#copper")     # belt
+    glass_container(m, 5.5, 2.4, 5.5, 10.5, 12, 10.5)    # cylinder; water and float are the renderer
+    for x, z in ((5, 5), (10.4, 5), (5, 10.4), (10.4, 10.4)):
+        m.box(x, 2.4, z, x + 0.6, 12, z + 0.6, "#copper")  # posts
+    ring(m, 5, 11, 7, 7.5, 0.5, "#copper", inner=False)  # clamp: its inner faces would touch the glass
+    ring(m, 5, 11, 12, 13, 0.8, "#copper")               # funnel
+    ring(m, 4.5, 11.5, 13, 14, 0.8, "#copper")
+    ring(m, 4, 12, 14, 14.8, 0.8, "#copper")
+    m.mark(5.8, 12.1, 5.8, 10.2, 12.4, 10.2, "dark")     # neck
+    front = ["south", "west", "east", "up", "down"]
+    for y, long in ((4, True), (5.5, False), (8.5, False), (10, True)):
+        m.mark(6, y, 10.5, 7.4 if long else 6.8, y + 0.6, 10.6, "dark", faces=front)  # scale
+    return m
+
+
 def single_state(model):
     return {"variants": {"": {"model": model}}}
 
@@ -239,6 +285,13 @@ def main():
     write("models/block/wind_sock.json", sock.json({"iron": "minecraft:block/iron_block"}, "minecraft:block/iron_block"))
     write("blockstates/wind_sock.json", single_state(NS + ":block/wind_sock"))
     simple_item("wind_sock", "wind_sock")
+
+    gauge = rain_gauge_model()
+    write("models/block/rain_gauge.json", gauge.json({"copper": COPPER_TEXTURES[0], "oak": "minecraft:block/oak_planks",
+                                                      "glass": NS + ":block/instrument_glass", "marks": NS + ":block/marks"},
+                                                     "#copper"))
+    write("blockstates/rain_gauge.json", facing_variants(NS + ":block/rain_gauge"))
+    simple_item("rain_gauge", "rain_gauge")
 
 
 if __name__ == "__main__":

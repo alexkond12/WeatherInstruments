@@ -106,6 +106,17 @@ def barometer_glass():
         img[15 - y][x] = (255, 255, 255, 160)  # ~63%
     return img
 
+def instrument_glass():
+    """Framed glass (SPEC.md 7.1): opaque 1 px frame, ~16% fill, a sparse diagonal glint ~43%."""
+    img = [[with_alpha("#bee2ec", 41)] * 16 for _ in range(16)]
+    for y in range(16):
+        for x in range(16):
+            if x in (0, 15) or y in (0, 15):
+                img[y][x] = rgba("#cdeaf0")
+            elif (x + y) % 7 == 0:
+                img[y][x] = (255, 255, 255, 110)
+    return img
+
 def flat(hex_color, alpha):
     return [[with_alpha(hex_color, alpha)] * 16 for _ in range(16)]
 
@@ -142,6 +153,8 @@ def main():
     write_png(os.path.join(assets, "textures", "item", "weather_vane.png"), render(ICONS["weather_vane"]))
     write_png(os.path.join(assets, "textures", "item", "anemometer.png"), render(ICONS["anemometer"]))
     write_png(os.path.join(assets, "textures", "item", "wind_sock.png"), render(ICONS["wind_sock"]))
+    write_png(os.path.join(assets, "textures", "item", "rain_gauge.png"), render(ICONS["rain_gauge"]))
+    write_png(os.path.join(block, "instrument_glass.png"), instrument_glass())
 
 if __name__ == "__main__":
     main()

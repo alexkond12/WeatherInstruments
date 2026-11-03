@@ -35,5 +35,7 @@
   "block.weatherinstruments.anemometer": "Анемометр",
   "tooltip.weatherinstruments.anemometer": "Крутиться тим швидше, чим сильніший вітер",
   "block.weatherinstruments.wind_sock": "Вітровказ",
-  "tooltip.weatherinstruments.wind_sock": "Показує силу вітру"
+  "tooltip.weatherinstruments.wind_sock": "Показує силу вітру",
+  "block.weatherinstruments.rain_gauge": "Дощомір",
+  "tooltip.weatherinstruments.rain_gauge": "Збирає дощ і сніг"
 }

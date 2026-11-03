@@ -91,3 +91,13 @@ Create a world: *Creative*, *Superflat*.
 | S1 | Watch it in clear weather, then `/weather thunder` | Droops in light wind; in the storm it straightens out and flaps. All changes smooth, no jerks. |
 | S2 | Look at it from close by, half off the screen edge | The sleeve does not disappear when the pole leaves the screen. |
 | S3 | Comparator next to it | Only 0, 5, 10 or 15. |
+
+### Rain gauge
+
+| # | Action | Expected |
+|---|---|---|
+| R1 | Place it; the scale faces you | Glass with frame, the far wall visible through the near one, no flickering. |
+| R2 | `/weather rain` (or set `rainGauge.fillTicksRain` low in the config) | The water rises smoothly, the float bobs on it; tinted like the biome's water. |
+| R3 | In a snowy biome while it snows | It fills with snow; the float lies on the snow without bobbing. |
+| R4 | Full gauge: empty bucket; 5+ levels: glass bottle; less than full: water bucket | Water bucket (powder snow bucket if snow); water bottle and 5 levels less; full gauge. Cauldron sounds. |
+| R5 | Clear weather, day, then night; in the Nether | Dries up slowly, slower at night; in the Nether almost at once. |

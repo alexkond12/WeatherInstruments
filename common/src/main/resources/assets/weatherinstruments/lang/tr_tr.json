@@ -35,5 +35,7 @@
   "block.weatherinstruments.anemometer": "Anemometre",
   "tooltip.weatherinstruments.anemometer": "Rüzgâr güçlendikçe daha hızlı döner",
   "block.weatherinstruments.wind_sock": "Rüzgâr Tulumu",
-  "tooltip.weatherinstruments.wind_sock": "Rüzgârın gücünü gösterir"
+  "tooltip.weatherinstruments.wind_sock": "Rüzgârın gücünü gösterir",
+  "block.weatherinstruments.rain_gauge": "Yağmur Ölçer",
+  "tooltip.weatherinstruments.rain_gauge": "Yağmur ve kar toplar"
 }

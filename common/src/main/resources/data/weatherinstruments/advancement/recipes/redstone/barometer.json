@@ -22,7 +22,8 @@
       "weatherinstruments:barometer",
       "weatherinstruments:thermometer",
       "weatherinstruments:weather_vane",
-      "weatherinstruments:anemometer"
+      "weatherinstruments:anemometer",
+      "weatherinstruments:rain_gauge"
     ]
   }
 }
