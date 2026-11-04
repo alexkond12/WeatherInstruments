@@ -21,6 +21,9 @@ public final class LangKeys {
     public static final String BLOCK_OXIDIZED_BAROMETER = BLOCK_PREFIX + "oxidized_barometer";
     public static final String BLOCK_STORM_GLASS = BLOCK_PREFIX + "storm_glass";
 
+    /** Title of the mod's creative mode tab. */
+    public static final String CREATIVE_TAB = "itemGroup.weatherinstruments.instruments";
+
     // ---- Item tooltips --------------------------------------------------------------------
     public static final String TOOLTIP_BAROMETER = "tooltip.weatherinstruments.barometer";
     public static final String TOOLTIP_BAROMETER_RANGE = "tooltip.weatherinstruments.barometer.range";

@@ -32,3 +32,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - Storm glass: crystals settle in clear weather, the liquid clouds and specks swirl before rain, branching
   crystals grow from the bottom and the lid before a storm (12000-tick forecast); comparator 0/8/15.
 - Instruments count as sheltered when anything that stops rain is above them (rain height map).
+- Own creative tab *Weather Instruments* (the items are also listed under *Functional Blocks*).
+- Item icons redrawn in the vanilla style: vanilla copper colours per oxidation stage, shading from
+  the top left and material-coloured outlines (`scripts/item_icons.py`).
+
+### Fixed
+- Barometer glass flickered: the glass wall pieces overlapped in the corners of the octagon, so two
+  translucent faces lay in one plane.

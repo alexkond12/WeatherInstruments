@@ -3,9 +3,15 @@ package io.github.alexkond12.weatherinstruments.fabric.gametest;
 import com.mojang.blaze3d.platform.InputConstants;
 import io.github.alexkond12.weatherinstruments.WeatherInstruments;
 import io.github.alexkond12.weatherinstruments.config.WIClientConfig;
+import io.github.alexkond12.weatherinstruments.item.WIItems;
+import net.fabricmc.fabric.api.client.creativetab.v1.FabricCreativeModeInventoryScreen;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.item.CreativeModeTab;
 
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
@@ -103,6 +109,7 @@ public final class WIClientGameTests implements FabricClientGameTest {
             command(world, "setblock 0 " + Y + " 0 minecraft:air");
 
             weatherStation(context, world);
+            creativeTab(context, world);
         }
         checkClientLog();
     }
@@ -135,6 +142,35 @@ public final class WIClientGameTests implements FabricClientGameTest {
         context.waitTicks(200);
         shoot(context, world, "station_storm", x, eye, z, yaw, pitch);
         command(world, "weather clear");
+    }
+
+    /** Opens the creative inventory on the mod's tab: checks its contents and takes a screenshot of the item icons. */
+    private static void creativeTab(ClientGameTestContext context, TestSingleplayerContext world) {
+        command(world, "gamemode creative @a");
+        context.waitTicks(5);
+        // Keeps the screen itself: the field holding the open screen is not the same in every version.
+        CreativeModeInventoryScreen[] screen = new CreativeModeInventoryScreen[1];
+        context.setScreen(() -> {
+            Minecraft client = Minecraft.getInstance();     // the supplier already runs on the client thread
+            return screen[0] = new CreativeModeInventoryScreen(client.player, client.player.connection.enabledFeatures(), false);
+        });
+        int shown = context.computeOnClient(client -> {
+            CreativeModeTab tab = BuiltInRegistries.CREATIVE_MODE_TAB.getValue(WeatherInstruments.id("instruments"));
+            if (tab == null || !((FabricCreativeModeInventoryScreen) screen[0]).setSelectedTab(tab)) {
+                throw new AssertionError("The mod's creative tab is missing");
+            }
+            return tab.getDisplayItems().size();
+        });
+        if (shown != WIItems.creativeTabItems().size()) {
+            throw new AssertionError("The creative tab shows " + shown + " items, expected " + WIItems.creativeTabItems().size());
+        }
+        context.waitTicks(10);
+        Path file = context.takeScreenshot("creative_tab");
+        if (countMissingTexturePixels(file) > MAX_MISSING_TEXTURE_PIXELS) {
+            throw new AssertionError("Screenshot creative_tab shows the missing texture: " + file);
+        }
+        context.setScreen(() -> null);
+        command(world, "gamemode spectator @a");
     }
 
     /** A floor instrument at the scene centre: from the south (front) and at 45 degrees from above. */

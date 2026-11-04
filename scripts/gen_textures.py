@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 """
 Turns the pixel maps of the concept board (docs/concept/weather-instruments-concept.html:
-ICONS, BASEPAL, COPPER) into PNG files. Pure standard library, no Pillow needed.
+dial, glass) into PNG files and draws the item icons (scripts/item_icons.py, vanilla-style redraw
+of the concept icons). Pure standard library, no Pillow needed.
 
 Run `python scripts/gen_textures.py`. The results are starting versions; the author may
 redraw them by hand (then stop regenerating that file).
@@ -21,41 +22,15 @@ behind it shows through, so one texture serves all stages and resource packs kee
 """
 import os, struct, zlib
 
-# ---- Copied from the concept board --------------------------------------------------------
-ICONS = {
- "barometer": [".......bb.......","....dddddddd....","...dbbbbbbbbd...","..dbbddddddbbd..","..dbdyyuuppdbd..","..dbdygwwwpdbd..","..dbdwwkwwwdbd..","..dbdwwkwwwdbd..","..dbdwwkwwwdbd..","..dbdwwwwwwdbd..","..dbbdwwwwdbbd..","..dbbbddddbbbd..","...dbbbbbbbbd...","....dddddddd....","................","................"],
- "storm_glass": ["....dbbbbbbd....",".....GggggG.....",".....GgggWG.....",".....GgWggG.....",".....GggggG.....",".....GgWggG.....",".....GggWgG.....",".....GWgggG.....",".....GgWWgG.....",".....GWWgWG.....",".....GWWWWG.....",".....GWWWWG.....","...qooooooooq...","...qOOOOOOOOq...","...qqqqqqqqqq...","................"],
- "weather_vane": ["................",".cb.........b...","cbaaaaaaaaaabbb.",".cb.....i...b...","........i.......","........i.......","...JJJJJiJJJJJ..","...J....i....J..","........i.......","........i.......","........i.......","........i.......","........i.......","......JJJJJ.....","......JIIIJ.....","................"],
- "anemometer": ["................",".bb..........bb.","bccb........bccb","bccbiiiiiiiibccb",".bb....JJ....bb.",".......ii.......",".......iI.......",".......iI.......",".......iI.......",".......iI.......",".......iI.......",".......iI.......",".......iI.......",".....JJJJJJ.....",".....JIIIIJ.....","................"],
- "rain_gauge": ["...dbbbbbbbbd...","....dbbbbbbd....",".....dkkkkd.....",".....cggggc.....",".....cgJggc.....",".....cggggc.....",".....cgJggc.....",".....clrrlc.....",".....cllllc.....",".....clJllc.....",".....cllllc.....",".....cLLLLc.....","....bbbbbbbb....","....qooooooq....","....qqqqqqqq....","................"],
- "thermometer": [".......bb.......",".....dbbbbd.....",".....aagGfa.....",".....akgGaa.....",".....aagGaa.....",".....akrraa.....",".....aarraa.....",".....akrraa.....",".....aarraa.....",".....akrraa.....",".....aarrsa.....",".....abrrba.....",".....brrrrb.....",".....dbbbbd.....","................","................"],
- "wind_sock": ["................","..J.............","..Jfffhhhfff....","..Jfffhhhfffhh..","..Jfffhhhfffhhf.","..J.ffhhhfffhhf.","..J....hhfffhh..","..J.........h...","..J.............","..J.............","..J.............","..J.............","..J.............","..J.............",".JJJ............","................"],
-}
-BASEPAL = {"w":"#f3efe3","k":"#2a2a2a","y":"#4fd6d6","u":"#3f6fd8","p":"#8e4fd0","r":"#d43c3c","g":"#d4ecf1","G":"#8fbccb","W":"#ffffff","o":"#b8945f","O":"#8a6a3c","q":"#5e4626","i":"#d8d8d8","I":"#a0a0a0","J":"#6b6b6b","l":"#3f76e4","L":"#2c55b0","f":"#f08a24","h":"#f4f4f4","s":"#6fb6e6"}
-# Copper palette per oxidation stage (a light, b base, c shadow, d outline), SPEC.md 7.2.
-COPPER = {
- "unaffected": {"a":"#e98a5e","b":"#c4643c","c":"#93442a","d":"#5f2a1c"},
- "exposed":    {"a":"#c49e86","b":"#a27e6a","c":"#7b5f52","d":"#4d3b33"},
- "weathered":  {"a":"#86b896","b":"#66a07d","c":"#4e7f63","d":"#2f4c3c"},
- "oxidized":   {"a":"#74c7ad","b":"#50a68c","c":"#3a8171","d":"#234d43"},
-}
+import item_icons
 
 def rgba(hex_color):
     n = int(hex_color[1:], 16)
     return (n >> 16 & 255, n >> 8 & 255, n & 255, 255)
 
-def render(rows, stage="unaffected", scale=1):
-    """Pixel map -> list of RGBA rows, each map pixel becomes a scale x scale square."""
-    pal = dict(BASEPAL, **COPPER[stage])
-    out = []
-    for row in rows:
-        line = []
-        for x in range(16):
-            ch = row[x] if x < len(row) else "."
-            px = rgba(pal[ch]) if ch in pal else (0, 0, 0, 0)
-            line.extend([px] * scale)
-        out.extend([line] * scale)
-    return out
+def scaled(pixels, k):
+    """Each pixel becomes a k x k square."""
+    return [[px for px in row for _ in range(k)] for row in pixels for _ in range(k)]
 
 def write_png(path, pixels):
     h, w = len(pixels), len(pixels[0])
@@ -148,22 +123,22 @@ STAGE_FILES = [("unaffected", ""), ("exposed", "exposed_"), ("weathered", "weath
 def main():
     here = os.path.dirname(os.path.abspath(__file__))
     assets = os.path.join(here, "..", "common", "src", "main", "resources", "assets", "weatherinstruments")
-    write_png(os.path.join(assets, "icon.png"), render(ICONS["barometer"], scale=8))
+    write_png(os.path.join(assets, "icon.png"), scaled(item_icons.paint(item_icons.barometer_map()), 8))
     for stage, prefix in STAGE_FILES:
-        write_png(os.path.join(assets, "textures", "item", prefix + "barometer.png"), render(ICONS["barometer"], stage))
+        write_png(os.path.join(assets, "textures", "item", prefix + "barometer.png"), item_icons.paint(item_icons.barometer_map(), stage))
     block = os.path.join(assets, "textures", "block")
     write_png(os.path.join(block, "barometer_dial.png"), dial())
     write_png(os.path.join(block, "barometer_glass.png"), barometer_glass())
     write_png(os.path.join(block, "glass_wall.png"), flat("#d7eef4", 115))  # ~45%
     write_png(os.path.join(block, "marks.png"), marks())
     write_png(os.path.join(block, "thermometer_tube.png"), flat("#d7eef4", 69))  # ~27%
-    write_png(os.path.join(assets, "textures", "item", "thermometer.png"), render(ICONS["thermometer"]))
-    write_png(os.path.join(assets, "textures", "item", "weather_vane.png"), render(ICONS["weather_vane"]))
-    write_png(os.path.join(assets, "textures", "item", "anemometer.png"), render(ICONS["anemometer"]))
-    write_png(os.path.join(assets, "textures", "item", "wind_sock.png"), render(ICONS["wind_sock"]))
-    write_png(os.path.join(assets, "textures", "item", "rain_gauge.png"), render(ICONS["rain_gauge"]))
+    write_png(os.path.join(assets, "textures", "item", "thermometer.png"), item_icons.paint(item_icons.ICONS["thermometer"]))
+    write_png(os.path.join(assets, "textures", "item", "weather_vane.png"), item_icons.paint(item_icons.ICONS["weather_vane"]))
+    write_png(os.path.join(assets, "textures", "item", "anemometer.png"), item_icons.paint(item_icons.ICONS["anemometer"]))
+    write_png(os.path.join(assets, "textures", "item", "wind_sock.png"), item_icons.paint(item_icons.ICONS["wind_sock"]))
+    write_png(os.path.join(assets, "textures", "item", "rain_gauge.png"), item_icons.paint(item_icons.ICONS["rain_gauge"]))
     write_png(os.path.join(block, "instrument_glass.png"), instrument_glass())
-    write_png(os.path.join(assets, "textures", "item", "storm_glass.png"), render(ICONS["storm_glass"]))
+    write_png(os.path.join(assets, "textures", "item", "storm_glass.png"), item_icons.paint(item_icons.ICONS["storm_glass"]))
     write_png(os.path.join(block, "crystal.png"), crystal())
 
 if __name__ == "__main__":

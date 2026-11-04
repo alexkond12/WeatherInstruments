@@ -106,28 +106,37 @@ def barometer_model():
     m.box(3, 3, 3.1, 13, 13, 3.35, "#glass", faces=["south"], uv={"south": [3, 3, 13, 13]})
     # Glass walls along the octagon outline, from the body to the front glass. Their back faces lie on
     # the body and their front faces in the plane of the front glass, so only the sides are drawn.
+    # The pieces must not overlap: two translucent faces in one plane flicker (SPEC.md 7.3). So the
+    # horizontal edges own the corners and the vertical sides stop where an edge begins; the vertical
+    # sides draw no up/down faces, which would lie on an edge.
     rows = [(5, 11, 12, 13), (4, 12, 11, 12), (3, 13, 5, 11), (4, 12, 4, 5), (5, 11, 3, 4)]
     t, z0, z1 = 0.15, 2.3, 3.35
-    sides = ["west", "east", "up", "down"]
 
-    def wall(x0, y0, x1, y1):
-        m.box(x0, y0, z0, x1, y1, z1, "#wall", faces=sides)
+    def wall(x0, y0, x1, y1, sides=("west", "east", "up", "down")):
+        m.box(x0, y0, z0, x1, y1, z1, "#wall", faces=list(sides))
 
     for i, (x0, x1, y0, y1) in enumerate(rows):
-        wall(x0, y0, x0 + t, y1)
-        wall(x1 - t, y0, x1, y1)
+        above = rows[i - 1] if i > 0 else None
+        below = rows[i + 1] if i + 1 < len(rows) else None
 
         def edge(neighbour, yy):
+            """Horizontal wall where this row is wider than its neighbour; reaches under the neighbour's side."""
+            left = neighbour is None or neighbour[0] > x0
+            right = neighbour is None or neighbour[1] < x1
             if neighbour is None:
                 wall(x0, yy, x1, yy + t)
-                return
-            if neighbour[0] > x0:
-                wall(x0, yy, neighbour[0], yy + t)
-            if neighbour[1] < x1:
-                wall(neighbour[1], yy, x1, yy + t)
+            else:
+                if left:
+                    wall(x0, yy, neighbour[0] + t, yy + t)
+                if right:
+                    wall(neighbour[1] - t, yy, x1, yy + t)
+            return left, right
 
-        edge(rows[i - 1] if i > 0 else None, y1 - t)
-        edge(rows[i + 1] if i + 1 < len(rows) else None, y0)
+        top_left, top_right = edge(above, y1 - t)
+        bottom_left, bottom_right = edge(below, y0)
+        vertical = ("west", "east")
+        wall(x0, y0 + (t if bottom_left else 0), x0 + t, y1 - (t if top_left else 0), vertical)
+        wall(x1 - t, y0 + (t if bottom_right else 0), x1, y1 - (t if top_right else 0), vertical)
     return m
 
 

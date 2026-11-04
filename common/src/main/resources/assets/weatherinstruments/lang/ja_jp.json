@@ -38,5 +38,6 @@
   "tooltip.weatherinstruments.wind_sock": "風の強さを示す",
   "block.weatherinstruments.rain_gauge": "雨量計",
   "tooltip.weatherinstruments.rain_gauge": "雨や雪をためる",
-  "tooltip.weatherinstruments.storm_glass": "結晶がこれからの天気を知らせる"
+  "tooltip.weatherinstruments.storm_glass": "結晶がこれからの天気を知らせる",
+  "itemGroup.weatherinstruments.instruments": "気象計器"
 }

@@ -7,6 +7,7 @@ import io.github.alexkond12.weatherinstruments.platform.RegistrySink;
 import io.github.alexkond12.weatherinstruments.text.LangKeys;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 
 import java.util.ArrayList;
@@ -41,6 +42,11 @@ public final class WIItems {
         instrument(sink, "wind_sock", WIBlocks.WIND_SOCK);
         instrument(sink, "rain_gauge", WIBlocks.RAIN_GAUGE);
         instrument(sink, "storm_glass", WIBlocks.STORM_GLASS);
+
+        // The mod's own tab; the items are also listed in the vanilla "Functional Blocks" tab (SPEC.md 5.0).
+        sink.creativeTab("instruments", builder -> builder
+                .title(Component.translatable(LangKeys.CREATIVE_TAB))
+                .icon(() -> new ItemStack(CREATIVE_ORDER.getFirst().get())), WIItems::creativeTabItems);
     }
 
     /** A block item with the one-line tooltip {@code tooltip.weatherinstruments.<id>}. */

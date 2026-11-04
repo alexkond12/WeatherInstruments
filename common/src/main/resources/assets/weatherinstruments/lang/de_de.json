@@ -38,5 +38,6 @@
   "tooltip.weatherinstruments.wind_sock": "Zeigt die Windstärke",
   "block.weatherinstruments.rain_gauge": "Regenmesser",
   "tooltip.weatherinstruments.rain_gauge": "Sammelt Regen und Schnee",
-  "tooltip.weatherinstruments.storm_glass": "Kristalle deuten das kommende Wetter an"
+  "tooltip.weatherinstruments.storm_glass": "Kristalle deuten das kommende Wetter an",
+  "itemGroup.weatherinstruments.instruments": "Wetterinstrumente"
 }

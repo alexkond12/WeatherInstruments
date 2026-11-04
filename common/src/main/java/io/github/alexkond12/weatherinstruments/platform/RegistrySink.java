@@ -1,6 +1,7 @@
 package io.github.alexkond12.weatherinstruments.platform;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -9,9 +10,11 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.Collection;
+import java.util.List;
 import java.util.function.BiFunction;
 import java.util.function.Function;
 import java.util.function.Supplier;
+import java.util.function.UnaryOperator;
 
 /**
  * How a loader registers the mod's content (SPEC.md 3.4). {@code common} describes the content with
@@ -34,4 +37,11 @@ public interface RegistrySink {
      */
     <T extends BlockEntity> Supplier<BlockEntityType<T>> blockEntity(String name, BiFunction<BlockPos, BlockState, T> factory,
                                                                       Supplier<Collection<? extends Block>> blocks);
+
+    /**
+     * Registers a creative mode tab listing {@code items}. The loader creates the builder (the vanilla
+     * one needs a fixed row and column, the loaders put mod tabs on extra pages) and adds the items:
+     * the tab output type is protected in vanilla and only made public by the loaders.
+     */
+    void creativeTab(String name, UnaryOperator<CreativeModeTab.Builder> configure, Supplier<List<Item>> items);
 }

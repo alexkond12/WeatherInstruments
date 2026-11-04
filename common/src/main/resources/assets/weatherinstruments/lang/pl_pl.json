@@ -38,5 +38,6 @@
   "tooltip.weatherinstruments.wind_sock": "Pokazuje siłę wiatru",
   "block.weatherinstruments.rain_gauge": "Deszczomierz",
   "tooltip.weatherinstruments.rain_gauge": "Zbiera deszcz i śnieg",
-  "tooltip.weatherinstruments.storm_glass": "Kryształy zapowiadają nadchodzącą pogodę"
+  "tooltip.weatherinstruments.storm_glass": "Kryształy zapowiadają nadchodzącą pogodę",
+  "itemGroup.weatherinstruments.instruments": "Przyrządy pogodowe"
 }

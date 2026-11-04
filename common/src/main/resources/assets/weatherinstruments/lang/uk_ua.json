@@ -38,5 +38,6 @@
   "tooltip.weatherinstruments.wind_sock": "Показує силу вітру",
   "block.weatherinstruments.rain_gauge": "Дощомір",
   "tooltip.weatherinstruments.rain_gauge": "Збирає дощ і сніг",
-  "tooltip.weatherinstruments.storm_glass": "Кристали підказують майбутню погоду"
+  "tooltip.weatherinstruments.storm_glass": "Кристали підказують майбутню погоду",
+  "itemGroup.weatherinstruments.instruments": "Погодні прилади"
 }

@@ -2,12 +2,14 @@ package io.github.alexkond12.weatherinstruments.fabric;
 
 import io.github.alexkond12.weatherinstruments.WeatherInstruments;
 import io.github.alexkond12.weatherinstruments.platform.RegistrySink;
+import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -16,9 +18,11 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.Collection;
+import java.util.List;
 import java.util.function.BiFunction;
 import java.util.function.Function;
 import java.util.function.Supplier;
+import java.util.function.UnaryOperator;
 
 /** Fabric registers immediately, so every supplier just returns the registered object. */
 final class FabricRegistrySink implements RegistrySink {
@@ -43,5 +47,12 @@ final class FabricRegistrySink implements RegistrySink {
         BlockEntityType<T> type = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, WeatherInstruments.id(name),
                 FabricBlockEntityTypeBuilder.<T>create(factory::apply).addBlocks(blocks.get()).build());
         return () -> type;
+    }
+
+    @Override
+    public void creativeTab(String name, UnaryOperator<CreativeModeTab.Builder> configure, Supplier<List<Item>> items) {
+        Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, WeatherInstruments.id(name),
+                configure.apply(FabricCreativeModeTab.builder())
+                .displayItems((parameters, output) -> items.get().forEach(output::accept)).build());
     }
 }
