@@ -36,7 +36,7 @@ First release, for Minecraft 26.1.2, 26.2 and 26.3 on Fabric, NeoForge and Forge
 - Storm glass: crystals settle in clear weather, the liquid clouds and specks swirl before rain, branching
   crystals grow from the bottom and the lid before a storm (12000-tick forecast); comparator 0/8/15.
 - Instruments count as sheltered when anything that stops rain is above them (rain height map).
-- Own creative tab *Weather Instruments* (the items are also listed under *Functional Blocks*).
+- Own creative tab *Weather Instruments* with all items.
 - Jade support (Fabric, NeoForge) and WTHIT support (Forge 26.1.2 and 26.2, where Jade does not exist):
   each instrument shows its reading when looked at. Both optional.
 - Advancement tab with four advancements: Weather Instruments, Copper Remembers, Rain Catcher and the

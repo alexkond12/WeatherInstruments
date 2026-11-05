@@ -288,6 +288,13 @@ public final class WIClientGameTests implements FabricClientGameTest {
             if (tab == null || !((FabricCreativeModeInventoryScreen) screen[0]).setSelectedTab(tab)) {
                 throw new AssertionError("The mod's creative tab is missing");
             }
+            // The items are only in the mod's tab, not in the vanilla "Functional Blocks".
+            CreativeModeTab functional = BuiltInRegistries.CREATIVE_MODE_TAB.getValue(
+                    net.minecraft.resources.Identifier.withDefaultNamespace("functional_blocks"));
+            if (functional != null && functional.getDisplayItems().stream()
+                    .anyMatch(stack -> BuiltInRegistries.ITEM.getKey(stack.getItem()).getNamespace().equals(WeatherInstruments.MOD_ID))) {
+                throw new AssertionError("Mod items are listed in the Functional Blocks tab");
+            }
             return tab.getDisplayItems().size();
         });
         if (shown != WIItems.creativeTabItems().size()) {

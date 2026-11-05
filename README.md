@@ -20,7 +20,7 @@ instrument drives redstone through a comparator.
 |---|---|---|---|
 | **Barometer** | wall | the next weather change within its forecast horizon: the needle points at *clear*, *rain* or *thunderstorm* and trembles when the change is very close | rises from 1 to 15 as the change approaches, 0 if no change is expected |
 | **Storm Glass** | floor | which weather is coming, with crystals: settled in fair weather, a cloudy swirl before rain, branching crystals before a storm | clear 0, rain 8, thunderstorm 15 |
-| **Weather Vane** | floor | where the wind comes from; the compass cross points to the real north | the compass point: 0 = N, 4 = E, 8 = S, 12 = W |
+| **Weather Vane** | floor | where the wind comes from; the compass cross points to the real north | one of 16 compass points, 0..15 clockwise from north: 0 = N, 2 = NE, 4 = E, 6 = SE, 8 = S, 10 = SW, 12 = W, 14 = NW |
 | **Anemometer** | floor | wind strength: the cups spin faster in strong wind | wind strength with gusts |
 | **Rain Gauge** | floor | rain or snow collected over time; dries up in fair weather | the fill level |
 | **Thermometer** | wall | local temperature: biome, height and weather | 0 freezing .. 15 hot |
@@ -101,7 +101,7 @@ Recipe viewers (JEI, EMI, REI) show them without extra integration.
 
 ## Creative tab and advancements
 
-All items are in their own *Weather Instruments* creative tab and in *Functional Blocks*. The mod adds
+All items are in their own *Weather Instruments* creative tab. The mod adds
 its own advancement tab: *Weather Instruments*, *Copper Remembers* (wax a barometer), *Rain Catcher*
 (place a rain gauge under the open sky) and the challenge *Weather Station* (collect every instrument).
 
@@ -113,8 +113,8 @@ its own advancement tab: *Weather Instruments*, *Copper Remembers* (wax a barome
 
 With [Jade](https://modrinth.com/mod/jade) (Fabric, NeoForge) or [WTHIT](https://modrinth.com/mod/wthit)
 (Forge 26.1.2 and 26.2; there is no Jade for Forge) installed, looking at an instrument shows its
-reading: the forecast and horizon of a barometer, the coming weather of a storm glass, wind direction
-and strength, rain gauge level, temperature. Neither is required.
+reading: the forecast of a barometer, the coming weather of a storm glass, wind direction and
+strength, rain gauge level, temperature. Neither is required.
 
 ![Jade tooltip of a barometer](docs/gallery/jade_barometer.png)
 

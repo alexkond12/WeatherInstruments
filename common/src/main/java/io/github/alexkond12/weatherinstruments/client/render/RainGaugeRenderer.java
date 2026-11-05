@@ -31,6 +31,8 @@ import net.minecraft.world.phys.Vec3;
 public class RainGaugeRenderer implements BlockEntityRenderer<RainGaugeBlockEntity, RainGaugeRenderer.State> {
     private static final float BOTTOM = 2.5F;
     private static final float HEIGHT = 9.3F;
+    /** Highest point of the float (just under the funnel, the glass ends at 12) and its height, in pixels. */
+    private static final float FLOAT_TOP = 11.9F, FLOAT_HEIGHT = 1.4F;
     /** Water is drawn see-through like vanilla water; alpha of the tint. */
     private static final int WATER_ALPHA = 0xCC;
     /** Vanilla default water colour, for levels that cannot tint (should not happen on the client). */
@@ -103,7 +105,8 @@ public class RainGaugeRenderer implements BlockEntityRenderer<RainGaugeBlockEnti
             }
         }
         // The float sits half in the water; on snow and in an empty gauge it lies still.
-        float floatY = state.level > 0.0F ? surface - 0.5F + state.bob : BOTTOM;
+        // Near the top it rests against the funnel: the glass ends at 12 px, the float is 1.4 px tall.
+        float floatY = Math.min(state.level > 0.0F ? surface - 0.5F + state.bob : BOTTOM, FLOAT_TOP - FLOAT_HEIGHT);
         poseStack.translate(8.0F / 16.0F, floatY / 16.0F, 8.0F / 16.0F);
         // rotateAround exists in every supported version (mulPose/rotate do not).
         poseStack.rotateAround(Axis.YP.rotation(state.spin), 0.0F, 0.0F, 0.0F);

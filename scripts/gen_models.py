@@ -92,16 +92,21 @@ class Model:
 
 def barometer_model():
     m = Model()
-    # Octagonal copper body: three overlapping bars, a loop to hang it on.
-    m.box(4, 2, 0, 12, 14, 2.3, "#copper", cull_back=True)
+    # Octagonal copper body: a square with four side pieces, a loop to hang it on. The concept builds it
+    # from three overlapping bars, but their front faces would lie in one plane behind the dial and
+    # flicker through its transparent corners, so the pieces only touch (faces between them not drawn).
     m.box(3, 3, 0, 13, 13, 2.3, "#copper", cull_back=True)
-    m.box(2, 4, 0, 14, 12, 2.3, "#copper", cull_back=True)
+    m.box(4, 13, 0, 12, 14, 2.3, "#copper", faces=["north", "south", "west", "east", "up"], cull_back=True)
+    m.box(4, 2, 0, 12, 3, 2.3, "#copper", faces=["north", "south", "west", "east", "down"], cull_back=True)
+    m.box(2, 4, 0, 3, 12, 2.3, "#copper", faces=["north", "south", "west", "up", "down"], cull_back=True)
+    m.box(13, 4, 0, 14, 12, 2.3, "#copper", faces=["north", "south", "east", "up", "down"], cull_back=True)
     m.box(7, 14, 0.5, 9, 15, 1.5, "#copper")
-    # Dial: front face shows the dial texture (transparent outside the dial, the body shows through).
-    m.box(3, 3, 2.3, 13, 13, 2.4, {"south": "#dial", "side": "#copper"}, faces=["south", "west", "east", "up", "down"],
-          uv={"south": [3, 3, 13, 13]})
-    # Needle axle; the needle itself is drawn by the block entity renderer.
-    m.box(7.5, 7.5, 2.4, 8.5, 8.5, 3.05, "#copper", faces=["south", "west", "east", "up", "down"])
+    # Dial: only the front face, showing the dial texture (transparent outside the dial, the body shows
+    # through). Its 0.1 px edges would lie in the planes of the glass walls.
+    m.box(3, 3, 2.3, 13, 13, 2.4, "#dial", faces=["south"], uv={"south": [3, 3, 13, 13]})
+    # Needle axle, a little wider than the needle (1 px) so that their sides never share a plane; the
+    # needle itself is drawn by the block entity renderer.
+    m.box(7.4, 7.4, 2.4, 8.6, 8.6, 3.05, "#copper", faces=["south", "west", "east", "up", "down"])
     # Front glass: one face with the octagon mask and the glint; no side faces.
     m.box(3, 3, 3.1, 13, 13, 3.35, "#glass", faces=["south"], uv={"south": [3, 3, 13, 13]})
     # Glass walls along the octagon outline, from the body to the front glass. Their back faces lie on
@@ -144,7 +149,7 @@ def barometer_model():
 
 def thermometer_model():
     m = Model()
-    m.box(5, 1.5, 0, 11, 14.5, 1, "#copper", cull_back=True)          # plank
+    m.box(5, 1.5, 0, 11, 14, 1, "#copper", cull_back=True)            # plank, up to the top plate
     m.box(4.5, 14, 0, 11.5, 15.5, 1.5, "#copper", cull_back=True)     # top plate
     m.box(7.25, 15.5, 0.3, 8.75, 16, 1.2, "#copper")                  # loop
     m.box(4.5, 0.5, 0, 11.5, 1.5, 1.5, "#copper", cull_back=True)     # bottom plate
@@ -168,7 +173,8 @@ def weather_vane_model():
     m.box(6, 0, 6, 10, 1, 10, "#iron")              # base
     m.box(7.5, 1, 7.5, 8.5, 15, 8.5, "#iron")       # pole
     m.box(7.75, 9, 2, 8.25, 9.5, 14, "#iron")       # north-south bar
-    m.box(2, 9, 7.75, 14, 9.5, 8.25, "#iron")       # west-east bar
+    m.box(2, 9, 7.75, 7.5, 9.5, 8.25, "#iron")      # west-east bar, in two halves outside the pole
+    m.box(8.5, 9, 7.75, 14, 9.5, 8.25, "#iron")
     # Compass marks 1.2 px wide on top of the bars; north is red. The arrow is the block entity renderer.
     m.mark(7.4, 9.5, 1.9, 8.6, 10.7, 3.1, "red")
     for x, z in ((8, 13.5), (2.5, 8), (13.5, 8)):
@@ -228,7 +234,8 @@ def rain_gauge_model():
     m.box(3.6, 1.6, 3.6, 12.4, 2.4, 12.4, "#copper")     # belt
     glass_container(m, 5.5, 2.4, 5.5, 10.5, 12, 10.5)    # cylinder; water and float are the renderer
     for x, z in ((5, 5), (10.4, 5), (5, 10.4), (10.4, 10.4)):
-        m.box(x, 2.4, z, x + 0.6, 12, z + 0.6, "#copper")  # posts
+        m.box(x, 2.4, z, x + 0.6, 7, z + 0.6, "#copper")   # posts, below and above the clamp
+        m.box(x, 7.5, z, x + 0.6, 12, z + 0.6, "#copper")
     ring(m, 5, 11, 7, 7.5, 0.5, "#copper", inner=False)  # clamp: its inner faces would touch the glass
     ring(m, 5, 11, 12, 13, 0.8, "#copper")               # funnel
     ring(m, 4.5, 11.5, 13, 14, 0.8, "#copper")

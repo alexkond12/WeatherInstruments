@@ -9,7 +9,6 @@ import io.github.alexkond12.weatherinstruments.block.entity.ThermometerBlockEnti
 import io.github.alexkond12.weatherinstruments.block.entity.WeatherVaneBlockEntity;
 import io.github.alexkond12.weatherinstruments.block.entity.WindSockBlockEntity;
 import io.github.alexkond12.weatherinstruments.command.ForecastCommand;
-import io.github.alexkond12.weatherinstruments.config.WIConfig;
 import io.github.alexkond12.weatherinstruments.redstone.Signals;
 import io.github.alexkond12.weatherinstruments.text.LangKeys;
 import io.github.alexkond12.weatherinstruments.weather.Temperature;
@@ -65,21 +64,19 @@ public final class InstrumentInfo {
         };
     }
 
-    /** Forecast ("Rain in ~3 min" / "No change expected") and how far the copper stage sees. */
+    /** The forecast: "Rain in ~3 min" or "No change expected". */
     private static List<Component> barometer(BarometerBlockEntity barometer, Level level) {
         if (barometer.reading().noWeather()) {
             return List.of(Component.translatable(LangKeys.NO_WEATHER));
         }
         int ticks = barometer.ticksUntil(level.getGameTime());
-        Component forecast = ticks < 0
+        return List.of(ticks < 0
                 ? Component.translatable(LangKeys.FORECAST_NONE)
                 : Component.translatable(LangKeys.FORECAST, Component.translatable(LangKeys.weather(barometer.reading().target())),
-                ForecastCommand.approximateTime(ticks));
-        int minutes = Math.max(1, Math.round(WIConfig.get().barometerHorizon(barometer.stage()) / 1200.0F));
-        return List.of(forecast, Component.translatable(LangKeys.TOOLTIP_BAROMETER_RANGE, minutes));
+                ForecastCommand.approximateTime(ticks)));
     }
 
-    /** One of the 16 compass points, e.g. "NW". */
+    /** One of the 16 compass points, e.g. "North-West". */
     private static Component direction(int compassPoint) {
         return Component.translatable(LangKeys.direction(compassPoint));
     }

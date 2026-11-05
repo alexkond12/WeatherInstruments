@@ -70,7 +70,8 @@ public class WeatherVaneBlockEntity extends InstrumentBlockEntity {
         }
         double seconds = nowNanos / 1.0e9;
         boolean storm = level.getThunderLevel(partialTick) > 0.5F;
-        float sway = storm ? 0.08F * (float) Math.sin(seconds * 1.1 * TWO_PI) : 0.02F * (float) Math.sin(seconds * 0.3 * TWO_PI);
+        // Half of SPEC.md 5.3 (0.08 / 0.02 rad): the author found the swaying too strong.
+        float sway = storm ? 0.04F * (float) Math.sin(seconds * 1.1 * TWO_PI) : 0.01F * (float) Math.sin(seconds * 0.3 * TWO_PI);
         return arrowAngle + sway;
     }
 

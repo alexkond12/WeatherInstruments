@@ -43,7 +43,7 @@ public final class WIItems {
         instrument(sink, "rain_gauge", WIBlocks.RAIN_GAUGE);
         instrument(sink, "storm_glass", WIBlocks.STORM_GLASS);
 
-        // The mod's own tab; the items are also listed in the vanilla "Functional Blocks" tab (SPEC.md 5.0).
+        // All items are only in the mod's own tab (the author's choice; SPEC.md 5.0 left it open).
         sink.creativeTab("instruments", builder -> builder
                 .title(Component.translatable(LangKeys.CREATIVE_TAB))
                 .icon(() -> new ItemStack(CREATIVE_ORDER.getFirst().get())), WIItems::creativeTabItems);

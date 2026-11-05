@@ -29,7 +29,8 @@ public final class WindModel {
         double direction = base(salt)
                 + 0.9 * Math.sin(TWO_PI * time / 36000.0 + phase(salt, 1))
                 + 0.5 * Math.sin(TWO_PI * time / 9000.0 + phase(salt, 2))
-                + thunderLevel * 0.25 * Math.sin(TWO_PI * time / 600.0 + phase(salt, 3));
+                // SPEC.md 4.2 has 0.25 here; about half of it, the vane swung too far in thunderstorms.
+                + thunderLevel * 0.12 * Math.sin(TWO_PI * time / 600.0 + phase(salt, 3));
         double gusts = 1.0 + 0.6 * thunderLevel;
         double strength = clamp(baseStrength(rainLevel, thunderLevel, strengths)
                 + 0.07 * Math.sin(TWO_PI * time / 160.0 + phase(salt, 4))

@@ -77,7 +77,9 @@ public class BarometerRenderer implements BlockEntityRenderer<BarometerBlockEnti
         poseStack.rotateAround(Axis.ZP.rotationDegrees(state.needleDegrees), 0.0F, 0.0F, 0.0F);
         int light = state.lightCoords;
         collector.submitCustomGeometry(poseStack, RenderTypes.entityCutout(TextureAtlas.LOCATION_BLOCKS), (pose, buffer) -> {
-            PixelBox.draw(pose, buffer, dark, light, -0.5F, -1.5F, 0.0F, 0.5F, 3.0F, 0.5F);
+            // The dark part stops where the red tip starts: overlapping, their sides would share a
+            // plane and flicker (the concept lets them overlap from 2 to 3).
+            PixelBox.draw(pose, buffer, dark, light, -0.5F, -1.5F, 0.0F, 0.5F, 2.0F, 0.5F);
             PixelBox.draw(pose, buffer, red, light, -0.5F, 2.0F, 0.05F, 0.5F, 4.0F, 0.55F);
         });
         poseStack.popPose();

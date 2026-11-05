@@ -69,9 +69,11 @@ public class BarometerBlock extends WallInstrumentBlock {
             if (level instanceof ServerLevel serverLevel) {
                 replace(serverLevel, pos, state, WIBlocks.barometer(stage, true));
                 stack.consume(1, player);
-                serverLevel.levelEvent(player, EVENT_WAX_ON, pos, 0);
+                // Sent to every player including this one (null): only the server runs this, so the
+                // client does not play the effects itself like it does for vanilla copper.
+                serverLevel.levelEvent(null, EVENT_WAX_ON, pos, 0);
                 if (!WAX_EVENT_PLAYS_SOUND) {
-                    serverLevel.playSound(player, pos, sound(SoundEvents.HONEYCOMB_WAX_ON), SoundSource.BLOCKS, 1.0F, 1.0F);
+                    serverLevel.playSound(null, pos, sound(SoundEvents.HONEYCOMB_WAX_ON), SoundSource.BLOCKS, 1.0F, 1.0F);
                 }
             }
             return InteractionResult.SUCCESS;
@@ -93,8 +95,8 @@ public class BarometerBlock extends WallInstrumentBlock {
                             InteractionHand hand, SoundEvent sound, int event) {
         if (level instanceof ServerLevel serverLevel) {
             replace(serverLevel, pos, state, result);
-            serverLevel.playSound(player, pos, sound, SoundSource.BLOCKS, 1.0F, 1.0F);
-            serverLevel.levelEvent(player, event, pos, 0);
+            serverLevel.playSound(null, pos, sound, SoundSource.BLOCKS, 1.0F, 1.0F);   // to every player, see above
+            serverLevel.levelEvent(null, event, pos, 0);
             axe.hurtAndBreak(1, player, hand);
         }
     }

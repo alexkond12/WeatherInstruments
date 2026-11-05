@@ -2,13 +2,10 @@ package io.github.alexkond12.weatherinstruments.neoforge;
 
 import io.github.alexkond12.weatherinstruments.WeatherInstruments;
 import io.github.alexkond12.weatherinstruments.command.ForecastCommand;
-import io.github.alexkond12.weatherinstruments.item.WIItems;
-import net.minecraft.world.item.CreativeModeTabs;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
 /**
@@ -22,13 +19,6 @@ public final class WeatherInstrumentsNeoForge {
         NeoForgeRegistrySink sink = new NeoForgeRegistrySink();
         WeatherInstruments.registerContent(sink);
         sink.register(modBus);
-        modBus.addListener(WeatherInstrumentsNeoForge::addToCreativeTab);
         NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent event) -> ForecastCommand.register(event.getDispatcher()));
-    }
-
-    private static void addToCreativeTab(BuildCreativeModeTabContentsEvent event) {
-        if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
-            WIItems.creativeTabItems().forEach(event::accept);
-        }
     }
 }

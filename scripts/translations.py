@@ -54,7 +54,7 @@ T["en_us"] = [
  "Rain Gauge", "Collects rain and snow",
  "Crystals hint at the coming weather",
  "Weather Instruments",
- "No open sky above", "Wind from %1$s, strength %2$s/15", "Wind from %s", "Wind strength %s/15", "Level: %s/15", "Water", "Snow", "Temperature: %s", "Coming: %s", "Weather Instruments", "N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW",
+ "No open sky above", "Wind from %1$s, strength %2$s/15", "Wind from %s", "Wind strength %s/15", "Level: %s/15", "Water", "Snow", "Temperature: %s", "Coming: %s", "Weather Instruments", "North", "North-North-East", "North-East", "East-North-East", "East", "East-South-East", "South-East", "South-South-East", "South", "South-South-West", "South-West", "West-South-West", "West", "West-North-West", "North-West", "North-North-West",
  "Weather Instruments", "Read the sky with instruments", "Copper Remembers", "Wax a barometer so its forecast never fades", "Rain Catcher", "Place a rain gauge under the open sky", "Weather Station", "Collect every weather instrument",
 ]
 
@@ -74,9 +74,9 @@ T["ru_ru"] = [
  "Ветроуказатель", "Показывает силу ветра",
  "Дождемер", "Собирает дождь и снег",
  "Кристаллы подсказывают будущую погоду",
- "Погодные приборы",
- "Нет открытого неба", "Ветер с направления %1$s, сила %2$s/15", "Ветер с направления %s", "Сила ветра %s/15", "Уровень: %s/15", "Вода", "Снег", "Температура: %s", "Будет: %s", "Погодные приборы", "С", "ССВ", "СВ", "ВСВ", "В", "ВЮВ", "ЮВ", "ЮЮВ", "Ю", "ЮЮЗ", "ЮЗ", "ЗЮЗ", "З", "ЗСЗ", "СЗ", "ССЗ",
- "Погодные приборы", "Читай небо по приборам", "Медь помнит", "Покройте барометр воском, чтобы его прогноз не слабел", "Ловец дождя", "Поставьте дождемер под открытым небом", "Метеостанция", "Соберите все погодные приборы",
+ "Weather Instruments",
+ "Нет открытого неба", "Ветер с %1$s, сила %2$s/15", "Ветер с %s", "Сила ветра %s/15", "Уровень: %s/15", "Вода", "Снег", "Температура: %s", "Будет: %s", "Weather Instruments", "севера", "северо-северо-востока", "северо-востока", "востоко-северо-востока", "востока", "востоко-юго-востока", "юго-востока", "юго-юго-востока", "юга", "юго-юго-запада", "юго-запада", "западо-юго-запада", "запада", "западо-северо-запада", "северо-запада", "северо-северо-запада",
+ "Weather Instruments", "Читай небо по приборам", "Медь помнит", "Покройте барометр воском, чтобы его прогноз не слабел", "Ловец дождя", "Поставьте дождемер под открытым небом", "Метеостанция", "Соберите все погодные приборы",
 ]
 
 T["uk_ua"] = [
@@ -95,9 +95,9 @@ T["uk_ua"] = [
  "Вітровказ", "Показує силу вітру",
  "Дощомір", "Збирає дощ і сніг",
  "Кристали підказують майбутню погоду",
- "Погодні прилади",
- "Немає відкритого неба", "Вітер з напрямку %1$s, сила %2$s/15", "Вітер з напрямку %s", "Сила вітру %s/15", "Рівень: %s/15", "Вода", "Сніг", "Температура: %s", "Буде: %s", "Погодні прилади", "Пн", "ПнПнСх", "ПнСх", "СхПнСх", "Сх", "СхПдСх", "ПдСх", "ПдПдСх", "Пд", "ПдПдЗх", "ПдЗх", "ЗхПдЗх", "Зх", "ЗхПнЗх", "ПнЗх", "ПнПнЗх",
- "Погодні прилади", "Читай небо за приладами", "Мідь пам'ятає", "Покрийте барометр воском, щоб його прогноз не слабшав", "Ловець дощу", "Поставте дощомір під відкритим небом", "Метеостанція", "Зберіть усі погодні прилади",
+ "Weather Instruments",
+ "Немає відкритого неба", "Вітер з %1$s, сила %2$s/15", "Вітер з %s", "Сила вітру %s/15", "Рівень: %s/15", "Вода", "Сніг", "Температура: %s", "Буде: %s", "Weather Instruments", "півночі", "північно-північного сходу", "північного сходу", "східно-північного сходу", "сходу", "східно-південного сходу", "південного сходу", "південно-південного сходу", "півдня", "південно-південного заходу", "південного заходу", "західно-південного заходу", "заходу", "західно-північного заходу", "північного заходу", "північно-північного заходу",
+ "Weather Instruments", "Читай небо за приладами", "Мідь пам'ятає", "Покрийте барометр воском, щоб його прогноз не слабшав", "Ловець дощу", "Поставте дощомір під відкритим небом", "Метеостанція", "Зберіть усі погодні прилади",
 ]
 
 T["be_by"] = [
@@ -116,9 +116,9 @@ T["be_by"] = [
  "Ветраказальнік", "Паказвае сілу ветру",
  "Дажджамер", "Збірае дождж і снег",
  "Крышталі падказваюць будучае надвор'е",
- "Прыборы надвор'я",
- "Няма адкрытага неба", "Вецер з кірунку %1$s, сіла %2$s/15", "Вецер з кірунку %s", "Сіла ветру %s/15", "Узровень: %s/15", "Вада", "Снег", "Тэмпература: %s", "Будзе: %s", "Прыборы надвор'я", "Пн", "ПнПнУ", "ПнУ", "УПнУ", "У", "УПдУ", "ПдУ", "ПдПдУ", "Пд", "ПдПдЗ", "ПдЗ", "ЗПдЗ", "З", "ЗПнЗ", "ПнЗ", "ПнПнЗ",
- "Прыборы надвор'я", "Чытай неба па прыборах", "Медзь памятае", "Пакрыйце барометр воскам, каб яго прагноз не слабеў", "Лавец дажджу", "Пастаўце дажджамер пад адкрытым небам", "Метэастанцыя", "Збярыце ўсе прыборы надвор'я",
+ "Weather Instruments",
+ "Няма адкрытага неба", "Вецер з %1$s, сіла %2$s/15", "Вецер з %s", "Сіла ветру %s/15", "Узровень: %s/15", "Вада", "Снег", "Тэмпература: %s", "Будзе: %s", "Weather Instruments", "поўначы", "паўночна-паўночнага ўсходу", "паўночнага ўсходу", "усходне-паўночнага ўсходу", "усходу", "усходне-паўднёвага ўсходу", "паўднёвага ўсходу", "паўднёва-паўднёвага ўсходу", "поўдня", "паўднёва-паўднёвага захаду", "паўднёвага захаду", "заходне-паўднёвага захаду", "захаду", "заходне-паўночнага захаду", "паўночнага захаду", "паўночна-паўночнага захаду",
+ "Weather Instruments", "Чытай неба па прыборах", "Медзь памятае", "Пакрыйце барометр воскам, каб яго прагноз не слабеў", "Лавец дажджу", "Пастаўце дажджамер пад адкрытым небам", "Метэастанцыя", "Збярыце ўсе прыборы надвор'я",
 ]
 
 T["de_de"] = [
@@ -137,9 +137,9 @@ T["de_de"] = [
  "Windsack", "Zeigt die Windstärke",
  "Regenmesser", "Sammelt Regen und Schnee",
  "Kristalle deuten das kommende Wetter an",
- "Wetterinstrumente",
- "Kein freier Himmel darüber", "Wind aus %1$s, Stärke %2$s/15", "Wind aus %s", "Windstärke %s/15", "Füllstand: %s/15", "Wasser", "Schnee", "Temperatur: %s", "Kommt: %s", "Wetterinstrumente", "N", "NNO", "NO", "ONO", "O", "OSO", "SO", "SSO", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW",
- "Wetterinstrumente", "Lies den Himmel mit Instrumenten", "Kupfer vergisst nicht", "Wachse ein Barometer, damit seine Vorhersage nie nachlässt", "Regenfänger", "Stelle einen Regenmesser unter freiem Himmel auf", "Wetterstation", "Sammle alle Wetterinstrumente",
+ "Weather Instruments",
+ "Kein freier Himmel darüber", "Wind aus %1$s, Stärke %2$s/15", "Wind aus %s", "Windstärke %s/15", "Füllstand: %s/15", "Wasser", "Schnee", "Temperatur: %s", "Kommt: %s", "Weather Instruments", "Norden", "Nordnordost", "Nordosten", "Ostnordost", "Osten", "Ostsüdost", "Südosten", "Südsüdost", "Süden", "Südsüdwest", "Südwesten", "Westsüdwest", "Westen", "Westnordwest", "Nordwesten", "Nordnordwest",
+ "Weather Instruments", "Lies den Himmel mit Instrumenten", "Kupfer vergisst nicht", "Wachse ein Barometer, damit seine Vorhersage nie nachlässt", "Regenfänger", "Stelle einen Regenmesser unter freiem Himmel auf", "Wetterstation", "Sammle alle Wetterinstrumente",
 ]
 
 T["es_es"] = [
@@ -158,9 +158,9 @@ T["es_es"] = [
  "Manga de viento", "Muestra la fuerza del viento",
  "Pluviómetro", "Recoge lluvia y nieve",
  "Los cristales anticipan el tiempo que viene",
- "Instrumentos meteorológicos",
- "Sin cielo abierto encima", "Viento del %1$s, fuerza %2$s/15", "Viento del %s", "Fuerza del viento %s/15", "Nivel: %s/15", "Agua", "Nieve", "Temperatura: %s", "Se avecina: %s", "Instrumentos meteorológicos", "N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSO", "SO", "OSO", "O", "ONO", "NO", "NNO",
- "Instrumentos meteorológicos", "Lee el cielo con instrumentos", "El cobre recuerda", "Encera un barómetro para que su pronóstico nunca se debilite", "Atrapalluvias", "Coloca un pluviómetro a cielo abierto", "Estación meteorológica", "Consigue todos los instrumentos meteorológicos",
+ "Weather Instruments",
+ "Sin cielo abierto encima", "Viento del %1$s, fuerza %2$s/15", "Viento del %s", "Fuerza del viento %s/15", "Nivel: %s/15", "Agua", "Nieve", "Temperatura: %s", "Se avecina: %s", "Weather Instruments", "norte", "nornoreste", "noreste", "estenoreste", "este", "estesureste", "sureste", "sursureste", "sur", "sursuroeste", "suroeste", "oestesuroeste", "oeste", "oestenoroeste", "noroeste", "nornoroeste",
+ "Weather Instruments", "Lee el cielo con instrumentos", "El cobre recuerda", "Encera un barómetro para que su pronóstico nunca se debilite", "Atrapalluvias", "Coloca un pluviómetro a cielo abierto", "Estación meteorológica", "Consigue todos los instrumentos meteorológicos",
 ]
 
 T["fr_fr"] = [
@@ -179,9 +179,9 @@ T["fr_fr"] = [
  "Manche à air", "Indique la force du vent",
  "Pluviomètre", "Recueille la pluie et la neige",
  "Les cristaux annoncent le temps à venir",
- "Instruments météorologiques",
- "Pas de ciel ouvert au-dessus", "Vent du %1$s, force %2$s/15", "Vent du %s", "Force du vent %s/15", "Niveau : %s/15", "Eau", "Neige", "Température : %s", "À venir : %s", "Instruments météorologiques", "N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSO", "SO", "OSO", "O", "ONO", "NO", "NNO",
- "Instruments météorologiques", "Lis le ciel avec des instruments", "Le cuivre se souvient", "Cire un baromètre pour que ses prévisions ne faiblissent jamais", "Attrape-pluie", "Place un pluviomètre à ciel ouvert", "Station météo", "Rassemble tous les instruments météorologiques",
+ "Weather Instruments",
+ "Pas de ciel ouvert au-dessus", "Vent : %1$s, force %2$s/15", "Vent : %s", "Force du vent %s/15", "Niveau : %s/15", "Eau", "Neige", "Température : %s", "À venir : %s", "Weather Instruments", "nord", "nord-nord-est", "nord-est", "est-nord-est", "est", "est-sud-est", "sud-est", "sud-sud-est", "sud", "sud-sud-ouest", "sud-ouest", "ouest-sud-ouest", "ouest", "ouest-nord-ouest", "nord-ouest", "nord-nord-ouest",
+ "Weather Instruments", "Lis le ciel avec des instruments", "Le cuivre se souvient", "Cire un baromètre pour que ses prévisions ne faiblissent jamais", "Attrape-pluie", "Place un pluviomètre à ciel ouvert", "Station météo", "Rassemble tous les instruments météorologiques",
 ]
 
 T["it_it"] = [
@@ -200,9 +200,9 @@ T["it_it"] = [
  "Manica a vento", "Mostra la forza del vento",
  "Pluviometro", "Raccoglie pioggia e neve",
  "I cristalli annunciano il tempo in arrivo",
- "Strumenti meteorologici",
- "Nessun cielo aperto sopra", "Vento da %1$s, forza %2$s/15", "Vento da %s", "Forza del vento %s/15", "Livello: %s/15", "Acqua", "Neve", "Temperatura: %s", "In arrivo: %s", "Strumenti meteorologici", "N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSO", "SO", "OSO", "O", "ONO", "NO", "NNO",
- "Strumenti meteorologici", "Leggi il cielo con gli strumenti", "Il rame ricorda", "Incera un barometro perché le sue previsioni non si affievoliscano mai", "Acchiappapioggia", "Piazza un pluviometro a cielo aperto", "Stazione meteorologica", "Raccogli tutti gli strumenti meteorologici",
+ "Weather Instruments",
+ "Nessun cielo aperto sopra", "Vento da %1$s, forza %2$s/15", "Vento da %s", "Forza del vento %s/15", "Livello: %s/15", "Acqua", "Neve", "Temperatura: %s", "In arrivo: %s", "Weather Instruments", "nord", "nord-nordest", "nordest", "est-nordest", "est", "est-sudest", "sudest", "sud-sudest", "sud", "sud-sudovest", "sudovest", "ovest-sudovest", "ovest", "ovest-nordovest", "nordovest", "nord-nordovest",
+ "Weather Instruments", "Leggi il cielo con gli strumenti", "Il rame ricorda", "Incera un barometro perché le sue previsioni non si affievoliscano mai", "Acchiappapioggia", "Piazza un pluviometro a cielo aperto", "Stazione meteorologica", "Raccogli tutti gli strumenti meteorologici",
 ]
 
 T["pl_pl"] = [
@@ -221,9 +221,9 @@ T["pl_pl"] = [
  "Rękaw wiatrowy", "Pokazuje siłę wiatru",
  "Deszczomierz", "Zbiera deszcz i śnieg",
  "Kryształy zapowiadają nadchodzącą pogodę",
- "Przyrządy pogodowe",
- "Brak otwartego nieba", "Wiatr z kierunku %1$s, siła %2$s/15", "Wiatr z kierunku %s", "Siła wiatru %s/15", "Poziom: %s/15", "Woda", "Śnieg", "Temperatura: %s", "Nadchodzi: %s", "Przyrządy pogodowe", "N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW",
- "Przyrządy pogodowe", "Czytaj niebo z przyrządów", "Miedź pamięta", "Pokryj barometr woskiem, aby jego prognoza nigdy nie słabła", "Łapacz deszczu", "Postaw deszczomierz pod gołym niebem", "Stacja meteorologiczna", "Zbierz wszystkie przyrządy pogodowe",
+ "Weather Instruments",
+ "Brak otwartego nieba", "Wiatr %1$s, siła %2$s/15", "Wiatr %s", "Siła wiatru %s/15", "Poziom: %s/15", "Woda", "Śnieg", "Temperatura: %s", "Nadchodzi: %s", "Weather Instruments", "północny", "północno-północno-wschodni", "północno-wschodni", "wschodnio-północno-wschodni", "wschodni", "wschodnio-południowo-wschodni", "południowo-wschodni", "południowo-południowo-wschodni", "południowy", "południowo-południowo-zachodni", "południowo-zachodni", "zachodnio-południowo-zachodni", "zachodni", "zachodnio-północno-zachodni", "północno-zachodni", "północno-północno-zachodni",
+ "Weather Instruments", "Czytaj niebo z przyrządów", "Miedź pamięta", "Pokryj barometr woskiem, aby jego prognoza nigdy nie słabła", "Łapacz deszczu", "Postaw deszczomierz pod gołym niebem", "Stacja meteorologiczna", "Zbierz wszystkie przyrządy pogodowe",
 ]
 
 T["pt_br"] = [
@@ -242,9 +242,9 @@ T["pt_br"] = [
  "Biruta", "Mostra a força do vento",
  "Pluviômetro", "Coleta chuva e neve",
  "Os cristais indicam o tempo que vem",
- "Instrumentos meteorológicos",
- "Sem céu aberto acima", "Vento de %1$s, força %2$s/15", "Vento de %s", "Força do vento %s/15", "Nível: %s/15", "Água", "Neve", "Temperatura: %s", "Vem aí: %s", "Instrumentos meteorológicos", "N", "NNE", "NE", "ENE", "L", "ESE", "SE", "SSE", "S", "SSO", "SO", "OSO", "O", "ONO", "NO", "NNO",
- "Instrumentos meteorológicos", "Leia o céu com instrumentos", "O cobre se lembra", "Encere um barômetro para que sua previsão nunca enfraqueça", "Pega-chuva", "Coloque um pluviômetro a céu aberto", "Estação meteorológica", "Colete todos os instrumentos meteorológicos",
+ "Weather Instruments",
+ "Sem céu aberto acima", "Vento do %1$s, força %2$s/15", "Vento do %s", "Força do vento %s/15", "Nível: %s/15", "Água", "Neve", "Temperatura: %s", "Vem aí: %s", "Weather Instruments", "norte", "nor-nordeste", "nordeste", "lés-nordeste", "leste", "lés-sudeste", "sudeste", "su-sudeste", "sul", "su-sudoeste", "sudoeste", "oés-sudoeste", "oeste", "oés-noroeste", "noroeste", "nor-noroeste",
+ "Weather Instruments", "Leia o céu com instrumentos", "O cobre se lembra", "Encere um barômetro para que sua previsão nunca enfraqueça", "Pega-chuva", "Coloque um pluviômetro a céu aberto", "Estação meteorológica", "Colete todos os instrumentos meteorológicos",
 ]
 
 T["tr_tr"] = [
@@ -263,9 +263,9 @@ T["tr_tr"] = [
  "Rüzgâr Tulumu", "Rüzgârın gücünü gösterir",
  "Yağmur Ölçer", "Yağmur ve kar toplar",
  "Kristaller gelecek havayı haber verir",
- "Hava Durumu Aletleri",
- "Üstünde açık gökyüzü yok", "Rüzgâr %1$s yönünden, güç %2$s/15", "Rüzgâr %s yönünden", "Rüzgâr gücü %s/15", "Seviye: %s/15", "Su", "Kar", "Sıcaklık: %s", "Yaklaşan: %s", "Hava Durumu Aletleri", "K", "KKD", "KD", "DKD", "D", "DGD", "GD", "GGD", "G", "GGB", "GB", "BGB", "B", "BKB", "KB", "KKB",
- "Hava Durumu Aletleri", "Gökyüzünü aletlerle oku", "Bakır Unutmaz", "Bir barometreyi balmumuyla kapla, tahmini hiç zayıflamasın", "Yağmur Avcısı", "Açık gökyüzü altına bir yağmur ölçer yerleştir", "Hava İstasyonu", "Tüm hava durumu aletlerini topla",
+ "Weather Instruments",
+ "Üstünde açık gökyüzü yok", "Rüzgâr %1$s yönünden, güç %2$s/15", "Rüzgâr %s yönünden", "Rüzgâr gücü %s/15", "Seviye: %s/15", "Su", "Kar", "Sıcaklık: %s", "Yaklaşan: %s", "Weather Instruments", "Kuzey", "Kuzey-Kuzeydoğu", "Kuzeydoğu", "Doğu-Kuzeydoğu", "Doğu", "Doğu-Güneydoğu", "Güneydoğu", "Güney-Güneydoğu", "Güney", "Güney-Güneybatı", "Güneybatı", "Batı-Güneybatı", "Batı", "Batı-Kuzeybatı", "Kuzeybatı", "Kuzey-Kuzeybatı",
+ "Weather Instruments", "Gökyüzünü aletlerle oku", "Bakır Unutmaz", "Bir barometreyi balmumuyla kapla, tahmini hiç zayıflamasın", "Yağmur Avcısı", "Açık gökyüzü altına bir yağmur ölçer yerleştir", "Hava İstasyonu", "Tüm hava durumu aletlerini topla",
 ]
 
 T["ja_jp"] = [
@@ -284,9 +284,9 @@ T["ja_jp"] = [
  "吹き流し", "風の強さを示す",
  "雨量計", "雨や雪をためる",
  "結晶がこれからの天気を知らせる",
- "気象計器",
- "上空が開けていない", "風向 %1$s、風力 %2$s/15", "風向 %s", "風力 %s/15", "水位: %s/15", "水", "雪", "気温: %s", "これから: %s", "気象計器", "北", "北北東", "北東", "東北東", "東", "東南東", "南東", "南南東", "南", "南南西", "南西", "西南西", "西", "西北西", "北西", "北北西",
- "気象計器", "計器で空を読む", "銅は覚えている", "気圧計に蝋を塗って、予報が衰えないようにする", "雨を捕まえる者", "空の下に雨量計を置く", "気象観測所", "すべての気象計器を集める",
+ "Weather Instruments",
+ "上空が開けていない", "風向 %1$s、風力 %2$s/15", "風向 %s", "風力 %s/15", "水位: %s/15", "水", "雪", "気温: %s", "これから: %s", "Weather Instruments", "北", "北北東", "北東", "東北東", "東", "東南東", "南東", "南南東", "南", "南南西", "南西", "西南西", "西", "西北西", "北西", "北北西",
+ "Weather Instruments", "計器で空を読む", "銅は覚えている", "気圧計に蝋を塗って、予報が衰えないようにする", "雨を捕まえる者", "空の下に雨量計を置く", "気象観測所", "すべての気象計器を集める",
 ]
 
 T["ko_kr"] = [
@@ -305,9 +305,9 @@ T["ko_kr"] = [
  "바람자루", "바람의 세기를 보여 줍니다",
  "우량계", "비와 눈을 모읍니다",
  "결정이 다가올 날씨를 알려 줍니다",
- "기상 계기",
- "위가 하늘로 트여 있지 않음", "%1$s풍, 세기 %2$s/15", "%s풍", "바람 세기 %s/15", "수위: %s/15", "물", "눈", "기온: %s", "다가오는 날씨: %s", "기상 계기", "북", "북북동", "북동", "동북동", "동", "동남동", "남동", "남남동", "남", "남남서", "남서", "서남서", "서", "서북서", "북서", "북북서",
- "기상 계기", "계기로 하늘을 읽어라", "구리는 기억한다", "기압계에 밀랍을 칠해 예보가 약해지지 않게 하세요", "비 잡이", "탁 트인 하늘 아래 우량계를 설치하세요", "기상 관측소", "모든 기상 계기를 모으세요",
+ "Weather Instruments",
+ "위가 하늘로 트여 있지 않음", "%1$s풍, 세기 %2$s/15", "%s풍", "바람 세기 %s/15", "수위: %s/15", "물", "눈", "기온: %s", "다가오는 날씨: %s", "Weather Instruments", "북", "북북동", "북동", "동북동", "동", "동남동", "남동", "남남동", "남", "남남서", "남서", "서남서", "서", "서북서", "북서", "북북서",
+ "Weather Instruments", "계기로 하늘을 읽어라", "구리는 기억한다", "기압계에 밀랍을 칠해 예보가 약해지지 않게 하세요", "비 잡이", "탁 트인 하늘 아래 우량계를 설치하세요", "기상 관측소", "모든 기상 계기를 모으세요",
 ]
 
 T["zh_cn"] = [
@@ -326,9 +326,9 @@ T["zh_cn"] = [
  "风向袋", "显示风力大小",
  "雨量计", "收集雨水和雪",
  "晶体预示即将到来的天气",
- "气象仪器",
- "上方没有露天", "%1$s风，风力 %2$s/15", "%s风", "风力 %s/15", "水位：%s/15", "水", "雪", "气温：%s", "即将：%s", "气象仪器", "北", "北东北", "东北", "东东北", "东", "东东南", "东南", "南东南", "南", "南西南", "西南", "西西南", "西", "西西北", "西北", "北西北",
- "气象仪器", "用仪器解读天空", "铜会记住", "给气压计涂蜡，让它的预报永不衰退", "捕雨者", "在露天处放置雨量计", "气象站", "收集所有气象仪器",
+ "Weather Instruments",
+ "上方没有露天", "%1$s风，风力 %2$s/15", "%s风", "风力 %s/15", "水位：%s/15", "水", "雪", "气温：%s", "即将：%s", "Weather Instruments", "北", "北东北", "东北", "东东北", "东", "东东南", "东南", "南东南", "南", "南西南", "西南", "西西南", "西", "西西北", "西北", "北西北",
+ "Weather Instruments", "用仪器解读天空", "铜会记住", "给气压计涂蜡，让它的预报永不衰退", "捕雨者", "在露天处放置雨量计", "气象站", "收集所有气象仪器",
 ]
 
 T["zh_tw"] = [
@@ -347,9 +347,9 @@ T["zh_tw"] = [
  "風向袋", "顯示風力大小",
  "雨量計", "收集雨水和雪",
  "晶體預示即將到來的天氣",
- "氣象儀器",
- "上方沒有露天", "%1$s風，風力 %2$s/15", "%s風", "風力 %s/15", "水位：%s/15", "水", "雪", "氣溫：%s", "即將：%s", "氣象儀器", "北", "北東北", "東北", "東東北", "東", "東東南", "東南", "南東南", "南", "南西南", "西南", "西西南", "西", "西西北", "西北", "北西北",
- "氣象儀器", "用儀器解讀天空", "銅會記住", "替氣壓計上蠟，讓它的預報永不衰退", "捕雨者", "在露天處放置雨量計", "氣象站", "收集所有氣象儀器",
+ "Weather Instruments",
+ "上方沒有露天", "%1$s風，風力 %2$s/15", "%s風", "風力 %s/15", "水位：%s/15", "水", "雪", "氣溫：%s", "即將：%s", "Weather Instruments", "北", "北東北", "東北", "東東北", "東", "東東南", "東南", "南東南", "南", "南西南", "西南", "西西南", "西", "西西北", "西北", "北西北",
+ "Weather Instruments", "用儀器解讀天空", "銅會記住", "替氣壓計上蠟，讓它的預報永不衰退", "捕雨者", "在露天處放置雨量計", "氣象站", "收集所有氣象儀器",
 ]
 
 def main():
