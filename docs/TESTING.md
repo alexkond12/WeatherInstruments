@@ -11,12 +11,18 @@
 | Client test with screenshots | `./gradlew :fabric:runClientGameTest -Pmc_target=<v> -Pwi_loaders=fabric` | screenshots in `fabric/build/run/clientGameTest/screenshots/` |
 
 A game test run ends with `All N required tests passed` in the log; a failing test makes the Gradle task fail.
+
+The game test runs also load the optional tooltip mods: Jade on Fabric and NeoForge, WTHIT (with Bad
+Packets) on Forge 26.1.2 and 26.2. The Fabric client test checks the tooltip lines of every instrument
+and takes a screenshot of the Jade tooltip; it also grants the four advancements by playing (placing a
+rain gauge, waxing a barometer, collecting all instruments), lights a lamp from a barometer through a
+comparator, and takes the screenshots used in `docs/gallery/`.
 The scenarios live in `common/src/gametest` (see `CLAUDE.md`, "Как устроены игровые автотесты").
 
 ## Manual test checklist
 
 Run it on each loader (Fabric, NeoForge, Forge) and on each supported Minecraft version.
-The full checklist for the finished mod is in `SPEC.md`, section 14.2; it is filled in here as the instruments are added.
+The full checklist is at the end of this file (SPEC.md, section 14.2).
 
 ## 1. Start a dev client
 
@@ -133,5 +139,8 @@ On every loader and Minecraft version of the branch (at least one target for mil
 - [ ] Comparators show the values of SPEC.md section 6.
 - [ ] Animations are smooth; no flickering glass (barometer, rain gauge, storm glass, thermometer tube), from close by and from far away.
 - [ ] Everything is translated: switch the language to Русский and 日本語 (names, tooltips, command output).
-- [ ] The weather station of the concept board (5 x 3 blocks) looks like `docs/gallery/review/m3/station_*.png`.
+- [ ] The weather station of the concept board (5 x 3 blocks) looks like `docs/gallery/station_*.png`.
+- [ ] With Jade (Fabric, NeoForge) or WTHIT (Forge 26.1.2, 26.2): looking at each instrument shows its reading (SPEC.md 12.2).
+- [ ] Advancements tab *Weather Instruments*: placing a rain gauge outdoors, waxing a barometer and collecting all seven instruments grant the advancements; a rain gauge under a roof does not.
+- [ ] Creative tab *Weather Instruments* lists all 14 items.
 - [ ] Optional: with Sodium / Iris (Fabric) the instruments and glass render correctly.

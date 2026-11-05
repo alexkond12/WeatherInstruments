@@ -21,6 +21,9 @@
     ],
     "client": [
       "io.github.alexkond12.weatherinstruments.fabric.WeatherInstrumentsFabricClient"
+    ],
+    "jade": [
+      "io.github.alexkond12.weatherinstruments.compat.jade.WIJadePlugin"
     ]
   },
   "depends": {
@@ -28,5 +31,8 @@
     "fabric-api": "*",
     "minecraft": "${fabric_minecraft_range}",
     "java": ">=${java_version}"
+  },
+  "suggests": {
+    "jade": "*"
   }
 }

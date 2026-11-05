@@ -1,0 +1,9 @@
+{
+  "weatherinstruments:instruments": {
+    "entrypoints": {
+      "client": "io.github.alexkond12.weatherinstruments.forge.compat.WIWthitPlugin"
+    },
+    "side": "client",
+    "required": []
+  }
+}

@@ -20,6 +20,13 @@ tasks.named('processGametestResources', ProcessResources) {
     filesMatching('META-INF/neoforge.mods.toml') { expand(metadataProperties) }
 }
 
+// Jade: optional (SPEC.md 12.2). Compile against it and load it in the game test run, so that the
+// plugin is exercised; never a dependency of the released mod.
+dependencies {
+    compileOnly("maven.modrinth:jade:${jade_neoforge_version}")
+    gametestRuntimeOnly("maven.modrinth:jade:${jade_neoforge_version}")
+}
+
 neoForge {
     version = neoforge_version
 

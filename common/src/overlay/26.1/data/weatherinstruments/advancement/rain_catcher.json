@@ -1,0 +1,40 @@
+{
+  "parent": "weatherinstruments:root",
+  "display": {
+    "icon": {
+      "id": "weatherinstruments:rain_gauge"
+    },
+    "title": {
+      "translate": "advancements.weatherinstruments.rain_catcher.title"
+    },
+    "description": {
+      "translate": "advancements.weatherinstruments.rain_catcher.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "rain_catcher": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "block": {
+                "blocks": "weatherinstruments:rain_gauge"
+              },
+              "can_see_sky": true
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "rain_catcher"
+    ]
+  ]
+}

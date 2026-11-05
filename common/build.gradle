@@ -22,6 +22,9 @@ sourceSets {
 }
 
 dependencies {
+    // Jade: optional tooltip mod (SPEC.md 12.2). Its API is the same on Fabric and NeoForge, so the
+    // plugin (compat/jade) lives here and compiles against the Fabric build of this version.
+    compileOnly("maven.modrinth:jade:${jade_fabric_version}")
     testImplementation(platform('org.junit:junit-bom:5.13.4'))
     testImplementation('org.junit.jupiter:junit-jupiter')
     testRuntimeOnly('org.junit.platform:junit-platform-launcher')
@@ -36,6 +39,7 @@ tasks.named('test', Test) {
     systemProperty 'weatherinstruments.langDir', file('src/main/resources/assets/weatherinstruments/lang').absolutePath
     // Lets the data file tests find recipes, advancements, models and textures.
     systemProperty 'weatherinstruments.resourcesDir', file('src/main/resources').absolutePath
+    systemProperty 'weatherinstruments.overlayDir', file('src/overlay').absolutePath
     // Lets the tests check that the code uses the mod id from gradle.properties.
     systemProperty 'weatherinstruments.modId', mod_id
     testLogging { events 'passed', 'skipped', 'failed'; exceptionFormat 'full' }

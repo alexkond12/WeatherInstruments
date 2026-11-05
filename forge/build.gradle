@@ -55,6 +55,24 @@ dependencies {
     implementation minecraft.dependency("net.minecraftforge:forge:${forge_version}")
 }
 
+// Jade has no Forge build, so its plugin from :common is left out of the Forge jar.
+tasks.named('compileJava', JavaCompile) {
+    exclude('io/github/alexkond12/weatherinstruments/compat/jade/**')
+}
+
+// WTHIT, the tooltip mod used on Forge (Jade has no Forge build for 26.x): optional (SPEC.md 12.2).
+// Only for the Minecraft versions WTHIT exists for; the plugin lives in its own source folder so
+// that the other versions still build. The game test run loads it to exercise the plugin.
+if (wthit_forge_version) {
+    sourceSets.main.java.srcDir('src/wthit/java')
+    sourceSets.main.resources.srcDir('src/wthit/resources')
+    dependencies {
+        compileOnly("maven.modrinth:wthit:${wthit_forge_version}")
+        gametestRuntimeOnly("maven.modrinth:wthit:${wthit_forge_version}")
+        gametestRuntimeOnly("maven.modrinth:badpackets:${badpackets_forge_version}")
+    }
+}
+
 // ./gradlew :forge:runGameTestServer works like on NeoForge: the main-source-set variant has no
 // tests, so it only triggers the game test variant.
 tasks.matching { it.name == 'runGameTestServer' }.configureEach {

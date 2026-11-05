@@ -2,6 +2,7 @@ package io.github.alexkond12.weatherinstruments.fabric.gametest;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import io.github.alexkond12.weatherinstruments.WeatherInstruments;
+import io.github.alexkond12.weatherinstruments.compat.InstrumentInfo;
 import io.github.alexkond12.weatherinstruments.config.WIClientConfig;
 import io.github.alexkond12.weatherinstruments.item.WIItems;
 import net.fabricmc.fabric.api.client.creativetab.v1.FabricCreativeModeInventoryScreen;
@@ -9,8 +10,12 @@ import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.advancements.AdvancementsScreen;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
+import net.minecraft.advancements.AdvancementHolder;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
 
 import javax.imageio.ImageIO;
@@ -109,6 +114,9 @@ public final class WIClientGameTests implements FabricClientGameTest {
             command(world, "setblock 0 " + Y + " 0 minecraft:air");
 
             weatherStation(context, world);
+            tooltipLines(context, world);
+            advancements(context, world);
+            redstone(context, world);
             creativeTab(context, world);
         }
         checkClientLog();
@@ -142,6 +150,127 @@ public final class WIClientGameTests implements FabricClientGameTest {
         context.waitTicks(200);
         shoot(context, world, "station_storm", x, eye, z, yaw, pitch);
         command(world, "weather clear");
+    }
+
+    /**
+     * The lines tooltip mods show (SPEC.md 12.2), for every instrument of the weather station: not
+     * empty and translated. Then the Jade tooltip of the barometer (Jade is loaded in this run).
+     */
+    private static void tooltipLines(ClientGameTestContext context, TestSingleplayerContext world) {
+        int[][] instruments = {{-2, 0, -1}, {0, 1, -1}, {2, 0, -1}, {-1, 0, 1}, {-2, 0, 0}, {1, 1, 0}, {2, 0, 1}};
+        for (int[] at : instruments) {
+            BlockPos pos = new BlockPos(at[0], Y + at[1], at[2]);
+            List<String> lines = context.computeOnClient(client -> InstrumentInfo.lines(client.level.getBlockEntity(pos))
+                    .stream().map(Component::getString).toList());
+            WeatherInstruments.LOGGER.info("Client game test: tooltip of {} -> {}", pos, lines);
+            if (lines.isEmpty() || lines.stream().anyMatch(line -> line.isBlank() || line.contains(WeatherInstruments.MOD_ID + "."))) {
+                throw new AssertionError("Tooltip lines of the instrument at " + pos + " are missing or untranslated: " + lines);
+            }
+        }
+        // The barometer hangs on the south side of the log at (-1, 0, 0): stand on the ground in front
+        // of it and look down at it with the HUD on, once the "game mode changed" chat line has faded.
+        command(world, "gamemode creative @a");
+        context.waitTicks(220);
+        context.getInput().pressKey(InputConstants.KEY_F1);
+        float pitch = (float) Math.toDegrees(Math.atan2(EYE - 0.5, 2.1));
+        shoot(context, world, "jade_barometer", -0.5, Y + EYE, 3.1, 180.0F, pitch);
+        context.getInput().pressKey(InputConstants.KEY_F1);
+        command(world, "gamemode spectator @a");
+    }
+
+    /**
+     * The mod's advancements (SPEC.md 9) are granted by playing, with the vanilla triggers: placing a
+     * rain gauge under the open sky, waxing the station's barometer with a honeycomb, holding all
+     * seven instruments. Then a screenshot of the mod's advancement tab.
+     */
+    private static void advancements(ClientGameTestContext context, TestSingleplayerContext world) {
+        command(world, "gamemode creative @a");
+        command(world, "clear @a");
+        // A rain gauge on the grass south of the station, placed with the use key like a player does.
+        BlockPos ground = new BlockPos(0, Y - 1, 4);
+        command(world, "item replace entity @a weapon.mainhand with weatherinstruments:rain_gauge");
+        command(world, String.format(Locale.ROOT, "tp @a 0.5 %d 6.5", Y));
+        context.waitTicks(5);
+        context.getInput().lookAt(ground);
+        context.getInput().pressKey(options -> options.keyUse);
+        context.waitTicks(5);
+        assertAdvancement(world, "rain_catcher");
+        // Honeycomb on the barometer of the station (south side of the log at (-1, 0, 0)).
+        command(world, "item replace entity @a weapon.mainhand with minecraft:honeycomb");
+        command(world, String.format(Locale.ROOT, "tp @a -0.5 %d 3.1", Y));
+        context.waitTicks(5);
+        context.getInput().lookAt(new BlockPos(-1, Y, 1));
+        context.getInput().pressKey(options -> options.keyUse);
+        context.waitTicks(5);
+        assertAdvancement(world, "wax_on");
+        assertAdvancement(world, "root");
+        for (String item : List.of("barometer", "storm_glass", "weather_vane", "anemometer", "rain_gauge", "thermometer", "wind_sock")) {
+            command(world, "give @a weatherinstruments:" + item);
+        }
+        context.waitTicks(5);
+        assertAdvancement(world, "weather_station");
+
+        context.setScreen(() -> {
+            Minecraft client = Minecraft.getInstance();     // the supplier already runs on the client thread
+            var advancements = client.player.connection.getAdvancements();
+            advancements.setSelectedTab(advancements.get(WeatherInstruments.id("root")), false);
+            return new AdvancementsScreen(advancements);
+        });
+        context.waitTicks(10);
+        Path file = context.takeScreenshot("advancements");
+        if (countMissingTexturePixels(file) > MAX_MISSING_TEXTURE_PIXELS) {
+            throw new AssertionError("Screenshot advancements shows the missing texture: " + file);
+        }
+        context.setScreen(() -> null);
+        command(world, "clear @a");
+        command(world, "gamemode spectator @a");
+    }
+
+    /**
+     * Redstone examples for the README (SPEC.md 6): a rain gauge at level 7 lights 7 blocks of dust
+     * through a comparator; a barometer that sees rain a minute ahead lights a lamp through a
+     * comparator behind its wall. Away from the station, east of it.
+     */
+    private static void redstone(ClientGameTestContext context, TestSingleplayerContext world) {
+        // The barometer only forecasts while the weather cycle runs (the test turned it off).
+        command(world, "gamerule minecraft:advance_weather true");
+        command(world, "weather clear 60s");
+        // Rain gauge -> comparator -> dust: the signal fades one level per block.
+        command(world, "setblock 10 " + Y + " 0 weatherinstruments:rain_gauge[facing=south]");
+        command(world, "data merge block 10 " + Y + " 0 {level:7,contents:\"water\"}");
+        command(world, "setblock 10 " + Y + " 1 minecraft:comparator[facing=north]");
+        command(world, "fill 10 " + Y + " 2 10 " + Y + " 9 minecraft:redstone_wire");
+        command(world, "setblock 10 " + Y + " 10 minecraft:redstone_lamp");
+        // Barometer on the south side of a wall; the comparator reads it through the wall from the north.
+        command(world, "setblock 14 " + Y + " 0 minecraft:stone");
+        command(world, "setblock 14 " + Y + " 1 weatherinstruments:barometer[facing=south]");
+        command(world, "setblock 14 " + Y + " -1 minecraft:comparator[facing=south]");
+        command(world, "fill 14 " + Y + " -2 14 " + Y + " -4 minecraft:redstone_wire");
+        command(world, "setblock 14 " + Y + " -5 minecraft:redstone_lamp");
+        context.waitTicks(60);
+        shoot(context, world, "redstone_rain_gauge", 13.0, Y + 3.2, 5.0, 90.0F, 40.0F);
+        shoot(context, world, "redstone_barometer", 18.0, Y + 3.5, -1.5, 90.0F, 35.0F);
+        boolean lit = world.getServer().computeOnServer(server -> server.overworld()
+                .getBlockState(new BlockPos(14, Y, -5)).getValue(net.minecraft.world.level.block.RedstoneLampBlock.LIT));
+        if (!lit) {
+            throw new AssertionError("The barometer did not light the lamp with rain a minute ahead");
+        }
+        command(world, "gamerule minecraft:advance_weather false");
+        command(world, "weather clear");
+    }
+
+    private static void assertAdvancement(TestSingleplayerContext world, String id) {
+        boolean done = world.getServer().computeOnServer(server -> {
+            AdvancementHolder advancement = server.getAdvancements().get(WeatherInstruments.id(id));
+            if (advancement == null) {
+                throw new AssertionError("Advancement " + id + " is not loaded");
+            }
+            return server.getPlayerList().getPlayers().getFirst().getAdvancements().getOrStartProgress(advancement).isDone();
+        });
+        if (!done) {
+            throw new AssertionError("Advancement " + id + " was not granted");
+        }
+        WeatherInstruments.LOGGER.info("Client game test: advancement {} granted", id);
     }
 
     /** Opens the creative inventory on the mod's tab: checks its contents and takes a screenshot of the item icons. */

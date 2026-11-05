@@ -28,8 +28,39 @@ import static org.junit.jupiter.api.Assertions.fail;
 class DataFilesTest {
     private static final String NS = "weatherinstruments";
     private static final Path RESOURCES = Path.of(System.getProperty("weatherinstruments.resourcesDir", "src/main/resources"));
+    /** Per-version data (one folder per data format, see scripts/gen_data.py). */
+    private static final Path OVERLAYS = Path.of(System.getProperty("weatherinstruments.overlayDir", "src/overlay"));
     /** Advancement triggers whose JSON format was checked in game on 26.1.2, 26.2 and 26.3 (in Village Census). */
     private static final Set<String> VERSION_INDEPENDENT_TRIGGERS = Set.of("minecraft:inventory_changed");
+
+    /**
+     * Files whose format differs between versions live in one folder per data format: every folder
+     * holds the same files, they parse, and none of them is also in the shared resources (the build
+     * would then pick one of the two at random).
+     */
+    @Test
+    void overlaysHoldTheSameFiles() throws IOException {
+        List<Path> formats;
+        try (Stream<Path> stream = Files.list(OVERLAYS)) {
+            formats = stream.filter(Files::isDirectory).sorted().toList();
+        }
+        assertFalse(formats.size() < 2, "expected one overlay per data format in " + OVERLAYS.toAbsolutePath());
+        Set<Path> expected = null;
+        for (Path format : formats) {
+            Set<Path> files = new java.util.TreeSet<>();
+            for (Path file : jsonFiles(format)) {
+                read(file);
+                Path relative = format.relativize(file);
+                files.add(relative);
+                assertFalse(Files.exists(RESOURCES.resolve(relative)), relative + " is both shared and in overlay " + format.getFileName());
+            }
+            if (expected == null) {
+                expected = files;
+            } else {
+                assertEquals(expected, files, "overlay " + format.getFileName() + " does not hold the same files");
+            }
+        }
+    }
 
     @Test
     void everyJsonFileParses() throws IOException {
@@ -48,7 +79,6 @@ class DataFilesTest {
      */
     @Test
     void advancementsOnlyUseVersionIndependentCriteria() throws IOException {
-        // The mod has no advancements yet (they come in milestone M4); the check then has nothing to do.
         List<Path> files = jsonFiles(RESOURCES.resolve("data/" + NS + "/advancement"));
         for (Path file : files) {
             JsonObject advancement = read(file).getAsJsonObject();

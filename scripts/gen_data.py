@@ -5,12 +5,19 @@ Generates the data files of the mod: recipes, recipe advancements, tags and loot
 
 All files are shared by Minecraft 26.1.2, 26.2 and 26.3 (one source tree), so only formats that
 every version reads are used; DataFilesTest and the game test "data_loaded" check them.
+
+The one exception are the advancement criteria with a block location: 26.1/26.2 read a list of
+conditions keyed "condition", 26.3 one condition keyed "type", in the same field, so no file fits
+both. Those advancements are written twice, into common/src/overlay/<format>/, and the build adds
+the overlay named by `data_overlay` in versions/<mc>.properties (SPEC.md 9).
 """
 import json, os
 
 NS = "weatherinstruments"
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "..", "common", "src", "main", "resources", "data")
+OVERLAY = os.path.join(HERE, "..", "common", "src", "overlay")
+OVERLAYS = ("26.1", "26.3")   # data formats: 26.1 = Minecraft 26.1.2 and 26.2, 26.3 = 26.3
 
 STAGE_PREFIXES = ["", "exposed_", "weathered_", "oxidized_"]
 BAROMETERS = [w + p + "barometer" for w in ("", "waxed_") for p in STAGE_PREFIXES]
@@ -25,6 +32,15 @@ def write(rel, data):
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         json.dump(data, f, indent=2)
         f.write("\n")
+
+
+def write_overlay(fmt, rel, data):
+    global DATA
+    saved, DATA = DATA, os.path.join(OVERLAY, fmt, "data")
+    try:
+        write(rel, data)
+    finally:
+        DATA = saved
 
 
 def ids(names):
@@ -59,6 +75,70 @@ def recipe_unlock(recipes, criterion, item):
         "requirements": [[criterion]],
         "rewards": {"recipes": ids(recipes)},
     }
+
+
+def display(name, icon, frame="task", background=None, toast=True):
+    d = {
+        "icon": {"id": NS + ":" + icon},
+        "title": {"translate": "advancements.%s.%s.title" % (NS, name)},
+        "description": {"translate": "advancements.%s.%s.description" % (NS, name)},
+        "frame": frame,
+        "show_toast": toast,
+        "announce_to_chat": toast,
+    }
+    if background:
+        d["background"] = background
+    return d
+
+
+def location(fmt, *conditions):
+    """Criterion location in the data format `fmt`; each condition is (type, fields)."""
+    if fmt == "26.1":
+        return [dict({"condition": t}, **fields) for t, fields in conditions]
+    terms = [dict({"type": t}, **fields) for t, fields in conditions]
+    return terms[0] if len(terms) == 1 else {"type": "minecraft:all_of", "terms": terms}
+
+
+def advancements():
+    """The mod's advancement tab (SPEC.md 9), vanilla triggers only."""
+    root = NS + ":root"
+    write("%s/advancement/root.json" % NS, {
+        "display": display("root", "barometer", background="minecraft:block/copper_block", toast=False),
+        "criteria": {"has_instrument": {"trigger": "minecraft:inventory_changed",
+                                        "conditions": {"items": [{"items": "#%s:instruments" % NS}]}}},
+        "requirements": [["has_instrument"]],
+    })
+    station = {"barometer": {"items": "#%s:barometers" % NS}}
+    for name in ("storm_glass", "weather_vane", "anemometer", "rain_gauge", "thermometer", "wind_sock"):
+        station[name] = {"items": NS + ":" + name}
+    write("%s/advancement/weather_station.json" % NS, {
+        "parent": root,
+        "display": display("weather_station", "weather_vane", frame="challenge"),
+        # One criterion per instrument, all required: the progress shows what is still missing.
+        "criteria": {name: {"trigger": "minecraft:inventory_changed", "conditions": {"items": [item]}}
+                     for name, item in station.items()},
+        "requirements": [[name] for name in station],
+        "rewards": {"experience": 50},
+    })
+    for fmt in OVERLAYS:
+        write_overlay(fmt, "%s/advancement/wax_on.json" % NS, {
+            "parent": root,
+            "display": display("wax_on", "waxed_barometer"),
+            "criteria": {"wax_on": {"trigger": "minecraft:item_used_on_block", "conditions": {"location": location(
+                fmt,
+                ("minecraft:location_check", {"predicate": {"block": {"blocks": "#%s:barometers" % NS}}}),
+                ("minecraft:match_tool", {"predicate": {"items": "minecraft:honeycomb"}}))}}},
+            "requirements": [["wax_on"]],
+        })
+        write_overlay(fmt, "%s/advancement/rain_catcher.json" % NS, {
+            "parent": root,
+            "display": display("rain_catcher", "rain_gauge"),
+            "criteria": {"rain_catcher": {"trigger": "minecraft:placed_block", "conditions": {"location": location(
+                fmt,
+                ("minecraft:location_check", {"predicate": {"block": {"blocks": NS + ":rain_gauge"},
+                                                            "can_see_sky": True}}))}}},
+            "requirements": [["rain_catcher"]],
+        })
 
 
 def main():
@@ -144,6 +224,7 @@ def main():
     # ---- Loot tables: every block drops itself ----
     for block in INSTRUMENTS:
         write("%s/loot_table/blocks/%s.json" % (NS, block), loot_table(block))
+    advancements()
     print("wrote data for %d blocks" % len(INSTRUMENTS))
 
 

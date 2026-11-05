@@ -21,6 +21,11 @@ java {
 
 repositories {
     mavenCentral()
+    // Optional tooltip mods (Jade, WTHIT and its library Bad Packets), only from Modrinth's maven.
+    exclusiveContent {
+        forRepository { maven { name = 'Modrinth'; url = 'https://api.modrinth.com/maven' } }
+        filter { includeGroup 'maven.modrinth' }
+    }
 }
 
 tasks.withType(JavaCompile).configureEach {

@@ -196,10 +196,17 @@ final class InstrumentGameTests {
         comparator(helper, comparator, Direction.SOUTH);
         helper.runAfterDelay(10, () -> {
             int signal = comparatorSignal(helper, comparator);
-            int expected = Signals.windSock(WorldWind.steadyStrength(helper.getLevel(), helper.absolutePos(sock), 0.0F));
-            WeatherInstruments.LOGGER.info("Game test: wind sock signal {}", signal);
+            float steady = WorldWind.steadyStrength(helper.getLevel(), helper.absolutePos(sock), 0.0F);
+            int expected = Signals.windSock(steady);
+            WeatherInstruments.LOGGER.info("Game test: wind sock signal {} (steady strength {})", signal, steady);
             helper.assertTrue(signal == 0 || signal == 5 || signal == 10 || signal == 15, "wind sock signal " + signal + " is not 0/5/10/15");
-            helper.assertValueEqual(signal, expected, "wind sock signal");
+            // The comparator lags two ticks behind; near a step border (0/5, 5/10, 10/15) either side is right.
+            float fromBorder = Math.abs(steady * 3.0F - (float) Math.floor(steady * 3.0F) - 0.5F);
+            if (fromBorder > 0.05F) {
+                helper.assertValueEqual(signal, expected, "wind sock signal");
+            } else {
+                helper.assertTrue(Math.abs(signal - expected) == 5 || signal == expected, "wind sock signal " + signal + ", expected about " + expected);
+            }
             helper.succeed();
         });
     }

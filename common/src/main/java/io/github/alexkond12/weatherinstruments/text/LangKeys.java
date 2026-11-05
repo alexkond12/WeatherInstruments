@@ -39,6 +39,21 @@ public final class LangKeys {
     public static final String FORECAST_NONE = P + "jade.forecast_none";
     public static final String NO_WEATHER = P + "jade.no_weather";
 
+    // ---- Tooltip mod lines (Jade / WTHIT, SPEC.md 12.2) ----------------------------------------
+    public static final String JADE_NO_SKY = P + "jade.no_sky";
+    public static final String JADE_WIND = P + "jade.wind";
+    public static final String JADE_WIND_FROM = P + "jade.wind_from";
+    public static final String JADE_WIND_STRENGTH = P + "jade.wind_strength";
+    public static final String JADE_LEVEL = P + "jade.level";
+    public static final String JADE_CONTENTS_WATER = P + "jade.contents.water";
+    public static final String JADE_CONTENTS_SNOW = P + "jade.contents.snow";
+    public static final String JADE_TEMPERATURE = P + "jade.temperature";
+    public static final String JADE_COMING = P + "jade.coming";
+
+    // ---- Compass points, 0 = N clockwise in steps of 22.5 degrees (Signals#vane) -------------
+    private static final String[] DIRECTIONS = {
+            "n", "nne", "ne", "ene", "e", "ese", "se", "sse", "s", "ssw", "sw", "wsw", "w", "wnw", "nw", "nnw"};
+
     // ---- Temperature words (one per Temperature.Word) -----------------------------------------
     public static final String TEMP_PREFIX = P + "temp.";
 
@@ -70,6 +85,11 @@ public final class LangKeys {
     /** One-line item tooltip of an instrument, e.g. {@code tooltip.weatherinstruments.thermometer}. */
     public static String tooltip(String instrumentId) {
         return "tooltip.weatherinstruments." + instrumentId;
+    }
+
+    /** Short name of a compass point 0..15, e.g. {@code weatherinstruments.dir.nw}. */
+    public static String direction(int compassPoint) {
+        return P + "dir." + DIRECTIONS[Math.floorMod(compassPoint, DIRECTIONS.length)];
     }
 
     public static String barometer(int stage) {

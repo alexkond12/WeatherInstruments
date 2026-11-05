@@ -1,0 +1,48 @@
+{
+  "parent": "weatherinstruments:root",
+  "display": {
+    "icon": {
+      "id": "weatherinstruments:waxed_barometer"
+    },
+    "title": {
+      "translate": "advancements.weatherinstruments.wax_on.title"
+    },
+    "description": {
+      "translate": "advancements.weatherinstruments.wax_on.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "wax_on": {
+      "trigger": "minecraft:item_used_on_block",
+      "conditions": {
+        "location": {
+          "type": "minecraft:all_of",
+          "terms": [
+            {
+              "type": "minecraft:location_check",
+              "predicate": {
+                "block": {
+                  "blocks": "#weatherinstruments:barometers"
+                }
+              }
+            },
+            {
+              "type": "minecraft:match_tool",
+              "predicate": {
+                "items": "minecraft:honeycomb"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "wax_on"
+    ]
+  ]
+}

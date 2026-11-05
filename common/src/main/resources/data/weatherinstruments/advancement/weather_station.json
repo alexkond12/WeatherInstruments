@@ -1,0 +1,115 @@
+{
+  "parent": "weatherinstruments:root",
+  "display": {
+    "icon": {
+      "id": "weatherinstruments:weather_vane"
+    },
+    "title": {
+      "translate": "advancements.weatherinstruments.weather_station.title"
+    },
+    "description": {
+      "translate": "advancements.weatherinstruments.weather_station.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "barometer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#weatherinstruments:barometers"
+          }
+        ]
+      }
+    },
+    "storm_glass": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "weatherinstruments:storm_glass"
+          }
+        ]
+      }
+    },
+    "weather_vane": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "weatherinstruments:weather_vane"
+          }
+        ]
+      }
+    },
+    "anemometer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "weatherinstruments:anemometer"
+          }
+        ]
+      }
+    },
+    "rain_gauge": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "weatherinstruments:rain_gauge"
+          }
+        ]
+      }
+    },
+    "thermometer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "weatherinstruments:thermometer"
+          }
+        ]
+      }
+    },
+    "wind_sock": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "weatherinstruments:wind_sock"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "barometer"
+    ],
+    [
+      "storm_glass"
+    ],
+    [
+      "weather_vane"
+    ],
+    [
+      "anemometer"
+    ],
+    [
+      "rain_gauge"
+    ],
+    [
+      "thermometer"
+    ],
+    [
+      "wind_sock"
+    ]
+  ],
+  "rewards": {
+    "experience": 50
+  }
+}

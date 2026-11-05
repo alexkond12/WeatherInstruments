@@ -35,6 +35,8 @@ tasks.named('compileJava', JavaCompile) {
 tasks.named('processResources', ProcessResources) {
     dependsOn(configurations.commonResources)
     from(configurations.commonResources)
+    // The few data files whose format differs between Minecraft versions (scripts/gen_data.py).
+    from(rootProject.file("common/src/overlay/${data_overlay}"))
 }
 
 tasks.named('sourcesJar', Jar) {

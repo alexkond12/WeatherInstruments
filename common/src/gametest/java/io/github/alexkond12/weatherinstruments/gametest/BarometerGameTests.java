@@ -260,7 +260,10 @@ final class BarometerGameTests {
             ResourceKey<net.minecraft.world.item.crafting.Recipe<?>> key = ResourceKey.create(Registries.RECIPE, WeatherInstruments.id(recipe));
             helper.assertTrue(server.getRecipeManager().byKey(key).isPresent(), "missing recipe " + recipe);
         }
-        for (String advancement : List.of("recipes/redstone/barometer", "recipes/redstone/waxed_barometer")) {
+        // Recipe unlocks and the mod's tab (SPEC.md 9); wax_on and rain_catcher come from the overlay
+        // of this version's data format, so this also checks that the build picked the right one.
+        for (String advancement : List.of("recipes/redstone/barometer", "recipes/redstone/waxed_barometer",
+                "root", "wax_on", "rain_catcher", "weather_station")) {
             helper.assertTrue(server.getAdvancements().get(WeatherInstruments.id(advancement)) != null, "missing advancement " + advancement);
         }
         helper.succeed();

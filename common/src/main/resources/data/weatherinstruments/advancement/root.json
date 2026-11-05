@@ -1,0 +1,34 @@
+{
+  "display": {
+    "icon": {
+      "id": "weatherinstruments:barometer"
+    },
+    "title": {
+      "translate": "advancements.weatherinstruments.root.title"
+    },
+    "description": {
+      "translate": "advancements.weatherinstruments.root.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "background": "minecraft:block/copper_block"
+  },
+  "criteria": {
+    "has_instrument": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#weatherinstruments:instruments"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_instrument"
+    ]
+  ]
+}
