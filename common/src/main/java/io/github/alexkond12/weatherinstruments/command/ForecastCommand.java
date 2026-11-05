@@ -2,10 +2,7 @@ package io.github.alexkond12.weatherinstruments.command;
 
 import com.mojang.brigadier.CommandDispatcher;
 import io.github.alexkond12.weatherinstruments.WeatherInstruments;
-import io.github.alexkond12.weatherinstruments.config.WIConfig;
 import io.github.alexkond12.weatherinstruments.text.LangKeys;
-import io.github.alexkond12.weatherinstruments.weather.Forecast;
-import io.github.alexkond12.weatherinstruments.weather.ForecastCalculator;
 import io.github.alexkond12.weatherinstruments.weather.WeatherSnapshot;
 import io.github.alexkond12.weatherinstruments.world.WeatherReader;
 import net.minecraft.commands.CommandSourceStack;
@@ -16,7 +13,7 @@ import net.minecraft.server.level.ServerLevel;
 
 /**
  * {@code /weatherinstruments forecast} (operators only): prints the weather counters of the current
- * dimension and what every barometer stage and the storm glass would show (SPEC.md 12.1).
+ * dimension (SPEC.md 12.1; the per-instrument forecasts were dropped at the author's request).
  * Registered by every loader through {@link #register}.
  */
 public final class ForecastCommand {
@@ -49,29 +46,7 @@ public final class ForecastCommand {
         if (!snapshot.cycleEnabled()) {
             source.sendSuccess(() -> Component.translatable(LangKeys.COMMAND_FORECAST_DISABLED), false);
         }
-
-        WIConfig config = WIConfig.get();
-        for (int stage = 0; stage < WIConfig.STAGES; stage++) {
-            int horizon = config.barometerHorizon(stage);
-            sendStage(source, Component.translatable(LangKeys.barometer(stage)), horizon, snapshot);
-        }
-        sendStage(source, Component.translatable(LangKeys.BLOCK_STORM_GLASS), config.stormGlass.horizonTicks, snapshot);
         return 1;
-    }
-
-    private static void sendStage(CommandSourceStack source, Component name, int horizon, WeatherSnapshot snapshot) {
-        Forecast forecast = ForecastCalculator.forecast(snapshot, horizon);
-        source.sendSuccess(() -> Component.translatable(LangKeys.COMMAND_FORECAST_STAGE,
-                name, approximateTime(horizon), describe(forecast)), false);
-    }
-
-    /** "Rain in ~3 min" or "No change expected". */
-    public static Component describe(Forecast forecast) {
-        if (!forecast.hasChange()) {
-            return Component.translatable(LangKeys.FORECAST_NONE);
-        }
-        return Component.translatable(LangKeys.FORECAST,
-                Component.translatable(LangKeys.weather(forecast.target())), approximateTime(forecast.ticksUntil()));
     }
 
     /** Whole minutes from one minute on, otherwise seconds: "3 min", "40 s". */

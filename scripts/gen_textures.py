@@ -116,6 +116,14 @@ def marks():
     fill(8, 0, "#f4f4f4")
     fill(12, 0, "#f08a24")
     fill(0, 4, "#6fb6e6")
+    # Wind sock cloth (4x4 per face of a sleeve segment): lit top edge, shaded bottom, a weave
+    # texel and a darker seam at the segment's end.
+    for u, (light, base, shade, seam) in ((4, ("#f8a650", "#f08a24", "#d8741a", "#b45a0e")),
+                                          (8, ("#ffffff", "#f0f0f0", "#d9d9d9", "#b8b8b8"))):
+        rows = ["LLLS", "BBBS", "BDBS", "DDDS"]
+        for y, row in enumerate(rows):
+            for x, ch in enumerate(row):
+                img[4 + y][u + x] = rgba({"L": light, "B": base, "D": shade, "S": seam}[ch])
     return img
 
 STAGE_FILES = [("unaffected", ""), ("exposed", "exposed_"), ("weathered", "weathered_"), ("oxidized", "oxidized_")]

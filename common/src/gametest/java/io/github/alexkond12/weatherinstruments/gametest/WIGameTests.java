@@ -2,7 +2,6 @@ package io.github.alexkond12.weatherinstruments.gametest;
 
 import io.github.alexkond12.weatherinstruments.WeatherInstruments;
 import io.github.alexkond12.weatherinstruments.command.ForecastCommand;
-import io.github.alexkond12.weatherinstruments.config.WIConfig;
 import io.github.alexkond12.weatherinstruments.text.LangKeys;
 import io.github.alexkond12.weatherinstruments.weather.Forecast;
 import io.github.alexkond12.weatherinstruments.weather.ForecastCalculator;
@@ -158,9 +157,9 @@ public final class WIGameTests {
 
         Component counters = Component.translatable(LangKeys.COMMAND_FORECAST_COUNTERS,
                 ForecastCommand.exactTime(2400), ForecastCommand.exactTime(3700), ForecastCommand.exactTime(0));
-        int stages = WIConfig.STAGES + 1;
-        if (lines.size() != 3 + stages) {
-            helper.fail("expected " + (3 + stages) + " lines, got " + lines.size() + ": " + lines);
+        // Header, counters and "cycle disabled": the command only prints the timers.
+        if (lines.size() != 3) {
+            helper.fail("expected 3 lines, got " + lines.size() + ": " + lines);
         } else if (!lines.get(1).equals(counters)) {
             helper.fail("counters line " + lines.get(1) + " differs from " + counters);
         } else if (!lines.get(2).equals(Component.translatable(LangKeys.COMMAND_FORECAST_DISABLED))) {

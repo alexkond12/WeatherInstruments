@@ -104,9 +104,14 @@ public class RainGaugeRenderer implements BlockEntityRenderer<RainGaugeBlockEnti
                         PixelBox.draw(pose, buffer, water, light, state.waterColor, 5.8F, BOTTOM, 5.8F, 10.2F, surface, 10.2F));
             }
         }
-        // The float sits half in the water; on snow and in an empty gauge it lies still.
-        // Near the top it rests against the funnel: the glass ends at 12 px, the float is 1.4 px tall.
-        float floatY = Math.min(state.level > 0.0F ? surface - 0.5F + state.bob : BOTTOM, FLOAT_TOP - FLOAT_HEIGHT);
+        // The float only floats on water: an empty gauge or one with snow has none (the author's choice).
+        if (state.level <= 0.0F || state.snow) {
+            poseStack.popPose();
+            return;
+        }
+        // It sits half in the water. Near the top it rests against the funnel: the glass ends at
+        // 12 px, the float is 1.4 px tall.
+        float floatY = Math.min(surface - 0.5F + state.bob, FLOAT_TOP - FLOAT_HEIGHT);
         poseStack.translate(8.0F / 16.0F, floatY / 16.0F, 8.0F / 16.0F);
         // rotateAround exists in every supported version (mulPose/rotate do not).
         poseStack.rotateAround(Axis.YP.rotation(state.spin), 0.0F, 0.0F, 0.0F);

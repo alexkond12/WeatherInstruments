@@ -38,10 +38,10 @@ Create a world: *Creative*, *Superflat*.
 | 1 | Main menu → *Mods* (NeoForge, Forge) | *Weather Instruments* is listed with the copper barometer icon, version and description. Fabric has no mod list without Mod Menu: check the log instead. |
 | 2 | Check `runs/client/logs/latest.log` | The line `Weather Instruments loaded (<Loader>)`, no errors or warnings that mention `weatherinstruments`. (Errors about `authlib`/`401` are normal: the dev client is not logged in.) |
 | 3 | Create and enter a world | The world loads without errors. |
-| 4 | `/weatherinstruments forecast` | Weather timers, the weather cycle state and one forecast line per barometer stage and for the storm glass. |
-| 5 | `/weather rain 600`, then `/weatherinstruments forecast` | Rain timer about 30 s; every stage forecasts "Clear in ~30 s". |
-| 6 | `/weather clear 1200`, then `/weatherinstruments forecast` | Clear timer about 1 min; stages whose horizon is longer than 1 min forecast a thunderstorm (vanilla starts one when forced clear weather ends). |
-| 7 | `/gamerule minecraft:advance_weather false`, then `/weatherinstruments forecast` | "Weather cycle is disabled" and no changes expected. |
+| 4 | `/weatherinstruments forecast` | Weather timers and the weather cycle state, nothing else. |
+| 5 | `/weather rain 600`, then `/weatherinstruments forecast` | Rain timer about 30 s; every barometer stage shows "Clear". |
+| 6 | `/weather clear 1200`, then `/weatherinstruments forecast` | Clear timer about 1 min; barometers whose horizon is longer than 1 min point at a thunderstorm (vanilla starts one when forced clear weather ends). |
+| 7 | `/gamerule minecraft:advance_weather false`, then `/weatherinstruments forecast` | "Weather cycle is disabled"; barometers expect no change. |
 | 8 | In the Nether: `/weatherinstruments forecast` | "No weather in this dimension". |
 | 9 | Look at `config/weatherinstruments.json` | Created with every option and its default value. |
 
@@ -103,8 +103,8 @@ Create a world: *Creative*, *Superflat*.
 | # | Action | Expected |
 |---|---|---|
 | R1 | Place it; the scale faces you | Glass with frame, the far wall visible through the near one, no flickering. |
-| R2 | `/weather rain` (or set `rainGauge.fillTicksRain` low in the config) | The water rises smoothly, the float bobs on it; tinted like the biome's water. |
-| R3 | In a snowy biome while it snows | It fills with snow; the float lies on the snow without bobbing. |
+| R2 | `/weather rain` (or set `rainGauge.fillTicksRain` low in the config) | The water rises smoothly, the float bobs on it and stays under the funnel when full; tinted like the biome's water. Empty: no float. |
+| R3 | In a snowy biome while it snows | It fills with snow; no float. |
 | R4 | Full gauge: empty bucket; 5+ levels: glass bottle; less than full: water bucket | Water bucket (powder snow bucket if snow); water bottle and 5 levels less; full gauge. Cauldron sounds. |
 | R5 | Clear weather, day, then night; in the Nether | Dries up slowly, slower at night; in the Nether almost at once. |
 
@@ -133,7 +133,7 @@ On every loader and Minecraft version of the branch (at least one target for mil
 ```
 
 - [ ] Every instrument can be placed and broken and drops itself; wall instruments (barometer, thermometer) only on walls and break with their support; floor instruments break without the block below.
-- [ ] The barometer forecast matches `/weatherinstruments forecast`; copper stages change the horizon (tooltip and forecast).
+- [ ] The barometer forecast matches the timers of `/weatherinstruments forecast`; copper stages change the horizon (tooltip).
 - [ ] Honeycomb and axe on the barometer; the rain gauge fills in rain, dries up, works with buckets and bottles.
 - [ ] Under a roof the wind is 0 (anemometer stops, wind sock droops, vane stands still).
 - [ ] Comparators show the values of SPEC.md section 6.

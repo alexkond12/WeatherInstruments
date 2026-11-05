@@ -120,8 +120,8 @@ strength, rain gauge level, temperature. Neither is required.
 
 ## Command
 
-`/weatherinstruments forecast` (operators) prints the weather timers of the current dimension and
-what every barometer stage and the storm glass would show. Useful to check a setup.
+`/weatherinstruments forecast` (operators) prints the weather timers of the current dimension: when
+rain, thunder and clear weather end. Useful to check what the barometer shows.
 
 ## Configuration
 

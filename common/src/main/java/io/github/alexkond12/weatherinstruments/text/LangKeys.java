@@ -50,9 +50,8 @@ public final class LangKeys {
     public static final String JADE_TEMPERATURE = P + "jade.temperature";
     public static final String JADE_COMING = P + "jade.coming";
 
-    // ---- Compass points, 0 = N clockwise in steps of 22.5 degrees (Signals#vane) -------------
-    private static final String[] DIRECTIONS = {
-            "n", "nne", "ne", "ene", "e", "ese", "se", "sse", "s", "ssw", "sw", "wsw", "w", "wnw", "nw", "nnw"};
+    // ---- Compass directions for people, 0 = N clockwise in steps of 45 degrees ---------------
+    private static final String[] DIRECTIONS = {"n", "ne", "e", "se", "s", "sw", "w", "nw"};
 
     // ---- Temperature words (one per Temperature.Word) -----------------------------------------
     public static final String TEMP_PREFIX = P + "temp.";
@@ -64,7 +63,6 @@ public final class LangKeys {
     // ---- /weatherinstruments forecast -----------------------------------------------------
     public static final String COMMAND_FORECAST_HEADER = P + "command.forecast.header";
     public static final String COMMAND_FORECAST_COUNTERS = P + "command.forecast.counters";
-    public static final String COMMAND_FORECAST_STAGE = P + "command.forecast.stage";
     public static final String COMMAND_FORECAST_DISABLED = P + "command.forecast.disabled";
 
     /** Unwaxed barometer names by copper stage (0 = unaffected .. 3 = oxidized). */
@@ -87,9 +85,9 @@ public final class LangKeys {
         return "tooltip.weatherinstruments." + instrumentId;
     }
 
-    /** Short name of a compass point 0..15, e.g. {@code weatherinstruments.dir.nw}. */
-    public static String direction(int compassPoint) {
-        return P + "dir." + DIRECTIONS[Math.floorMod(compassPoint, DIRECTIONS.length)];
+    /** Name of one of the 8 directions 0..7, e.g. {@code weatherinstruments.dir.nw}. */
+    public static String direction(int direction) {
+        return P + "dir." + DIRECTIONS[Math.floorMod(direction, DIRECTIONS.length)];
     }
 
     public static String barometer(int stage) {

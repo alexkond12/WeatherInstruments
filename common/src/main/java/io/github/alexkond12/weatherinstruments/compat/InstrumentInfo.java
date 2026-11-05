@@ -12,9 +12,11 @@ import io.github.alexkond12.weatherinstruments.command.ForecastCommand;
 import io.github.alexkond12.weatherinstruments.redstone.Signals;
 import io.github.alexkond12.weatherinstruments.text.LangKeys;
 import io.github.alexkond12.weatherinstruments.weather.Temperature;
+import io.github.alexkond12.weatherinstruments.weather.Wind;
 import io.github.alexkond12.weatherinstruments.world.Exposure;
 import io.github.alexkond12.weatherinstruments.world.WorldTemperature;
 import io.github.alexkond12.weatherinstruments.world.WorldWind;
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -41,7 +43,7 @@ public final class InstrumentInfo {
             case StormGlassBlockEntity glass -> List.of(Component.translatable(LangKeys.JADE_COMING,
                     Component.translatable(LangKeys.weather(glass.shown()))));
             case WeatherVaneBlockEntity vane -> Exposure.openToSky(level, vane.getBlockPos())
-                    ? List.of(Component.translatable(LangKeys.JADE_WIND_FROM, direction(vane.signal())))
+                    ? List.of(Component.translatable(LangKeys.JADE_WIND_FROM, direction(level, vane.getBlockPos())))
                     : List.of(noSky());
             case AnemometerBlockEntity anemometer -> Exposure.openToSky(level, anemometer.getBlockPos())
                     ? List.of(Component.translatable(LangKeys.JADE_WIND_STRENGTH,
@@ -49,7 +51,7 @@ public final class InstrumentInfo {
                     : List.of(noSky());
             case WindSockBlockEntity sock -> Exposure.openToSky(level, sock.getBlockPos())
                     ? List.of(Component.translatable(LangKeys.JADE_WIND,
-                    direction(Signals.vane(WorldWind.at(level, sock.getBlockPos(), 0.0F).directionRad())),
+                    direction(level, sock.getBlockPos()),
                     Signals.windSock(WorldWind.steadyStrength(level, sock.getBlockPos(), 0.0F))))
                     : List.of(noSky());
             case RainGaugeBlockEntity gauge -> gauge.waterLevel() == 0
@@ -76,9 +78,13 @@ public final class InstrumentInfo {
                 ForecastCommand.approximateTime(ticks)));
     }
 
-    /** One of the 16 compass points, e.g. "North-West". */
-    private static Component direction(int compassPoint) {
-        return Component.translatable(LangKeys.direction(compassPoint));
+    /**
+     * Where the wind comes from, as one of 8 directions ("North-West"). The comparator signal of the
+     * weather vane has 16 points; for reading, the author preferred the simpler 8.
+     */
+    private static Component direction(Level level, BlockPos pos) {
+        float bearing = Wind.bearingDegrees(WorldWind.at(level, pos, 0.0F).directionRad());
+        return Component.translatable(LangKeys.direction(Math.round(bearing / 45.0F)));
     }
 
     private static Component noSky() {

@@ -68,7 +68,8 @@ public class AnemometerRenderer implements BlockEntityRenderer<AnemometerBlockEn
             boolean withHub = arm == 0;
             collector.submitCustomGeometry(poseStack, RenderTypes.entityCutout(TextureAtlas.LOCATION_BLOCKS), (pose, buffer) -> {
                 if (withHub) {
-                    PixelBox.draw(pose, buffer, copper, light, -1.0F, 0.0F, -1.0F, 1.0F, 1.4F, 1.0F);
+                    // The hub reaches down over the top of the mast (13 px), so the rotor sits on it.
+                    PixelBox.draw(pose, buffer, copper, light, -1.0F, -0.6F, -1.0F, 1.0F, 1.4F, 1.0F);
                 }
                 PixelBox.draw(pose, buffer, iron, light, 0.8F, 0.5F, -0.2F, 5.2F, 0.9F, 0.2F);    // spoke
                 PixelBox.draw(pose, buffer, copper, light, 4.6F, -0.4F, -0.2F, 7.0F, 1.8F, 2.2F); // cup

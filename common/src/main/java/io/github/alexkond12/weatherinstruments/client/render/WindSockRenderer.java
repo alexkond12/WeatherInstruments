@@ -43,8 +43,8 @@ public class WindSockRenderer implements BlockEntityRenderer<WindSockBlockEntity
         TextureAtlasSprite marks = context.sprites().get(new SpriteId(TextureAtlas.LOCATION_BLOCKS, WeatherInstruments.id("block/marks")));
         TextureAtlasSprite ironSprite = context.sprites().get(new SpriteId(TextureAtlas.LOCATION_BLOCKS, Identifier.withDefaultNamespace("block/iron_block")));
         this.iron = PixelBox.Material.byPosition(ironSprite, PIVOT_X, 2.0F, PIVOT_Z);
-        this.orange = Marks.ORANGE.material(marks);
-        this.white = Marks.WHITE.material(marks);
+        this.orange = Marks.CLOTH_ORANGE.material(marks);
+        this.white = Marks.CLOTH_WHITE.material(marks);
     }
 
     @Override

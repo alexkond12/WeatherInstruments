@@ -11,7 +11,10 @@ public enum Marks {
     RED(4, 0),
     WHITE(8, 0),
     ORANGE(12, 0),
-    COLD(0, 4);
+    COLD(0, 4),
+    /** Wind sock cloth with shading and a seam (not a flat colour). */
+    CLOTH_ORANGE(4, 4),
+    CLOTH_WHITE(8, 4);
 
     private final int u;
     private final int v;

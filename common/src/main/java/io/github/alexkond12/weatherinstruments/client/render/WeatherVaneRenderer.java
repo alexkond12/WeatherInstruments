@@ -57,6 +57,8 @@ public class WeatherVaneRenderer implements BlockEntityRenderer<WeatherVaneBlock
         poseStack.rotateAround(Axis.YP.rotation(state.angle), 0.0F, 0.0F, 0.0F);
         int light = state.lightCoords;
         collector.submitCustomGeometry(poseStack, RenderTypes.entityCutout(TextureAtlas.LOCATION_BLOCKS), (pose, buffer) -> {
+            // Hub sitting on the pole (top at 15 px), so the arrow does not hover above it.
+            PixelBox.draw(pose, buffer, copper, light, -0.75F, -0.75F, -0.75F, 0.75F, 0.5F, 0.75F);
             PixelBox.draw(pose, buffer, copper, light, -6.0F, -0.25F, -0.25F, 5.0F, 0.25F, 0.25F);  // shaft
             PixelBox.draw(pose, buffer, copper, light, 5.0F, -0.5F, -1.5F, 6.0F, 0.5F, 1.5F);      // head
             PixelBox.draw(pose, buffer, copper, light, 6.0F, -0.5F, -1.0F, 7.0F, 0.5F, 1.0F);
