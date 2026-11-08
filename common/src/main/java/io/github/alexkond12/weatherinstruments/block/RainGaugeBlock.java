@@ -7,6 +7,7 @@ import io.github.alexkond12.weatherinstruments.block.entity.WIBlockEntities;
 import io.github.alexkond12.weatherinstruments.config.WIConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -29,6 +30,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.BlockHitResult;
 
 /**
@@ -39,8 +41,10 @@ public class RainGaugeBlock extends FloorInstrumentBlock {
     public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
     private static final double[] OUTLINE = {3.6, 0, 3.6, 12.4, 14.8, 12.4};
     private static final double[] COLLISION = {3.6, 0, 3.6, 12.4, 14.8, 12.4};
-    /** A glass bottle takes this many levels. */
+    /** A bottle of water is this many levels (3 fill the gauge, like a cauldron). */
     private static final int BOTTLE = 5;
+    /** A bucket of powder snow is about half of the gauge (2 fill it). */
+    private static final int SNOW_BUCKET = 8;
 
     public RainGaugeBlock(Copper copper, Properties properties) {
         super(properties, OUTLINE, COLLISION, copper);
@@ -65,32 +69,56 @@ public class RainGaugeBlock extends FloorInstrumentBlock {
         }
         boolean buckets = WIConfig.get().rainGauge.allowBuckets;
         int amount = gauge.waterLevel();
-        Contents contents = gauge.contents();
-        if (buckets && stack.is(Items.BUCKET) && amount == RainGaugeLogic.MAX_LEVEL) {
-            boolean snow = contents == Contents.SNOW;
-            return take(level, pos, player, hand, stack, gauge, 0,
-                    new ItemStack(snow ? Items.POWDER_SNOW_BUCKET : Items.WATER_BUCKET),
-                    snow ? SoundEvents.BUCKET_FILL_POWDER_SNOW : SoundEvents.BUCKET_FILL);
+        int max = RainGaugeLogic.MAX_LEVEL;
+        boolean water = amount == 0 || gauge.contents() == Contents.WATER;
+        boolean snow = amount == 0 || gauge.contents() == Contents.SNOW;
+        if (buckets && stack.is(Items.BUCKET)) {
+            if (amount == max && gauge.contents() == Contents.WATER) {
+                return fill(level, pos, player, hand, stack, gauge, 0, Contents.WATER,
+                        new ItemStack(Items.WATER_BUCKET), SoundEvents.BUCKET_FILL);
+            }
+            if (amount >= SNOW_BUCKET && gauge.contents() == Contents.SNOW) {
+                return fill(level, pos, player, hand, stack, gauge, amount - SNOW_BUCKET, Contents.SNOW,
+                        new ItemStack(Items.POWDER_SNOW_BUCKET), SoundEvents.BUCKET_FILL_POWDER_SNOW);
+            }
         }
-        if (stack.is(Items.GLASS_BOTTLE) && amount >= BOTTLE && contents == Contents.WATER) {
-            return take(level, pos, player, hand, stack, gauge, amount - BOTTLE,
+        if (buckets && stack.is(Items.WATER_BUCKET) && water && amount < max) {
+            return fill(level, pos, player, hand, stack, gauge, max, Contents.WATER,
+                    new ItemStack(Items.BUCKET), SoundEvents.BUCKET_EMPTY);
+        }
+        if (buckets && stack.is(Items.POWDER_SNOW_BUCKET) && snow && amount < max) {
+            return fill(level, pos, player, hand, stack, gauge, amount + SNOW_BUCKET, Contents.SNOW,
+                    new ItemStack(Items.BUCKET), SoundEvents.BUCKET_EMPTY_POWDER_SNOW);
+        }
+        if (stack.is(Items.GLASS_BOTTLE) && amount >= BOTTLE && gauge.contents() == Contents.WATER) {
+            return fill(level, pos, player, hand, stack, gauge, amount - BOTTLE, Contents.WATER,
                     PotionContents.createItemStack(Items.POTION, Potions.WATER), SoundEvents.BOTTLE_FILL);
         }
-        if (buckets && stack.is(Items.WATER_BUCKET) && amount < RainGaugeLogic.MAX_LEVEL) {
-            return take(level, pos, player, hand, stack, gauge, RainGaugeLogic.MAX_LEVEL,
-                    new ItemStack(Items.BUCKET), SoundEvents.BUCKET_EMPTY);
+        if (stack.is(Items.POTION) && water && amount < max && isWater(stack)) {
+            return fill(level, pos, player, hand, stack, gauge, amount + BOTTLE, Contents.WATER,
+                    new ItemStack(Items.GLASS_BOTTLE), SoundEvents.BOTTLE_EMPTY);
         }
         return super.useItemOn(stack, state, level, pos, player, hand, hit);
     }
 
-    /** Swaps the held item for {@code result}, sets the new level and plays the cauldron-like sound. */
-    private static InteractionResult take(Level level, BlockPos pos, Player player, InteractionHand hand, ItemStack held,
-                                          RainGaugeBlockEntity gauge, int newLevel, ItemStack result, SoundEvent sound) {
+    private static boolean isWater(ItemStack stack) {
+        PotionContents potion = stack.get(DataComponents.POTION_CONTENTS);
+        return potion != null && potion.is(Potions.WATER);
+    }
+
+    /**
+     * Swaps the held item for {@code result}, sets the new level (at once: the client shows hand-made
+     * changes without the slow rain animation) and plays the cauldron sound.
+     */
+    private static InteractionResult fill(Level level, BlockPos pos, Player player, InteractionHand hand, ItemStack held,
+                                          RainGaugeBlockEntity gauge, int newLevel, Contents contents, ItemStack result,
+                                          SoundEvent sound) {
         if (level instanceof ServerLevel serverLevel) {
+            boolean poured = newLevel > gauge.waterLevel();
             player.setItemInHand(hand, ItemUtils.createFilledResult(held, player, result));
-            Contents contents = newLevel == RainGaugeLogic.MAX_LEVEL && result.is(Items.BUCKET) ? Contents.WATER : gauge.contents();
-            gauge.setWater(serverLevel, newLevel, newLevel == 0 ? Contents.WATER : contents);
+            gauge.setWater(serverLevel, newLevel, contents);
             serverLevel.playSound(null, pos, sound, SoundSource.BLOCKS, 1.0F, 1.0F);
+            serverLevel.gameEvent(player, poured ? GameEvent.FLUID_PLACE : GameEvent.FLUID_PICKUP, pos);
         }
         return InteractionResult.SUCCESS;
     }

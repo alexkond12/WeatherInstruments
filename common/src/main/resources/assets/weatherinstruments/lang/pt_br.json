@@ -99,5 +99,20 @@
   "block.weatherinstruments.waxed_storm_glass": "Vidro de Tempestade Encerado",
   "block.weatherinstruments.waxed_exposed_storm_glass": "Vidro de Tempestade Exposto Encerado",
   "block.weatherinstruments.waxed_weathered_storm_glass": "Vidro de Tempestade Desgastado Encerado",
-  "block.weatherinstruments.waxed_oxidized_storm_glass": "Vidro de Tempestade Oxidado Encerado"
+  "block.weatherinstruments.waxed_oxidized_storm_glass": "Vidro de Tempestade Oxidado Encerado",
+  "weatherinstruments.dir.nne": "nor-nordeste",
+  "weatherinstruments.dir.ene": "lés-nordeste",
+  "weatherinstruments.dir.ese": "lés-sudeste",
+  "weatherinstruments.dir.sse": "su-sudeste",
+  "weatherinstruments.dir.ssw": "su-sudoeste",
+  "weatherinstruments.dir.wsw": "oés-sudoeste",
+  "weatherinstruments.dir.wnw": "oés-noroeste",
+  "weatherinstruments.dir.nnw": "nor-noroeste",
+  "weatherinstruments.config.title": "Weather Instruments: configurações do cliente",
+  "weatherinstruments.config.animations": "Animações",
+  "weatherinstruments.config.animations.tooltip": "Não: os instrumentos mostram a leitura sem se mover",
+  "weatherinstruments.config.animation_distance": "Distância das animações: %s blocos",
+  "weatherinstruments.config.animation_distance.tooltip": "Instrumentos mais distantes ficam parados",
+  "weatherinstruments.config.particles": "Partículas do vidro de tempestade: %s",
+  "weatherinstruments.config.particles.tooltip": "Quantas partículas flutuam no vidro de tempestade"
 }

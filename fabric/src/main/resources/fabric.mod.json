@@ -24,6 +24,9 @@
     ],
     "jade": [
       "io.github.alexkond12.weatherinstruments.compat.jade.WIJadePlugin"
+    ],
+    "modmenu": [
+      "io.github.alexkond12.weatherinstruments.fabric.WIModMenu"
     ]
   },
   "depends": {
@@ -33,6 +36,7 @@
     "java": ">=${java_version}"
   },
   "suggests": {
-    "jade": "*"
+    "jade": "*",
+    "modmenu": "*"
   }
 }

@@ -99,5 +99,20 @@
   "block.weatherinstruments.waxed_storm_glass": "Vidrio de tormenta encerado",
   "block.weatherinstruments.waxed_exposed_storm_glass": "Vidrio de tormenta expuesto encerado",
   "block.weatherinstruments.waxed_weathered_storm_glass": "Vidrio de tormenta degradado encerado",
-  "block.weatherinstruments.waxed_oxidized_storm_glass": "Vidrio de tormenta oxidado encerado"
+  "block.weatherinstruments.waxed_oxidized_storm_glass": "Vidrio de tormenta oxidado encerado",
+  "weatherinstruments.dir.nne": "nornoreste",
+  "weatherinstruments.dir.ene": "estenoreste",
+  "weatherinstruments.dir.ese": "estesureste",
+  "weatherinstruments.dir.sse": "sursureste",
+  "weatherinstruments.dir.ssw": "sursuroeste",
+  "weatherinstruments.dir.wsw": "oestesuroeste",
+  "weatherinstruments.dir.wnw": "oestenoroeste",
+  "weatherinstruments.dir.nnw": "nornoroeste",
+  "weatherinstruments.config.title": "Weather Instruments: ajustes del cliente",
+  "weatherinstruments.config.animations": "Animaciones",
+  "weatherinstruments.config.animations.tooltip": "No: los instrumentos muestran su lectura sin moverse",
+  "weatherinstruments.config.animation_distance": "Distancia de animación: %s bloques",
+  "weatherinstruments.config.animation_distance.tooltip": "Los instrumentos más lejanos no se mueven",
+  "weatherinstruments.config.particles": "Partículas del vidrio de tormenta: %s",
+  "weatherinstruments.config.particles.tooltip": "Cuántas partículas flotan en el vidrio de tormenta"
 }

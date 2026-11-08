@@ -2,6 +2,7 @@ package io.github.alexkond12.weatherinstruments.fabric.gametest;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import io.github.alexkond12.weatherinstruments.WeatherInstruments;
+import io.github.alexkond12.weatherinstruments.client.screen.ClientConfigScreen;
 import io.github.alexkond12.weatherinstruments.compat.InstrumentInfo;
 import io.github.alexkond12.weatherinstruments.config.WIClientConfig;
 import io.github.alexkond12.weatherinstruments.item.WIItems;
@@ -84,6 +85,10 @@ public final class WIClientGameTests implements FabricClientGameTest {
             command(world, "setblock 0 " + Y + " 1 minecraft:air");
             floorInstrument(context, world, "weather_vane");
             floorInstrument(context, world, "anemometer");
+            // Close-up of the hub on the mast at 45 degrees (the mast once showed through the turning hub).
+            command(world, "setblock 0 " + Y + " 0 weatherinstruments:anemometer");
+            shoot(context, world, "anemometer_hub", 1.05, Y + 1.0, 1.05, 135.0F, 10.0F);
+            command(world, "setblock 0 " + Y + " 0 minecraft:air");
             floorInstrument(context, world, "wind_sock");
 
             // Rain gauge with 0, 7 and 15 levels of water and with snow (set like a player would with /data).
@@ -119,6 +124,7 @@ public final class WIClientGameTests implements FabricClientGameTest {
             advancements(context, world);
             redstone(context, world);
             creativeTab(context, world);
+            configScreen(context);
         }
         checkClientLog();
     }
@@ -308,6 +314,26 @@ public final class WIClientGameTests implements FabricClientGameTest {
         }
         context.setScreen(() -> null);
         command(world, "gamemode spectator @a");
+    }
+
+    /** The client config screen (Mod Menu, NeoForge/Forge "Config"): shown, then closed with "Done", which saves. */
+    private static void configScreen(ClientGameTestContext context) {
+        ClientConfigScreen[] screen = new ClientConfigScreen[1];
+        context.setScreen(() -> screen[0] = new ClientConfigScreen(null));
+        context.waitTicks(10);
+        Path file = context.takeScreenshot("config_screen");
+        if (countMissingTexturePixels(file) > MAX_MISSING_TEXTURE_PIXELS) {
+            throw new AssertionError("Screenshot config_screen shows the missing texture: " + file);
+        }
+        int distance = context.computeOnClient(client -> {
+            screen[0].onClose();
+            return WIClientConfig.get().animationDistance;
+        });
+        if (distance != 32) {
+            throw new AssertionError("The config screen changed animationDistance to " + distance);
+        }
+        context.waitTicks(2);
+        context.setScreen(() -> null);
     }
 
     /** Every copper instrument in its 4 copper stages side by side (east of the station), one shot each. */

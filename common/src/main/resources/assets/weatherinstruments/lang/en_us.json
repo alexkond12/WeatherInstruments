@@ -99,5 +99,20 @@
   "block.weatherinstruments.waxed_storm_glass": "Waxed Storm Glass",
   "block.weatherinstruments.waxed_exposed_storm_glass": "Waxed Exposed Storm Glass",
   "block.weatherinstruments.waxed_weathered_storm_glass": "Waxed Weathered Storm Glass",
-  "block.weatherinstruments.waxed_oxidized_storm_glass": "Waxed Oxidized Storm Glass"
+  "block.weatherinstruments.waxed_oxidized_storm_glass": "Waxed Oxidized Storm Glass",
+  "weatherinstruments.dir.nne": "North-North-East",
+  "weatherinstruments.dir.ene": "East-North-East",
+  "weatherinstruments.dir.ese": "East-South-East",
+  "weatherinstruments.dir.sse": "South-South-East",
+  "weatherinstruments.dir.ssw": "South-South-West",
+  "weatherinstruments.dir.wsw": "West-South-West",
+  "weatherinstruments.dir.wnw": "West-North-West",
+  "weatherinstruments.dir.nnw": "North-North-West",
+  "weatherinstruments.config.title": "Weather Instruments: client settings",
+  "weatherinstruments.config.animations": "Animations",
+  "weatherinstruments.config.animations.tooltip": "Off: instruments show their reading without moving parts",
+  "weatherinstruments.config.animation_distance": "Animation distance: %s blocks",
+  "weatherinstruments.config.animation_distance.tooltip": "Instruments farther away stand still",
+  "weatherinstruments.config.particles": "Storm glass particles: %s",
+  "weatherinstruments.config.particles.tooltip": "How many particles float in the storm glass"
 }

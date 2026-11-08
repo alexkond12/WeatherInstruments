@@ -99,5 +99,20 @@
   "block.weatherinstruments.waxed_storm_glass": "錆止めされたストームグラス",
   "block.weatherinstruments.waxed_exposed_storm_glass": "錆止めされた風化したストームグラス",
   "block.weatherinstruments.waxed_weathered_storm_glass": "錆止めされた錆びたストームグラス",
-  "block.weatherinstruments.waxed_oxidized_storm_glass": "錆止めされた酸化したストームグラス"
+  "block.weatherinstruments.waxed_oxidized_storm_glass": "錆止めされた酸化したストームグラス",
+  "weatherinstruments.dir.nne": "北北東",
+  "weatherinstruments.dir.ene": "東北東",
+  "weatherinstruments.dir.ese": "東南東",
+  "weatherinstruments.dir.sse": "南南東",
+  "weatherinstruments.dir.ssw": "南南西",
+  "weatherinstruments.dir.wsw": "西南西",
+  "weatherinstruments.dir.wnw": "西北西",
+  "weatherinstruments.dir.nnw": "北北西",
+  "weatherinstruments.config.title": "Weather Instruments：クライアント設定",
+  "weatherinstruments.config.animations": "アニメーション",
+  "weatherinstruments.config.animations.tooltip": "オフ：計器は動かずに値を表示します",
+  "weatherinstruments.config.animation_distance": "アニメーション距離：%sブロック",
+  "weatherinstruments.config.animation_distance.tooltip": "これより遠い計器は動きません",
+  "weatherinstruments.config.particles": "ストームグラスのパーティクル：%s",
+  "weatherinstruments.config.particles.tooltip": "ストームグラスに漂うパーティクルの量"
 }

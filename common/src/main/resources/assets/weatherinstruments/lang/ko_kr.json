@@ -99,5 +99,20 @@
   "block.weatherinstruments.waxed_storm_glass": "밀랍칠한 스톰 글라스",
   "block.weatherinstruments.waxed_exposed_storm_glass": "밀랍칠한 약간 녹슨 스톰 글라스",
   "block.weatherinstruments.waxed_weathered_storm_glass": "밀랍칠한 녹슨 스톰 글라스",
-  "block.weatherinstruments.waxed_oxidized_storm_glass": "밀랍칠한 산화된 스톰 글라스"
+  "block.weatherinstruments.waxed_oxidized_storm_glass": "밀랍칠한 산화된 스톰 글라스",
+  "weatherinstruments.dir.nne": "북북동",
+  "weatherinstruments.dir.ene": "동북동",
+  "weatherinstruments.dir.ese": "동남동",
+  "weatherinstruments.dir.sse": "남남동",
+  "weatherinstruments.dir.ssw": "남남서",
+  "weatherinstruments.dir.wsw": "서남서",
+  "weatherinstruments.dir.wnw": "서북서",
+  "weatherinstruments.dir.nnw": "북북서",
+  "weatherinstruments.config.title": "Weather Instruments: 클라이언트 설정",
+  "weatherinstruments.config.animations": "애니메이션",
+  "weatherinstruments.config.animations.tooltip": "끔: 기구가 움직이지 않고 값을 표시합니다",
+  "weatherinstruments.config.animation_distance": "애니메이션 거리: %s블록",
+  "weatherinstruments.config.animation_distance.tooltip": "더 멀리 있는 기구는 움직이지 않습니다",
+  "weatherinstruments.config.particles": "스톰 글라스 입자: %s",
+  "weatherinstruments.config.particles.tooltip": "스톰 글라스 안에 떠다니는 입자의 양"
 }

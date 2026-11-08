@@ -5,6 +5,22 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Added
+- Client settings screen (animations, animation distance, storm glass particles): from Mod Menu on
+  Fabric (optional) and the mod list's "Config" button on NeoForge and Forge.
+- Rain gauge: water bottles pour in 5 levels, a powder snow bucket 8 levels (two fill it), an empty
+  bucket takes 8 levels of snow back. Water and snow do not mix.
+
+### Changed
+- Jade and WTHIT name the same 16 compass points as the weather vane's comparator signal.
+- An aged weather vane turns much slower (50 %, 25 %, 10 % of fresh copper, with a top speed) and sways less.
+- Weathered and oxidized item icons are easier to tell apart.
+- Filling or emptying a rain gauge by hand shows the new level at once, without the slow animation.
+
+### Fixed
+- The barometer's comparator output reaches 15 in the last fifteenth of its horizon (it stopped at 14).
+- Anemometer: the mast no longer shows through the turning hub, and the spokes no longer flicker on the cups.
+
 ## [1.0.0] - 2026-11-05
 
 First release, for Minecraft 26.1.2, 26.2 and 26.3 on Fabric, NeoForge and Forge.

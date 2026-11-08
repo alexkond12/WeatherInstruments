@@ -22,7 +22,7 @@ public final class WeatherInstrumentsForge {
         sink.register(context.getModBusGroup());
         RegisterCommandsEvent.BUS.addListener(event -> ForecastCommand.register(event.getDispatcher()));
         if (FMLEnvironment.dist == Dist.CLIENT) {
-            WeatherInstrumentsForgeClient.init();
+            WeatherInstrumentsForgeClient.init(context);
         }
     }
 }

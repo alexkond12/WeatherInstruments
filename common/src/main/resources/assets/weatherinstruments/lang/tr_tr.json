@@ -99,5 +99,20 @@
   "block.weatherinstruments.waxed_storm_glass": "Cilalı Fırtına Camı",
   "block.weatherinstruments.waxed_exposed_storm_glass": "Cilalı Açıkta Kalmış Fırtına Camı",
   "block.weatherinstruments.waxed_weathered_storm_glass": "Cilalı Yıpranmış Fırtına Camı",
-  "block.weatherinstruments.waxed_oxidized_storm_glass": "Cilalı Oksitlenmiş Fırtına Camı"
+  "block.weatherinstruments.waxed_oxidized_storm_glass": "Cilalı Oksitlenmiş Fırtına Camı",
+  "weatherinstruments.dir.nne": "Kuzey-kuzeydoğu",
+  "weatherinstruments.dir.ene": "Doğu-kuzeydoğu",
+  "weatherinstruments.dir.ese": "Doğu-güneydoğu",
+  "weatherinstruments.dir.sse": "Güney-güneydoğu",
+  "weatherinstruments.dir.ssw": "Güney-güneybatı",
+  "weatherinstruments.dir.wsw": "Batı-güneybatı",
+  "weatherinstruments.dir.wnw": "Batı-kuzeybatı",
+  "weatherinstruments.dir.nnw": "Kuzey-kuzeybatı",
+  "weatherinstruments.config.title": "Weather Instruments: istemci ayarları",
+  "weatherinstruments.config.animations": "Animasyonlar",
+  "weatherinstruments.config.animations.tooltip": "Kapalı: aletler değerlerini hareketsiz gösterir",
+  "weatherinstruments.config.animation_distance": "Animasyon mesafesi: %s blok",
+  "weatherinstruments.config.animation_distance.tooltip": "Daha uzaktaki aletler hareket etmez",
+  "weatherinstruments.config.particles": "Fırtına camı parçacıkları: %s",
+  "weatherinstruments.config.particles.tooltip": "Fırtına camında kaç parçacık süzülür"
 }

@@ -14,8 +14,10 @@ import math
 COPPER = {
     "unaffected": {"o": "#6d3421", "d": "#8a4129", "c": "#9c4e31", "b": "#c15a36", "a": "#e77c56", "h": "#fc9982"},
     "exposed":    {"o": "#4f4238", "d": "#665849", "c": "#8f725e", "b": "#a87762", "a": "#ba8277", "h": "#ce8d83"},
-    "weathered":  {"o": "#2b4a40", "d": "#3e5e54", "c": "#497164", "b": "#5f9670", "a": "#6fab83", "h": "#8cc7a6"},
-    "oxidized":   {"o": "#21483c", "d": "#366655", "c": "#3b7561", "b": "#4c9484", "a": "#59b292", "h": "#7fd4b0"},
+    # Weathered leans to olive sage and oxidized to bright teal, so the two read apart in the inventory
+    # (closer to the vanilla ramps they looked almost the same at icon size).
+    "weathered":  {"o": "#3a4a33", "d": "#4f6347", "c": "#5f7a57", "b": "#74916a", "a": "#88a57a", "h": "#a3bd8e"},
+    "oxidized":   {"o": "#1d5246", "d": "#2f7563", "c": "#3c8d77", "b": "#4fae93", "a": "#63c7a8", "h": "#8ee6c8"},
 }
 BASE = {
     # dial

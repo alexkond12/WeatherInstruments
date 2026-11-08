@@ -99,5 +99,20 @@
   "block.weatherinstruments.waxed_storm_glass": "Вощене штормове скло",
   "block.weatherinstruments.waxed_exposed_storm_glass": "Вощене наражене штормове скло",
   "block.weatherinstruments.waxed_weathered_storm_glass": "Вощене вивітрене штормове скло",
-  "block.weatherinstruments.waxed_oxidized_storm_glass": "Вощене окиснене штормове скло"
+  "block.weatherinstruments.waxed_oxidized_storm_glass": "Вощене окиснене штормове скло",
+  "weatherinstruments.dir.nne": "північно-північного сходу",
+  "weatherinstruments.dir.ene": "східно-північного сходу",
+  "weatherinstruments.dir.ese": "східно-південного сходу",
+  "weatherinstruments.dir.sse": "південно-південного сходу",
+  "weatherinstruments.dir.ssw": "південно-південного заходу",
+  "weatherinstruments.dir.wsw": "західно-південного заходу",
+  "weatherinstruments.dir.wnw": "західно-північного заходу",
+  "weatherinstruments.dir.nnw": "північно-північного заходу",
+  "weatherinstruments.config.title": "Weather Instruments: налаштування клієнта",
+  "weatherinstruments.config.animations": "Анімації",
+  "weatherinstruments.config.animations.tooltip": "Вимк.: прилади показують значення без руху",
+  "weatherinstruments.config.animation_distance": "Дальність анімацій: %s бл.",
+  "weatherinstruments.config.animation_distance.tooltip": "Прилади, що далі, не рухаються",
+  "weatherinstruments.config.particles": "Частинки штормового скла: %s",
+  "weatherinstruments.config.particles.tooltip": "Скільки частинок плаває у штормовому склі"
 }

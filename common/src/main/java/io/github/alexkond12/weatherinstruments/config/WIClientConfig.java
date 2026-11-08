@@ -8,6 +8,7 @@ public final class WIClientConfig implements ConfigFile.Validated {
     public static final String FILE_NAME = "weatherinstruments-client.json";
 
     private static volatile WIClientConfig current = new WIClientConfig();
+    private static volatile Path file;
 
     /** {@code false}: every instrument shows its final state without movement. */
     public boolean animations = true;
@@ -26,7 +27,22 @@ public final class WIClientConfig implements ConfigFile.Validated {
 
     /** Loads (or creates) the file in the given config folder; called by every loader's client entry point. */
     public static void load(Path configDir) {
-        current = ConfigFile.load(configDir.resolve(FILE_NAME), WIClientConfig.class, WIClientConfig::new);
+        file = configDir.resolve(FILE_NAME);
+        current = ConfigFile.load(file, WIClientConfig.class, WIClientConfig::new);
+    }
+
+    /** A copy of the current options for the config screen to edit. */
+    public static WIClientConfig copy() {
+        return ConfigFile.copy(current, WIClientConfig.class);
+    }
+
+    /** Applies options edited on the config screen and writes them to the file. */
+    public static void apply(WIClientConfig edited) {
+        edited.validate(message -> ConfigFile.LOGGER.warn("{}: {}", FILE_NAME, message));
+        current = edited;
+        if (file != null) {
+            ConfigFile.write(file, edited);
+        }
     }
 
     @Override

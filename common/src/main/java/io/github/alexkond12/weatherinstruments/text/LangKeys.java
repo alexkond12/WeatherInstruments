@@ -50,8 +50,9 @@ public final class LangKeys {
     public static final String JADE_TEMPERATURE = P + "jade.temperature";
     public static final String JADE_COMING = P + "jade.coming";
 
-    // ---- Compass directions for people, 0 = N clockwise in steps of 45 degrees ---------------
-    private static final String[] DIRECTIONS = {"n", "ne", "e", "se", "s", "sw", "w", "nw"};
+    // ---- Compass points, 0 = N clockwise in steps of 22.5 degrees (the weather vane's signal) ----
+    private static final String[] DIRECTIONS = {"n", "nne", "ne", "ene", "e", "ese", "se", "sse",
+            "s", "ssw", "sw", "wsw", "w", "wnw", "nw", "nnw"};
 
     // ---- Temperature words (one per Temperature.Word) -----------------------------------------
     public static final String TEMP_PREFIX = P + "temp.";
@@ -64,6 +65,15 @@ public final class LangKeys {
     public static final String COMMAND_FORECAST_HEADER = P + "command.forecast.header";
     public static final String COMMAND_FORECAST_COUNTERS = P + "command.forecast.counters";
     public static final String COMMAND_FORECAST_DISABLED = P + "command.forecast.disabled";
+
+    // ---- Client config screen ----------------------------------------------------------------
+    public static final String CONFIG_TITLE = P + "config.title";
+    public static final String CONFIG_ANIMATIONS = P + "config.animations";
+    public static final String CONFIG_ANIMATIONS_TOOLTIP = P + "config.animations.tooltip";
+    public static final String CONFIG_ANIMATION_DISTANCE = P + "config.animation_distance";
+    public static final String CONFIG_ANIMATION_DISTANCE_TOOLTIP = P + "config.animation_distance.tooltip";
+    public static final String CONFIG_PARTICLES = P + "config.particles";
+    public static final String CONFIG_PARTICLES_TOOLTIP = P + "config.particles.tooltip";
 
     /** Unwaxed barometer names by copper stage (0 = unaffected .. 3 = oxidized). */
     private static final String[] BAROMETER_BY_STAGE = {
@@ -85,7 +95,7 @@ public final class LangKeys {
         return "tooltip.weatherinstruments." + instrumentId;
     }
 
-    /** Name of one of the 8 directions 0..7, e.g. {@code weatherinstruments.dir.nw}. */
+    /** Name of one of the 16 compass points 0..15, e.g. {@code weatherinstruments.dir.wsw}. */
     public static String direction(int direction) {
         return P + "dir." + DIRECTIONS[Math.floorMod(direction, DIRECTIONS.length)];
     }

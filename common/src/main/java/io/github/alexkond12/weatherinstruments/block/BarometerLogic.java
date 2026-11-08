@@ -57,7 +57,7 @@ public final class BarometerLogic {
 
     /** The needle trembles when the change is very close (SPEC.md 5.1). */
     public static boolean trembles(Reading reading) {
-        return reading.signal() >= 13;
+        return reading.signal() >= 14;
     }
 
     /**

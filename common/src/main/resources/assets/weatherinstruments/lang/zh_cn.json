@@ -99,5 +99,20 @@
   "block.weatherinstruments.waxed_storm_glass": "涂蜡的风暴瓶",
   "block.weatherinstruments.waxed_exposed_storm_glass": "涂蜡的斑驳风暴瓶",
   "block.weatherinstruments.waxed_weathered_storm_glass": "涂蜡的锈蚀风暴瓶",
-  "block.weatherinstruments.waxed_oxidized_storm_glass": "涂蜡的氧化风暴瓶"
+  "block.weatherinstruments.waxed_oxidized_storm_glass": "涂蜡的氧化风暴瓶",
+  "weatherinstruments.dir.nne": "东北偏北",
+  "weatherinstruments.dir.ene": "东北偏东",
+  "weatherinstruments.dir.ese": "东南偏东",
+  "weatherinstruments.dir.sse": "东南偏南",
+  "weatherinstruments.dir.ssw": "西南偏南",
+  "weatherinstruments.dir.wsw": "西南偏西",
+  "weatherinstruments.dir.wnw": "西北偏西",
+  "weatherinstruments.dir.nnw": "西北偏北",
+  "weatherinstruments.config.title": "Weather Instruments：客户端设置",
+  "weatherinstruments.config.animations": "动画",
+  "weatherinstruments.config.animations.tooltip": "关：仪器不动，直接显示读数",
+  "weatherinstruments.config.animation_distance": "动画距离：%s格",
+  "weatherinstruments.config.animation_distance.tooltip": "更远的仪器保持静止",
+  "weatherinstruments.config.particles": "风暴瓶粒子：%s",
+  "weatherinstruments.config.particles.tooltip": "风暴瓶中漂浮的粒子数量"
 }

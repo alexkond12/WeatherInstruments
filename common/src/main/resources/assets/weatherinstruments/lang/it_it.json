@@ -99,5 +99,20 @@
   "block.weatherinstruments.waxed_storm_glass": "Vetro della tempesta cerato",
   "block.weatherinstruments.waxed_exposed_storm_glass": "Vetro della tempesta esposto cerato",
   "block.weatherinstruments.waxed_weathered_storm_glass": "Vetro della tempesta corroso cerato",
-  "block.weatherinstruments.waxed_oxidized_storm_glass": "Vetro della tempesta ossidato cerato"
+  "block.weatherinstruments.waxed_oxidized_storm_glass": "Vetro della tempesta ossidato cerato",
+  "weatherinstruments.dir.nne": "nord-nordest",
+  "weatherinstruments.dir.ene": "est-nordest",
+  "weatherinstruments.dir.ese": "est-sudest",
+  "weatherinstruments.dir.sse": "sud-sudest",
+  "weatherinstruments.dir.ssw": "sud-sudovest",
+  "weatherinstruments.dir.wsw": "ovest-sudovest",
+  "weatherinstruments.dir.wnw": "ovest-nordovest",
+  "weatherinstruments.dir.nnw": "nord-nordovest",
+  "weatherinstruments.config.title": "Weather Instruments: impostazioni del client",
+  "weatherinstruments.config.animations": "Animazioni",
+  "weatherinstruments.config.animations.tooltip": "No: gli strumenti mostrano la lettura senza muoversi",
+  "weatherinstruments.config.animation_distance": "Distanza animazioni: %s blocchi",
+  "weatherinstruments.config.animation_distance.tooltip": "Gli strumenti più lontani restano fermi",
+  "weatherinstruments.config.particles": "Particelle del vetro della tempesta: %s",
+  "weatherinstruments.config.particles.tooltip": "Quante particelle fluttuano nel vetro della tempesta"
 }

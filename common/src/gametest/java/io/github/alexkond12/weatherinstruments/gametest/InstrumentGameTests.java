@@ -18,6 +18,8 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.alchemy.PotionContents;
+import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -53,6 +55,8 @@ final class InstrumentGameTests {
         functions.put("rain_gauge_evaporates", InstrumentGameTests::rainGaugeEvaporates);
         functions.put("rain_gauge_bucket", InstrumentGameTests::rainGaugeBucket);
         functions.put("rain_gauge_bottle", InstrumentGameTests::rainGaugeBottle);
+        functions.put("rain_gauge_pour_water", InstrumentGameTests::rainGaugePourWater);
+        functions.put("rain_gauge_powder_snow", InstrumentGameTests::rainGaugePowderSnow);
         functions.put("storm_glass_floor_placement", helper -> floorPlacement(helper, WIBlocks.STORM_GLASS.get()));
         functions.put("storm_glass_signal", InstrumentGameTests::stormGlassSignal);
         functions.put("storm_glass_cycle_disabled", InstrumentGameTests::stormGlassCycleDisabled);
@@ -184,6 +188,44 @@ final class InstrumentGameTests {
         helper.useBlock(GAUGE, player);
         helper.assertTrue(player.getItemInHand(InteractionHand.MAIN_HAND).is(Items.POTION), "the player should hold a water bottle");
         helper.assertValueEqual(gauge(helper).waterLevel(), 2, "rain gauge level");
+        helper.succeed();
+    }
+
+    /** Water bottles add 5 levels each (3 fill the gauge); water does not go onto snow. */
+    private static void rainGaugePourWater(GameTestHelper helper) {
+        helper.setBlock(GAUGE, WIBlocks.RAIN_GAUGE.get());
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        for (int bottle = 1; bottle <= 3; bottle++) {
+            player.setItemInHand(InteractionHand.MAIN_HAND, PotionContents.createItemStack(Items.POTION, Potions.WATER));
+            helper.useBlock(GAUGE, player);
+            helper.assertTrue(player.getItemInHand(InteractionHand.MAIN_HAND).is(Items.GLASS_BOTTLE), "an empty bottle is left");
+            helper.assertValueEqual(gauge(helper).waterLevel(), 5 * bottle, "level after " + bottle + " bottles");
+        }
+        gauge(helper).setWater(helper.getLevel(), 4, RainGaugeLogic.Contents.SNOW);
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.WATER_BUCKET));
+        helper.useBlock(GAUGE, player);
+        helper.assertTrue(player.getItemInHand(InteractionHand.MAIN_HAND).is(Items.WATER_BUCKET), "water is not poured onto snow");
+        helper.assertValueEqual(gauge(helper).waterLevel(), 4, "snow level");
+        helper.succeed();
+    }
+
+    /** A powder snow bucket is 8 levels: two fill the gauge, an empty bucket takes 8 back. */
+    private static void rainGaugePowderSnow(GameTestHelper helper) {
+        helper.setBlock(GAUGE, WIBlocks.RAIN_GAUGE.get());
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        for (int bucket = 1; bucket <= 2; bucket++) {
+            player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.POWDER_SNOW_BUCKET));
+            helper.useBlock(GAUGE, player);
+            helper.assertTrue(player.getItemInHand(InteractionHand.MAIN_HAND).is(Items.BUCKET), "an empty bucket is left");
+        }
+        helper.assertValueEqual(gauge(helper).waterLevel(), 15, "level after 2 buckets");
+        helper.assertValueEqual(gauge(helper).contents(), RainGaugeLogic.Contents.SNOW, "contents");
+        helper.useBlock(GAUGE, player);
+        helper.assertTrue(player.getItemInHand(InteractionHand.MAIN_HAND).is(Items.POWDER_SNOW_BUCKET), "the bucket takes snow");
+        helper.assertValueEqual(gauge(helper).waterLevel(), 7, "level after taking a bucket");
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BUCKET));
+        helper.useBlock(GAUGE, player);
+        helper.assertTrue(player.getItemInHand(InteractionHand.MAIN_HAND).is(Items.BUCKET), "7 levels are not a bucket");
         helper.succeed();
     }
 

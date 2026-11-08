@@ -82,10 +82,14 @@ public class RainGaugeBlockEntity extends InstrumentBlockEntity {
         changed(level, signalChanged);
     }
 
-    /** Client: the displayed level 0..15, moving towards the real one at 0.5 levels per second. */
+    /**
+     * Client: the displayed level 0..15, moving towards the real one at 0.5 levels per second. Rain and
+     * evaporation change the level one step at a time; a bigger jump was made by hand (bucket, bottle)
+     * and is shown at once.
+     */
     public float animateLevel(long nowNanos, boolean animate) {
         float target = state.level();
-        if (!animate || Float.isNaN(shownLevel)) {
+        if (!animate || Float.isNaN(shownLevel) || Math.abs(target - shownLevel) > 1.5F) {
             shownLevel = target;
         } else {
             float step = 0.5F * Math.min(0.25F, (nowNanos - lastFrameNanos) / 1.0e9F);

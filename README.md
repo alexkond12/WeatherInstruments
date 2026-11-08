@@ -40,9 +40,9 @@ Patina also changes how some instruments work. The comparator outputs stay true 
 | Stage | Barometer sees ahead | Storm glass sees ahead | Anemometer cups | Weather vane turns |
 |---|---|---|---|---|
 | Fresh | 20 minutes | 10 minutes | full speed | full speed |
-| Exposed | 12 minutes | 6 minutes | 80 % | 70 % |
-| Weathered | 6 minutes | 3 minutes | 60 % | 45 % |
-| Oxidized | 2 minutes | 1 minute | 40 % | 25 % |
+| Exposed | 12 minutes | 6 minutes | 80 % | 50 % |
+| Weathered | 6 minutes | 3 minutes | 60 % | 25 % |
+| Oxidized | 2 minutes | 1 minute | 40 % | 10 %, sways less |
 
 The thermometer and the rain gauge only change their look.
 
@@ -56,7 +56,8 @@ The thermometer and the rain gauge only change their look.
 ### Rain gauge
 
 Fills faster in thunderstorms, collects snow in cold biomes, evaporates faster in the sun and very
-quickly in the Nether. Buckets and glass bottles work on it like on a cauldron.
+quickly in the Nether. Buckets and bottles work on it like on a cauldron: a water bucket fills it,
+a bottle is a third of it, a powder snow bucket is half of it (two fill it). Water and snow do not mix.
 
 ![Rain gauge levels](docs/gallery/rain_gauge_levels.png)
 
@@ -141,17 +142,18 @@ rain, thunder and clear weather end. Useful to check what the barometer shows.
 | `thermometer.rainOffset` / `stormOffset` | -0.08 / -0.12 | cooling in rain and storms |
 | `rainGauge.fillTicksRain` / `Storm` / `Snow` | 600 / 300 / 1200 | ticks per level |
 | `rainGauge.evaporateTicksDay` / `Night` / `Ultrawarm` | 2400 / 6000 / 100 | ticks per level |
-| `rainGauge.allowBuckets` | true | buckets and bottles |
+| `rainGauge.allowBuckets` | true | buckets (water and powder snow) |
 
 `config/weatherinstruments-client.json`: `animations` (true), `animationDistance` (32 blocks),
-`stormGlass.particleMultiplier` (1.0).
+`stormGlass.particleMultiplier` (1.0). The same options can be changed in game: with
+[Mod Menu](https://modrinth.com/mod/modmenu) on Fabric, with the mod list's *Config* button on NeoForge and Forge.
 
 ## Compatibility
 
 - Required on both the server and the client.
 - Mods that replace the weather (Weather Storms & Tornadoes, ProtoManly's Weather and similar) are
   not supported: the instruments read the vanilla weather, which such mods may ignore.
-- No other dependencies (Fabric API on Fabric).
+- No other dependencies (Fabric API on Fabric). Optional: Jade or WTHIT, Mod Menu.
 
 ## Supported versions
 

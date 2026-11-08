@@ -100,6 +100,9 @@ class LangFilesTest {
         for (int stage = 0; stage < 4; stage++) {
             used.add(LangKeys.barometer(stage));
         }
+        for (int point = 0; point < 16; point++) {
+            used.add(LangKeys.direction(point));
+        }
         for (String key : used) {
             assertTrue(english.contains(key), "en_us.json is missing key used in code: " + key);
         }

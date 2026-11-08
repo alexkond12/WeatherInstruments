@@ -37,7 +37,7 @@ public final class CopperAging {
     /** Animation speed of the anemometer cups per stage (rust slows the bearing). */
     private static final float[] ANEMOMETER_SPEED = {1.0F, 0.8F, 0.6F, 0.4F};
     /** How fast the weather vane turns into the wind per stage, relative to fresh copper. */
-    private static final float[] VANE_TURN_SPEED = {1.0F, 0.7F, 0.45F, 0.25F};
+    private static final float[] VANE_TURN_SPEED = {1.0F, 0.5F, 0.25F, 0.1F};
 
     /** Block id of an instrument variant, e.g. {@code waxed_weathered_barometer} for ("barometer", 2, true). */
     public static String id(String instrument, int stage, boolean waxed) {

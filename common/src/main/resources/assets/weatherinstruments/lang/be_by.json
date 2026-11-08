@@ -99,5 +99,20 @@
   "block.weatherinstruments.waxed_storm_glass": "Васкаванае штормавае шкло",
   "block.weatherinstruments.waxed_exposed_storm_glass": "Васкаванае пацьмянелае штормавае шкло",
   "block.weatherinstruments.waxed_weathered_storm_glass": "Васкаванае выветранае штормавае шкло",
-  "block.weatherinstruments.waxed_oxidized_storm_glass": "Васкаванае акісленае штормавае шкло"
+  "block.weatherinstruments.waxed_oxidized_storm_glass": "Васкаванае акісленае штормавае шкло",
+  "weatherinstruments.dir.nne": "паўночна-паўночнага ўсходу",
+  "weatherinstruments.dir.ene": "усходне-паўночнага ўсходу",
+  "weatherinstruments.dir.ese": "усходне-паўднёвага ўсходу",
+  "weatherinstruments.dir.sse": "паўднёва-паўднёвага ўсходу",
+  "weatherinstruments.dir.ssw": "паўднёва-паўднёвага захаду",
+  "weatherinstruments.dir.wsw": "заходне-паўднёвага захаду",
+  "weatherinstruments.dir.wnw": "заходне-паўночнага захаду",
+  "weatherinstruments.dir.nnw": "паўночна-паўночнага захаду",
+  "weatherinstruments.config.title": "Weather Instruments: налады кліента",
+  "weatherinstruments.config.animations": "Анімацыі",
+  "weatherinstruments.config.animations.tooltip": "Выкл.: прылады паказваюць значэнні без руху",
+  "weatherinstruments.config.animation_distance": "Далёкасць анімацый: %s бл.",
+  "weatherinstruments.config.animation_distance.tooltip": "Прылады далей за гэта не рухаюцца",
+  "weatherinstruments.config.particles": "Часціцы штармавога шкла: %s",
+  "weatherinstruments.config.particles.tooltip": "Колькі часціц плавае ў штармавым шкле"
 }

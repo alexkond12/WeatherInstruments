@@ -14,7 +14,7 @@ class BarometerLogicTest {
         BarometerLogic.Reading r = BarometerLogic.read(WeatherSnapshot.of(false, false, 1000, 90000, 0, true), 24000);
         assertEquals(WeatherKind.RAIN, r.shown());
         assertEquals(1000, r.ticksUntil());
-        assertEquals(14, r.signal()); // 1 + floor(14 * (1 - 1000/24000))
+        assertEquals(15, r.signal()); // 1 + floor(15 * (1 - 1000/24000)), the last fifteenth
         assertEquals(BarometerLogic.ANGLE_RAIN, BarometerLogic.needleAngle(r));
         assertTrue(BarometerLogic.trembles(r));
     }

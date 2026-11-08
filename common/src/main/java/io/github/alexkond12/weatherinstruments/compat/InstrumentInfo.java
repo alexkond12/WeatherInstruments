@@ -12,7 +12,6 @@ import io.github.alexkond12.weatherinstruments.command.ForecastCommand;
 import io.github.alexkond12.weatherinstruments.redstone.Signals;
 import io.github.alexkond12.weatherinstruments.text.LangKeys;
 import io.github.alexkond12.weatherinstruments.weather.Temperature;
-import io.github.alexkond12.weatherinstruments.weather.Wind;
 import io.github.alexkond12.weatherinstruments.world.Exposure;
 import io.github.alexkond12.weatherinstruments.world.WorldTemperature;
 import io.github.alexkond12.weatherinstruments.world.WorldWind;
@@ -79,12 +78,11 @@ public final class InstrumentInfo {
     }
 
     /**
-     * Where the wind comes from, as one of 8 directions ("North-West"). The comparator signal of the
-     * weather vane has 16 points; for reading, the author preferred the simpler 8.
+     * Where the wind comes from, as one of the 16 compass points of the weather vane's comparator
+     * signal ("West-South-West"), so the tooltip and the comparator always agree.
      */
     private static Component direction(Level level, BlockPos pos) {
-        float bearing = Wind.bearingDegrees(WorldWind.at(level, pos, 0.0F).directionRad());
-        return Component.translatable(LangKeys.direction(Math.round(bearing / 45.0F)));
+        return Component.translatable(LangKeys.direction(Signals.vane(WorldWind.at(level, pos, 0.0F).directionRad())));
     }
 
     private static Component noSky() {

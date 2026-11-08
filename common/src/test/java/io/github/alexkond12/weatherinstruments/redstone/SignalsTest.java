@@ -15,6 +15,8 @@ class SignalsTest {
         assertEquals(15, Signals.barometer(0, H));
         assertEquals(0, Signals.barometer(-1, H));
         assertEquals(8, Signals.barometer(H / 2, H));
+        assertEquals(15, Signals.barometer(H / 15 - 1, H));    // the last fifteenth
+        assertEquals(14, Signals.barometer(H / 15 + 1, H));
         int previous = 0;
         for (int t = H; t >= 0; t -= 100) {
             int signal = Signals.barometer(t, H);

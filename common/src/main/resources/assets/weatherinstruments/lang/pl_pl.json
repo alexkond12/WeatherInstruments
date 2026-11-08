@@ -99,5 +99,20 @@
   "block.weatherinstruments.waxed_storm_glass": "Woskowane szkło burzowe",
   "block.weatherinstruments.waxed_exposed_storm_glass": "Woskowane zwietrzałe szkło burzowe",
   "block.weatherinstruments.waxed_weathered_storm_glass": "Woskowane zaśniedziałe szkło burzowe",
-  "block.weatherinstruments.waxed_oxidized_storm_glass": "Woskowane utlenione szkło burzowe"
+  "block.weatherinstruments.waxed_oxidized_storm_glass": "Woskowane utlenione szkło burzowe",
+  "weatherinstruments.dir.nne": "północno-północno-wschodni",
+  "weatherinstruments.dir.ene": "wschodnio-północno-wschodni",
+  "weatherinstruments.dir.ese": "wschodnio-południowo-wschodni",
+  "weatherinstruments.dir.sse": "południowo-południowo-wschodni",
+  "weatherinstruments.dir.ssw": "południowo-południowo-zachodni",
+  "weatherinstruments.dir.wsw": "zachodnio-południowo-zachodni",
+  "weatherinstruments.dir.wnw": "zachodnio-północno-zachodni",
+  "weatherinstruments.dir.nnw": "północno-północno-zachodni",
+  "weatherinstruments.config.title": "Weather Instruments: ustawienia klienta",
+  "weatherinstruments.config.animations": "Animacje",
+  "weatherinstruments.config.animations.tooltip": "Wył.: przyrządy pokazują odczyt bez ruchu",
+  "weatherinstruments.config.animation_distance": "Zasięg animacji: %s bloków",
+  "weatherinstruments.config.animation_distance.tooltip": "Dalsze przyrządy stoją w miejscu",
+  "weatherinstruments.config.particles": "Cząsteczki szkła burzowego: %s",
+  "weatherinstruments.config.particles.tooltip": "Ile cząsteczek unosi się w szkle burzowym"
 }

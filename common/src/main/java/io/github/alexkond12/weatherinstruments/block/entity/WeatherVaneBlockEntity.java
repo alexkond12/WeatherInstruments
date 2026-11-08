@@ -20,6 +20,9 @@ import net.minecraft.world.level.storage.ValueOutput;
 public class WeatherVaneBlockEntity extends InstrumentBlockEntity {
     private static final float TWO_PI = (float) (Math.PI * 2);
 
+    /** Fastest turn of a fresh vane, radians per second. */
+    private static final float MAX_TURN_RATE = 3.0F;
+
     private int signal;
 
     // Client only: the arrow angle eases towards the wind along the shortest way round.
@@ -62,8 +65,12 @@ public class WeatherVaneBlockEntity extends InstrumentBlockEntity {
                 arrowAngle = target;
             } else {
                 float dt = Math.min(0.25F, (nowNanos - lastFrameNanos) / 1.0e9F);
-                // 1.5/s for fresh copper, slower as it ages.
-                arrowAngle += wrap(target - arrowAngle) * Math.min(1.0F, dt * 1.5F * CopperAging.vaneTurnSpeed(stage()));
+                // Eases at 1.5/s and turns at most 3 rad/s for fresh copper; aged copper is slower in
+                // both, so an oxidized vane takes many seconds to follow a change of wind.
+                float speed = CopperAging.vaneTurnSpeed(stage());
+                float step = wrap(target - arrowAngle) * Math.min(1.0F, dt * 1.5F * speed);
+                float maxStep = MAX_TURN_RATE * speed * dt;
+                arrowAngle += Math.max(-maxStep, Math.min(maxStep, step));
                 arrowAngle = wrap(arrowAngle);
             }
         }
@@ -75,7 +82,8 @@ public class WeatherVaneBlockEntity extends InstrumentBlockEntity {
         boolean storm = level.getThunderLevel(partialTick) > 0.5F;
         // Half of SPEC.md 5.3 (0.08 / 0.02 rad): the author found the swaying too strong.
         float sway = storm ? 0.04F * (float) Math.sin(seconds * 1.1 * TWO_PI) : 0.01F * (float) Math.sin(seconds * 0.3 * TWO_PI);
-        return arrowAngle + sway;
+        // A stiff old bearing sways less too.
+        return arrowAngle + sway * (0.3F + 0.7F * CopperAging.vaneTurnSpeed(stage()));
     }
 
     /** Copper stage of the instrument (0 = fresh .. 3 = oxidized). */

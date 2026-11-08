@@ -99,5 +99,20 @@
   "block.weatherinstruments.waxed_storm_glass": "Gewachstes Sturmglas",
   "block.weatherinstruments.waxed_exposed_storm_glass": "Gewachstes angelaufenes Sturmglas",
   "block.weatherinstruments.waxed_weathered_storm_glass": "Gewachstes verwittertes Sturmglas",
-  "block.weatherinstruments.waxed_oxidized_storm_glass": "Gewachstes oxidiertes Sturmglas"
+  "block.weatherinstruments.waxed_oxidized_storm_glass": "Gewachstes oxidiertes Sturmglas",
+  "weatherinstruments.dir.nne": "Nordnordosten",
+  "weatherinstruments.dir.ene": "Ostnordosten",
+  "weatherinstruments.dir.ese": "Ostsüdosten",
+  "weatherinstruments.dir.sse": "Südsüdosten",
+  "weatherinstruments.dir.ssw": "Südsüdwesten",
+  "weatherinstruments.dir.wsw": "Westsüdwesten",
+  "weatherinstruments.dir.wnw": "Westnordwesten",
+  "weatherinstruments.dir.nnw": "Nordnordwesten",
+  "weatherinstruments.config.title": "Weather Instruments: Client-Einstellungen",
+  "weatherinstruments.config.animations": "Animationen",
+  "weatherinstruments.config.animations.tooltip": "Aus: Instrumente zeigen ihre Werte ohne Bewegung",
+  "weatherinstruments.config.animation_distance": "Animationsreichweite: %s Blöcke",
+  "weatherinstruments.config.animation_distance.tooltip": "Weiter entfernte Instrumente stehen still",
+  "weatherinstruments.config.particles": "Sturmglas-Partikel: %s",
+  "weatherinstruments.config.particles.tooltip": "Wie viele Partikel im Sturmglas schweben"
 }

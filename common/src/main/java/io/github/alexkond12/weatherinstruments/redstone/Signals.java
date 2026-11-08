@@ -21,7 +21,8 @@ public final class Signals {
         if (ticksUntil < 0 || horizon <= 0) {
             return 0;
         }
-        return clamp(1 + (int) Math.floor(14.0 * (1.0 - (double) ticksUntil / horizon)));
+        // 15 levels of horizon/15 each: 1 at the far end, 15 in the last fifteenth (0 is "no change").
+        return clamp(1 + (int) Math.floor(15.0 * (1.0 - (double) ticksUntil / horizon)));
     }
 
     /** Which weather is coming: clear 0, rain 8, thunderstorm 15. */

@@ -185,7 +185,7 @@ final class BarometerGameTests {
         helper.runAfterDelay(10, () -> {
             int ticks = helper.getLevel().getServer().getWeatherData().getRainTime();
             expectComparator(helper, COMPARATOR, Signals.barometer(ticks, FRESH_HORIZON), "before the rain");
-            helper.assertTrue(comparatorSignal(helper, COMPARATOR) == 14, "a change in ~190 ticks of 24000 gives 14");
+            helper.assertTrue(comparatorSignal(helper, COMPARATOR) == 15, "a change in ~190 ticks of 24000 gives 15");
             // After the rain has started, the barometer shows the next known change (or nothing).
             helper.runAfterDelay(ticks + 10, () -> {
                 helper.assertTrue(helper.getLevel().getServer().getWeatherData().isRaining(), "it should rain now");

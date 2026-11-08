@@ -46,6 +46,12 @@ final class ConfigFile {
             config = defaults.get();
         }
         config.validate(message -> LOGGER.warn("{}: {}", file.getFileName(), message));
+        write(file, config);
+        return config;
+    }
+
+    /** Writes the config as pretty JSON; a failure is only logged. */
+    static void write(Path file, Object config) {
         try {
             Files.createDirectories(file.getParent());
             try (Writer writer = Files.newBufferedWriter(file, StandardCharsets.UTF_8)) {
@@ -54,7 +60,6 @@ final class ConfigFile {
         } catch (IOException e) {
             LOGGER.warn("Could not write {}: {}", file, e.getMessage());
         }
-        return config;
     }
 
     static <T> T copy(T config, Class<T> type) {

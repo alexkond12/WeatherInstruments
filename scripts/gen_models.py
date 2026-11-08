@@ -187,7 +187,9 @@ def weather_vane_model():
 def anemometer_model():
     m = Model(turn=False)
     m.box(6, 0, 6, 10, 1, 10, "#iron")              # base
-    m.box(7.25, 1, 7.25, 8.75, 13, 8.75, "#iron")   # mast; the rotor is the block entity renderer
+    # Mast; the rotor is the block entity renderer. It ends under the hub (12.6 px): a square mast inside
+    # the turning square hub showed its corners through the hub sides.
+    m.box(7.25, 1, 7.25, 8.75, 12.6, 8.75, "#iron")
     return m
 
 
