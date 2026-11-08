@@ -1,0 +1,12 @@
+{
+  "values": [
+    "weatherinstruments:weather_vane",
+    "weatherinstruments:exposed_weather_vane",
+    "weatherinstruments:weathered_weather_vane",
+    "weatherinstruments:oxidized_weather_vane",
+    "weatherinstruments:waxed_weather_vane",
+    "weatherinstruments:waxed_exposed_weather_vane",
+    "weatherinstruments:waxed_weathered_weather_vane",
+    "weatherinstruments:waxed_oxidized_weather_vane"
+  ]
+}

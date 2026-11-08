@@ -34,7 +34,8 @@ public final class WIConfig implements ConfigFile.Validated {
     }
 
     public static final class StormGlass {
-        public int horizonTicks = 12000;
+        /** Per copper stage like the barometer: unaffected, exposed, weathered, oxidized. */
+        public int[] horizonTicks = {12000, 7200, 3600, 1200};
     }
 
     public static final class Oxidation {
@@ -100,6 +101,11 @@ public final class WIConfig implements ConfigFile.Validated {
         void close();
     }
 
+    /** Forecast horizon of a storm glass copper stage (0 = unaffected .. 3 = oxidized). */
+    public int stormGlassHorizon(int stage) {
+        return stormGlass.horizonTicks[Math.max(0, Math.min(STAGES - 1, stage))];
+    }
+
     /** Forecast horizon of a barometer copper stage (0 = unaffected .. 3 = oxidized). */
     public int barometerHorizon(int stage) {
         return barometer.horizonTicks[Math.max(0, Math.min(STAGES - 1, stage))];
@@ -120,7 +126,13 @@ public final class WIConfig implements ConfigFile.Validated {
         }
 
         stormGlass = ConfigFile.orDefault(stormGlass, StormGlass::new);
-        stormGlass.horizonTicks = ConfigFile.clamp(stormGlass.horizonTicks, 200, 72000, "stormGlass.horizonTicks", warn);
+        if (stormGlass.horizonTicks == null || stormGlass.horizonTicks.length != STAGES) {
+            warn.accept("stormGlass.horizonTicks must list " + STAGES + " values, using the defaults");
+            stormGlass.horizonTicks = new StormGlass().horizonTicks;
+        }
+        for (int i = 0; i < STAGES; i++) {
+            stormGlass.horizonTicks[i] = ConfigFile.clamp(stormGlass.horizonTicks[i], 200, 72000, "stormGlass.horizonTicks[" + i + "]", warn);
+        }
 
         oxidation = ConfigFile.orDefault(oxidation, Oxidation::new);
         oxidation.speedMultiplier = ConfigFile.clamp(oxidation.speedMultiplier, 0.0F, 10.0F, "oxidation.speedMultiplier", warn);

@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:function",
+  "function": "weatherinstruments:anemometer_wax_and_scrape",
+  "environment": "minecraft:default",
+  "structure": "weatherinstruments:empty7",
+  "max_ticks": 100,
+  "sky_access": true
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "weatherinstruments:block/rain_gauge_template",
+  "textures": {
+    "copper": "minecraft:block/weathered_copper"
+  }
+}

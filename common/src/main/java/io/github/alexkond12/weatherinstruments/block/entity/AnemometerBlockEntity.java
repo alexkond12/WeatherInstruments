@@ -1,5 +1,7 @@
 package io.github.alexkond12.weatherinstruments.block.entity;
 
+import io.github.alexkond12.weatherinstruments.block.CopperAging;
+import io.github.alexkond12.weatherinstruments.block.InstrumentBlock;
 import io.github.alexkond12.weatherinstruments.redstone.Signals;
 import io.github.alexkond12.weatherinstruments.world.Exposure;
 import io.github.alexkond12.weatherinstruments.world.WorldWind;
@@ -47,7 +49,8 @@ public class AnemometerBlockEntity extends InstrumentBlockEntity {
 
     /**
      * Client: rotor angle in radians. Spins at {@code 0.6 + 11·s} rad/s with the instant wind strength
-     * {@code s}; sheltered it slows down at 1.5 rad/s² until it stops.
+     * {@code s}, slower the more its copper has aged ({@link CopperAging#anemometerSpeed}); sheltered
+     * it slows down at 1.5 rad/s² until it stops.
      */
     public float animateRotor(Level level, float partialTick, long nowNanos, boolean animate) {
         if (lastFrameNanos == 0 || !animate) {
@@ -57,10 +60,15 @@ public class AnemometerBlockEntity extends InstrumentBlockEntity {
         float dt = Math.min(0.25F, (nowNanos - lastFrameNanos) / 1.0e9F);
         lastFrameNanos = nowNanos;
         float target = Exposure.openToSky(level, worldPosition)
-                ? 0.6F + 11.0F * WorldWind.at(level, worldPosition, partialTick).strength() : 0.0F;
+                ? (0.6F + 11.0F * WorldWind.at(level, worldPosition, partialTick).strength()) * CopperAging.anemometerSpeed(stage()) : 0.0F;
         angularSpeed = target >= angularSpeed ? target : Math.max(target, angularSpeed - DECELERATION * dt);
         rotorAngle = (rotorAngle + angularSpeed * dt) % TWO_PI;
         return rotorAngle;
+    }
+
+    /** Copper stage of the instrument (0 = fresh .. 3 = oxidized). */
+    private int stage() {
+        return getBlockState().getBlock() instanceof InstrumentBlock instrument ? instrument.copperStage() : 0;
     }
 
     @Override

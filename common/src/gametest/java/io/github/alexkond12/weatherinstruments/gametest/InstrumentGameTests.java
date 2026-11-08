@@ -99,7 +99,7 @@ final class InstrumentGameTests {
         });
     }
 
-    private static void weather(net.minecraft.world.level.saveddata.WeatherData data, boolean raining, boolean thundering,
+    static void weather(net.minecraft.world.level.saveddata.WeatherData data, boolean raining, boolean thundering,
                                 int rainTime, int thunderTime) {
         data.setClearWeatherTime(0);
         data.setRaining(raining);

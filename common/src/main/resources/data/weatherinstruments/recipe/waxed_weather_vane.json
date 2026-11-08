@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "group": "waxed_weather_vane",
+  "ingredients": [
+    "weatherinstruments:weather_vane",
+    "minecraft:honeycomb"
+  ],
+  "result": {
+    "id": "weatherinstruments:waxed_weather_vane"
+  }
+}

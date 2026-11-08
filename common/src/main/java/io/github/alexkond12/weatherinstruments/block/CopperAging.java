@@ -1,8 +1,12 @@
 package io.github.alexkond12.weatherinstruments.block;
 
 /**
- * Copper stages of the barometer and the block ids that belong to them (SPEC.md 4.4).
+ * Copper stages of the copper instruments and the block ids that belong to them (SPEC.md 4.4).
  * Pure logic: stage 0 = unaffected, 1 = exposed, 2 = weathered, 3 = oxidized.
+ *
+ * <p>Besides the look, the stage changes how some instruments work (the author's choice): the
+ * barometer and the storm glass see less far ahead (config), the anemometer spins slower and the
+ * weather vane turns slower. Their comparator outputs stay true measurements.</p>
  */
 public final class CopperAging {
     public static final int UNAFFECTED = 0;
@@ -30,8 +34,30 @@ public final class CopperAging {
         return STAGE_NAMES[stage];
     }
 
+    /** Animation speed of the anemometer cups per stage (rust slows the bearing). */
+    private static final float[] ANEMOMETER_SPEED = {1.0F, 0.8F, 0.6F, 0.4F};
+    /** How fast the weather vane turns into the wind per stage, relative to fresh copper. */
+    private static final float[] VANE_TURN_SPEED = {1.0F, 0.7F, 0.45F, 0.25F};
+
+    /** Block id of an instrument variant, e.g. {@code waxed_weathered_barometer} for ("barometer", 2, true). */
+    public static String id(String instrument, int stage, boolean waxed) {
+        return (waxed ? "waxed_" : "") + ID_PREFIXES[stage] + instrument;
+    }
+
     /** Block id of a barometer, e.g. {@code waxed_weathered_barometer}. */
     public static String barometerId(int stage, boolean waxed) {
-        return (waxed ? "waxed_" : "") + ID_PREFIXES[stage] + "barometer";
+        return id("barometer", stage, waxed);
+    }
+
+    public static float anemometerSpeed(int stage) {
+        return ANEMOMETER_SPEED[clampStage(stage)];
+    }
+
+    public static float vaneTurnSpeed(int stage) {
+        return VANE_TURN_SPEED[clampStage(stage)];
+    }
+
+    private static int clampStage(int stage) {
+        return Math.max(UNAFFECTED, Math.min(OXIDIZED, stage));
     }
 }

@@ -42,8 +42,8 @@ public class RainGaugeBlock extends FloorInstrumentBlock {
     /** A glass bottle takes this many levels. */
     private static final int BOTTLE = 5;
 
-    public RainGaugeBlock(Properties properties) {
-        super(properties, OUTLINE, COLLISION);
+    public RainGaugeBlock(Copper copper, Properties properties) {
+        super(properties, OUTLINE, COLLISION, copper);
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
     }
 
@@ -108,5 +108,12 @@ public class RainGaugeBlock extends FloorInstrumentBlock {
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(FACING);
+    }
+
+    /** A plain rain gauge that ages like vanilla copper (see {@link WeatheringInstrument}). */
+    public static class Weathering extends RainGaugeBlock implements WeatheringInstrument {
+        public Weathering(Copper copper, Properties properties) {
+            super(copper, properties);
+        }
     }
 }

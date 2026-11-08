@@ -1,5 +1,7 @@
 package io.github.alexkond12.weatherinstruments.block.entity;
 
+import io.github.alexkond12.weatherinstruments.block.CopperAging;
+import io.github.alexkond12.weatherinstruments.block.InstrumentBlock;
 import io.github.alexkond12.weatherinstruments.redstone.Signals;
 import io.github.alexkond12.weatherinstruments.weather.Wind;
 import io.github.alexkond12.weatherinstruments.world.Exposure;
@@ -60,7 +62,8 @@ public class WeatherVaneBlockEntity extends InstrumentBlockEntity {
                 arrowAngle = target;
             } else {
                 float dt = Math.min(0.25F, (nowNanos - lastFrameNanos) / 1.0e9F);
-                arrowAngle += wrap(target - arrowAngle) * Math.min(1.0F, dt * 1.5F);
+                // 1.5/s for fresh copper, slower as it ages.
+                arrowAngle += wrap(target - arrowAngle) * Math.min(1.0F, dt * 1.5F * CopperAging.vaneTurnSpeed(stage()));
                 arrowAngle = wrap(arrowAngle);
             }
         }
@@ -73,6 +76,11 @@ public class WeatherVaneBlockEntity extends InstrumentBlockEntity {
         // Half of SPEC.md 5.3 (0.08 / 0.02 rad): the author found the swaying too strong.
         float sway = storm ? 0.04F * (float) Math.sin(seconds * 1.1 * TWO_PI) : 0.01F * (float) Math.sin(seconds * 0.3 * TWO_PI);
         return arrowAngle + sway;
+    }
+
+    /** Copper stage of the instrument (0 = fresh .. 3 = oxidized). */
+    private int stage() {
+        return getBlockState().getBlock() instanceof InstrumentBlock instrument ? instrument.copperStage() : 0;
     }
 
     /** Angle difference in (-pi, pi]. */

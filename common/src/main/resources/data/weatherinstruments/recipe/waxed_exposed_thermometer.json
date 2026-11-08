@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "group": "waxed_thermometer",
+  "ingredients": [
+    "weatherinstruments:exposed_thermometer",
+    "minecraft:honeycomb"
+  ],
+  "result": {
+    "id": "weatherinstruments:waxed_exposed_thermometer"
+  }
+}

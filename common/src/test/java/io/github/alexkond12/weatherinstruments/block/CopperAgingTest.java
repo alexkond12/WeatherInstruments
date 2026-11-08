@@ -3,6 +3,7 @@ package io.github.alexkond12.weatherinstruments.block;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class CopperAgingTest {
     @Test
@@ -38,5 +39,25 @@ class CopperAgingTest {
     void stageNamesMatchVanilla() {
         assertEquals("unaffected", CopperAging.stageName(0));
         assertEquals("oxidized", CopperAging.stageName(3));
+    }
+
+    @Test
+    void idsOfOtherInstruments() {
+        assertEquals("rain_gauge", CopperAging.id("rain_gauge", 0, false));
+        assertEquals("weathered_storm_glass", CopperAging.id("storm_glass", 2, false));
+        assertEquals("waxed_exposed_weather_vane", CopperAging.id("weather_vane", 1, true));
+    }
+
+    @Test
+    void patinaSlowsTheAnemometerAndTheVane() {
+        assertEquals(1.0F, CopperAging.anemometerSpeed(0));
+        assertEquals(1.0F, CopperAging.vaneTurnSpeed(0));
+        for (int stage = 1; stage < CopperAging.STAGES; stage++) {
+            assertTrue(CopperAging.anemometerSpeed(stage) < CopperAging.anemometerSpeed(stage - 1), "anemometer, stage " + stage);
+            assertTrue(CopperAging.vaneTurnSpeed(stage) < CopperAging.vaneTurnSpeed(stage - 1), "vane, stage " + stage);
+            assertTrue(CopperAging.vaneTurnSpeed(stage) > 0.0F, "the vane still turns, stage " + stage);
+        }
+        // Out-of-range stages are clamped instead of failing.
+        assertEquals(CopperAging.anemometerSpeed(3), CopperAging.anemometerSpeed(7));
     }
 }

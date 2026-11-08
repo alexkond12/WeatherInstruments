@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:function",
+  "function": "weatherinstruments:storm_glass_stage_horizon",
+  "environment": "weatherinstruments:weather/storm_glass_stage_horizon",
+  "structure": "weatherinstruments:empty7",
+  "max_ticks": 100,
+  "sky_access": true
+}

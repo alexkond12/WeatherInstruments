@@ -20,10 +20,22 @@ OVERLAY = os.path.join(HERE, "..", "common", "src", "overlay")
 OVERLAYS = ("26.1", "26.3")   # data formats: 26.1 = Minecraft 26.1.2 and 26.2, 26.3 = 26.3
 
 STAGE_PREFIXES = ["", "exposed_", "weathered_", "oxidized_"]
-BAROMETERS = [w + p + "barometer" for w in ("", "waxed_") for p in STAGE_PREFIXES]
-INSTRUMENTS = BAROMETERS + ["thermometer", "weather_vane", "anemometer", "wind_sock", "rain_gauge", "storm_glass"]
-# The storm glass breaks with any tool (SPEC.md 5.0), so it is not in the pickaxe tags.
-COPPER_INSTRUMENTS = [i for i in INSTRUMENTS if i != "storm_glass"]
+# Every copper instrument has 8 blocks: 4 copper stages, plain and waxed (SPEC.md 4.4). The tag of each
+# instrument has the plural name (weatherinstruments:thermometers).
+FAMILIES = {"barometer": "barometers", "thermometer": "thermometers", "weather_vane": "weather_vanes",
+            "anemometer": "anemometers", "rain_gauge": "rain_gauges", "storm_glass": "storm_glasses"}
+
+
+def family(name):
+    return [w + p + name for w in ("", "waxed_") for p in STAGE_PREFIXES]
+
+
+BAROMETERS = family("barometer")
+COPPER_FAMILY_BLOCKS = [b for name in FAMILIES for b in family(name)]
+INSTRUMENTS = COPPER_FAMILY_BLOCKS + ["wind_sock"]
+# The storm glass breaks with any tool (SPEC.md 5.0), so it is not in the pickaxe tags; the wind sock
+# is iron but mined like the copper ones.
+PICKAXE = [i for i in INSTRUMENTS if not i.endswith("storm_glass")]
 
 
 def write(rel, data):
@@ -108,9 +120,9 @@ def advancements():
                                         "conditions": {"items": [{"items": "#%s:instruments" % NS}]}}},
         "requirements": [["has_instrument"]],
     })
-    station = {"barometer": {"items": "#%s:barometers" % NS}}
-    for name in ("storm_glass", "weather_vane", "anemometer", "rain_gauge", "thermometer", "wind_sock"):
-        station[name] = {"items": NS + ":" + name}
+    # Any copper stage counts: one item tag per instrument.
+    station = {name: {"items": "#%s:%s" % (NS, tag)} for name, tag in FAMILIES.items()}
+    station["wind_sock"] = {"items": NS + ":wind_sock"}
     write("%s/advancement/weather_station.json" % NS, {
         "parent": root,
         "display": display("weather_station", "weather_vane", frame="challenge"),
@@ -126,7 +138,7 @@ def advancements():
             "display": display("wax_on", "waxed_barometer"),
             "criteria": {"wax_on": {"trigger": "minecraft:item_used_on_block", "conditions": {"location": location(
                 fmt,
-                ("minecraft:location_check", {"predicate": {"block": {"blocks": "#%s:barometers" % NS}}}),
+                ("minecraft:location_check", {"predicate": {"block": {"blocks": "#%s:copper_instruments" % NS}}}),
                 ("minecraft:match_tool", {"predicate": {"items": "minecraft:honeycomb"}}))}}},
             "requirements": [["wax_on"]],
         })
@@ -135,7 +147,7 @@ def advancements():
             "display": display("rain_catcher", "rain_gauge"),
             "criteria": {"rain_catcher": {"trigger": "minecraft:placed_block", "conditions": {"location": location(
                 fmt,
-                ("minecraft:location_check", {"predicate": {"block": {"blocks": NS + ":rain_gauge"},
+                ("minecraft:location_check", {"predicate": {"block": {"blocks": "#%s:rain_gauges" % NS},
                                                             "can_see_sky": True}}))}}},
             "requirements": [["rain_catcher"]],
         })
@@ -150,17 +162,19 @@ def main():
         "key": {"G": "minecraft:glass_pane", "C": "minecraft:copper_ingot", "R": "minecraft:redstone"},
         "result": {"id": NS + ":barometer"},
     })
+    # Waxing like vanilla copper: any stage + honeycomb = the waxed block of that stage.
     waxing = []
-    for prefix in STAGE_PREFIXES:
-        name = "waxed_" + prefix + "barometer"
-        waxing.append(name)
-        write("%s/recipe/%s.json" % (NS, name), {
-            "type": "minecraft:crafting_shapeless",
-            "category": "redstone",
-            "group": "waxed_barometer",
-            "ingredients": [NS + ":" + prefix + "barometer", "minecraft:honeycomb"],
-            "result": {"id": NS + ":" + name},
-        })
+    for instrument in FAMILIES:
+        for prefix in STAGE_PREFIXES:
+            name = "waxed_" + prefix + instrument
+            waxing.append(name)
+            write("%s/recipe/%s.json" % (NS, name), {
+                "type": "minecraft:crafting_shapeless",
+                "category": "redstone",
+                "group": "waxed_" + instrument,
+                "ingredients": [NS + ":" + prefix + instrument, "minecraft:honeycomb"],
+                "result": {"id": NS + ":" + name},
+            })
     write("%s/recipe/thermometer.json" % NS, {
         "type": "minecraft:crafting_shaped",
         "category": "redstone",
@@ -215,10 +229,12 @@ def main():
           recipe_unlock(waxing, "has_honeycomb", "minecraft:honeycomb"))
 
     # ---- Tags (SPEC.md 5.0) ----
-    write("minecraft/tags/block/mineable/pickaxe.json", {"values": ids(COPPER_INSTRUMENTS)})
-    write("minecraft/tags/block/needs_stone_tool.json", {"values": ids(COPPER_INSTRUMENTS)})
+    write("minecraft/tags/block/mineable/pickaxe.json", {"values": ids(PICKAXE)})
+    write("minecraft/tags/block/needs_stone_tool.json", {"values": ids(PICKAXE)})
     for kind in ("block", "item"):
-        write("%s/tags/%s/barometers.json" % (NS, kind), {"values": ids(BAROMETERS)})
+        for name, tag in FAMILIES.items():
+            write("%s/tags/%s/%s.json" % (NS, kind, tag), {"values": ids(family(name))})
+        write("%s/tags/%s/copper_instruments.json" % (NS, kind), {"values": ids(COPPER_FAMILY_BLOCKS)})
         write("%s/tags/%s/instruments.json" % (NS, kind), {"values": ids(INSTRUMENTS)})
 
     # ---- Loot tables: every block drops itself ----

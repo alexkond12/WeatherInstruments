@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:function",
+  "function": "weatherinstruments:copper_instruments_oxidize",
+  "environment": "weatherinstruments:isolated/copper_instruments_oxidize",
+  "structure": "weatherinstruments:empty7",
+  "max_ticks": 100,
+  "sky_access": true
+}

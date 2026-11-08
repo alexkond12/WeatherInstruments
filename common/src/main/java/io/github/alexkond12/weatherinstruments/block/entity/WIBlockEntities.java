@@ -21,12 +21,12 @@ public final class WIBlockEntities {
     }
 
     public static void registerAll(RegistrySink sink) {
-        BAROMETER = sink.blockEntity("barometer", BarometerBlockEntity::new, WIBlocks::barometers);
-        THERMOMETER = sink.blockEntity("thermometer", ThermometerBlockEntity::new, () -> List.of(WIBlocks.THERMOMETER.get()));
-        WEATHER_VANE = sink.blockEntity("weather_vane", WeatherVaneBlockEntity::new, () -> List.of(WIBlocks.WEATHER_VANE.get()));
-        ANEMOMETER = sink.blockEntity("anemometer", AnemometerBlockEntity::new, () -> List.of(WIBlocks.ANEMOMETER.get()));
+        BAROMETER = sink.blockEntity("barometer", BarometerBlockEntity::new, WIBlocks.BAROMETERS::blocks);
+        THERMOMETER = sink.blockEntity("thermometer", ThermometerBlockEntity::new, WIBlocks.THERMOMETERS::blocks);
+        WEATHER_VANE = sink.blockEntity("weather_vane", WeatherVaneBlockEntity::new, WIBlocks.WEATHER_VANES::blocks);
+        ANEMOMETER = sink.blockEntity("anemometer", AnemometerBlockEntity::new, WIBlocks.ANEMOMETERS::blocks);
         WIND_SOCK = sink.blockEntity("wind_sock", WindSockBlockEntity::new, () -> List.of(WIBlocks.WIND_SOCK.get()));
-        RAIN_GAUGE = sink.blockEntity("rain_gauge", RainGaugeBlockEntity::new, () -> List.of(WIBlocks.RAIN_GAUGE.get()));
-        STORM_GLASS = sink.blockEntity("storm_glass", StormGlassBlockEntity::new, () -> List.of(WIBlocks.STORM_GLASS.get()));
+        RAIN_GAUGE = sink.blockEntity("rain_gauge", RainGaugeBlockEntity::new, WIBlocks.RAIN_GAUGES::blocks);
+        STORM_GLASS = sink.blockEntity("storm_glass", StormGlassBlockEntity::new, WIBlocks.STORM_GLASSES::blocks);
     }
 }

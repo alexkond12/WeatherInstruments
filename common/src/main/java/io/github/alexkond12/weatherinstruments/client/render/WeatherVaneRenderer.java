@@ -12,8 +12,6 @@ import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.TextureAtlas;
-import net.minecraft.client.resources.model.sprite.SpriteId;
-import net.minecraft.resources.Identifier;
 import net.minecraft.world.phys.Vec3;
 
 /**
@@ -23,16 +21,17 @@ import net.minecraft.world.phys.Vec3;
 public class WeatherVaneRenderer implements BlockEntityRenderer<WeatherVaneBlockEntity, WeatherVaneRenderer.State> {
     private static final float PIVOT_X = 8.0F, PIVOT_Y = 15.5F, PIVOT_Z = 8.0F;
 
-    private final PixelBox.Material copper;
+    /** Per copper stage. */
+    private final PixelBox.Material[] copper;
 
     public static final class State extends BlockEntityRenderState {
         float angle;
+        int stage;
     }
 
     public WeatherVaneRenderer(BlockEntityRendererProvider.Context context) {
-        var sprite = context.sprites().get(new SpriteId(TextureAtlas.LOCATION_BLOCKS, Identifier.withDefaultNamespace("block/copper_block")));
         // UVs follow the block coordinates of the parts (pivot + local position), like a JSON element.
-        this.copper = PixelBox.Material.byPosition(sprite, PIVOT_X, PIVOT_Y - 8.0F, PIVOT_Z);
+        this.copper = Rendering.copperMaterials(context, PIVOT_X, PIVOT_Y - 8.0F, PIVOT_Z);
     }
 
     @Override
@@ -46,6 +45,7 @@ public class WeatherVaneRenderer implements BlockEntityRenderer<WeatherVaneBlock
         BlockEntityRenderState.extractBase(vane, state, breakProgress);
         WIClientConfig config = WIClientConfig.get();
         boolean animate = config.animations && Vec3.atCenterOf(vane.getBlockPos()).distanceTo(cameraPosition) <= config.animationDistance;
+        state.stage = Rendering.copperStage(vane);
         state.angle = vane.animateArrow(vane.getLevel(), partialTicks, System.nanoTime(), animate);
     }
 
@@ -56,6 +56,7 @@ public class WeatherVaneRenderer implements BlockEntityRenderer<WeatherVaneBlock
         // rotateAround exists in every supported version (mulPose/rotate do not).
         poseStack.rotateAround(Axis.YP.rotation(state.angle), 0.0F, 0.0F, 0.0F);
         int light = state.lightCoords;
+        PixelBox.Material copper = this.copper[state.stage];
         collector.submitCustomGeometry(poseStack, RenderTypes.entityCutout(TextureAtlas.LOCATION_BLOCKS), (pose, buffer) -> {
             // Hub sitting on the pole (top at 15 px), so the arrow does not hover above it.
             PixelBox.draw(pose, buffer, copper, light, -0.75F, -0.75F, -0.75F, 0.75F, 0.5F, 0.75F);

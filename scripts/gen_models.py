@@ -274,58 +274,42 @@ def simple_item(block, icon):
     write("items/%s.json" % block, {"model": {"type": "minecraft:model", "model": NS + ":item/" + block}})
 
 
-def main():
-    template = barometer_model()
-    write("models/block/barometer_template.json",
-          template.json({"dial": NS + ":block/barometer_dial", "glass": NS + ":block/barometer_glass",
-                         "wall": NS + ":block/glass_wall"}, "#copper"))
+def copper_family(name, model, textures, states):
+    """
+    A copper instrument (SPEC.md 4.4): one template model whose copper is the #copper variable, one
+    model per copper stage that sets it to the vanilla copper texture of the stage, and 8 blockstates
+    and items (4 stages, plain and waxed; a waxed block looks like its stage and uses its icon).
+    """
+    write("models/block/%s_template.json" % name, model.json(textures, "#copper"))
     for stage, prefix in enumerate(STAGES):
-        name = prefix + "barometer"
-        write("models/block/%s.json" % name,
-              {"parent": NS + ":block/barometer_template", "textures": {"copper": COPPER_TEXTURES[stage]}})
+        staged = prefix + name
+        write("models/block/%s.json" % staged,
+              {"parent": NS + ":block/%s_template" % name, "textures": {"copper": COPPER_TEXTURES[stage]}})
         for waxed in ("", "waxed_"):
-            block = waxed + name
-            write("blockstates/%s.json" % block, facing_variants(NS + ":block/" + name))
-            # Item: flat icon of its stage (SPEC.md 7.2), the waxed one uses the same icon.
-            simple_item(block, name)
-    print("barometer: %d elements" % len(template.elements))
+            write("blockstates/%s.json" % (waxed + staged), states(NS + ":block/" + staged))
+            simple_item(waxed + staged, staged)
+    print("%s: %d elements" % (name, len(model.elements)))
 
-    thermometer = thermometer_model()
-    write("models/block/thermometer.json", thermometer.json(
-        {"copper": COPPER_TEXTURES[0], "marks": NS + ":block/marks", "tube": NS + ":block/thermometer_tube"}, "#copper"))
-    write("blockstates/thermometer.json", facing_variants(NS + ":block/thermometer"))
-    simple_item("thermometer", "thermometer")
-    print("thermometer: %d elements" % len(thermometer.elements))
 
-    vane = weather_vane_model()
-    write("models/block/weather_vane.json", vane.json(
-        {"copper": COPPER_TEXTURES[0], "iron": "minecraft:block/iron_block", "marks": NS + ":block/marks"}, "#copper"))
-    write("blockstates/weather_vane.json", single_state(NS + ":block/weather_vane"))
-    simple_item("weather_vane", "weather_vane")
-    print("weather vane: %d elements" % len(vane.elements))
-
-    anemometer = anemometer_model()
-    write("models/block/anemometer.json", anemometer.json({"iron": "minecraft:block/iron_block"}, "minecraft:block/copper_block"))
-    write("blockstates/anemometer.json", single_state(NS + ":block/anemometer"))
-    simple_item("anemometer", "anemometer")
+def main():
+    copper_family("barometer", barometer_model(), {"dial": NS + ":block/barometer_dial", "glass": NS + ":block/barometer_glass",
+                                                   "wall": NS + ":block/glass_wall"}, facing_variants)
+    copper_family("thermometer", thermometer_model(), {"marks": NS + ":block/marks", "tube": NS + ":block/thermometer_tube"},
+                  facing_variants)
+    copper_family("weather_vane", weather_vane_model(), {"iron": "minecraft:block/iron_block", "marks": NS + ":block/marks"},
+                  single_state)
+    # The anemometer model is only the iron mast (the copper rotor is the renderer), but its particles
+    # are copper of the stage.
+    copper_family("anemometer", anemometer_model(), {"iron": "minecraft:block/iron_block"}, single_state)
+    copper_family("rain_gauge", rain_gauge_model(), {"oak": "minecraft:block/oak_planks", "glass": NS + ":block/instrument_glass",
+                                                     "marks": NS + ":block/marks"}, facing_variants)
+    copper_family("storm_glass", storm_glass_model(), {"oak": "minecraft:block/oak_planks", "glass": NS + ":block/instrument_glass"},
+                  single_state)
 
     sock = wind_sock_model()
     write("models/block/wind_sock.json", sock.json({"iron": "minecraft:block/iron_block"}, "minecraft:block/iron_block"))
     write("blockstates/wind_sock.json", single_state(NS + ":block/wind_sock"))
     simple_item("wind_sock", "wind_sock")
-
-    gauge = rain_gauge_model()
-    write("models/block/rain_gauge.json", gauge.json({"copper": COPPER_TEXTURES[0], "oak": "minecraft:block/oak_planks",
-                                                      "glass": NS + ":block/instrument_glass", "marks": NS + ":block/marks"},
-                                                     "#copper"))
-    write("blockstates/rain_gauge.json", facing_variants(NS + ":block/rain_gauge"))
-    simple_item("rain_gauge", "rain_gauge")
-
-    glass = storm_glass_model()
-    write("models/block/storm_glass.json", glass.json({"copper": COPPER_TEXTURES[0], "oak": "minecraft:block/oak_planks",
-                                                       "glass": NS + ":block/instrument_glass"}, "#copper"))
-    write("blockstates/storm_glass.json", single_state(NS + ":block/storm_glass"))
-    simple_item("storm_glass", "storm_glass")
 
 
 if __name__ == "__main__":

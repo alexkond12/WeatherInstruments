@@ -1,6 +1,6 @@
 package io.github.alexkond12.weatherinstruments.block.entity;
 
-import io.github.alexkond12.weatherinstruments.block.BarometerBlock;
+import io.github.alexkond12.weatherinstruments.block.InstrumentBlock;
 import io.github.alexkond12.weatherinstruments.block.BarometerLogic;
 import io.github.alexkond12.weatherinstruments.config.WIConfig;
 import io.github.alexkond12.weatherinstruments.weather.WeatherKind;
@@ -42,7 +42,7 @@ public class BarometerBlockEntity extends InstrumentBlockEntity {
     }
 
     public int stage() {
-        return getBlockState().getBlock() instanceof BarometerBlock barometer ? barometer.stage() : 0;
+        return getBlockState().getBlock() instanceof InstrumentBlock instrument ? instrument.copperStage() : 0;
     }
 
     @Override
@@ -105,19 +105,5 @@ public class BarometerBlockEntity extends InstrumentBlockEntity {
                 input.getIntOr("ticksUntil", -1),
                 Math.max(0, Math.min(15, input.getIntOr("signal", 0))));
         updatedAt = input.getLongOr("updatedAt", 0L);
-    }
-
-    /** Data carried over when the block changes stage or wax (see BarometerBlock#replace). */
-    public record Saved(BarometerLogic.Reading reading, long updatedAt) {
-    }
-
-    public Saved save() {
-        return new Saved(reading, updatedAt);
-    }
-
-    public void restore(Saved saved) {
-        reading = saved.reading();
-        updatedAt = saved.updatedAt();
-        setChanged();
     }
 }

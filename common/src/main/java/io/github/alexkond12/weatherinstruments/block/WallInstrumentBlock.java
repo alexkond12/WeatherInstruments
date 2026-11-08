@@ -20,6 +20,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 import java.util.EnumMap;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 
 /**
  * An instrument that hangs on a wall like a wall torch (SPEC.md 5.0): only on the side of a sturdy
@@ -32,9 +33,10 @@ public abstract class WallInstrumentBlock extends InstrumentBlock {
 
     /**
      * @param southFacingBox outline in pixels as on the concept board: facing south, back on z = 0
+     * @param copper         copper stage and wax, or {@code null}
      */
-    protected WallInstrumentBlock(Properties properties, double[] southFacingBox) {
-        super(properties);
+    protected WallInstrumentBlock(Properties properties, double[] southFacingBox, @Nullable Copper copper) {
+        super(properties, copper);
         this.shapes = rotatedShapes(southFacingBox);
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
     }

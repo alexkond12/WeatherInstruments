@@ -9,7 +9,7 @@ redraw them by hand (then stop regenerating that file).
 
 Writes (under assets/weatherinstruments/):
   icon.png                         mod icon: the barometer icon, scaled x8 to 128x128
-  textures/item/<stage>barometer.png  item icons, one per copper stage (waxed items reuse them)
+  textures/item/<stage><instrument>.png  item icons, one per copper stage (waxed items reuse them)
   textures/block/barometer_dial.png   dial 10x10 in the area 3..13, transparent outside (SPEC.md 5.1)
   textures/block/barometer_glass.png  octagon mask, ~16% fill, 3 glint pixels
   textures/block/glass_wall.png       glass walls, flat ~45%
@@ -132,21 +132,19 @@ def main():
     here = os.path.dirname(os.path.abspath(__file__))
     assets = os.path.join(here, "..", "common", "src", "main", "resources", "assets", "weatherinstruments")
     write_png(os.path.join(assets, "icon.png"), scaled(item_icons.paint(item_icons.barometer_map()), 8))
+    # Every copper instrument has an icon per copper stage (waxed items reuse them, like vanilla copper).
     for stage, prefix in STAGE_FILES:
         write_png(os.path.join(assets, "textures", "item", prefix + "barometer.png"), item_icons.paint(item_icons.barometer_map(), stage))
+        for name in ("thermometer", "weather_vane", "anemometer", "rain_gauge", "storm_glass"):
+            write_png(os.path.join(assets, "textures", "item", prefix + name + ".png"), item_icons.paint(item_icons.ICONS[name], stage))
     block = os.path.join(assets, "textures", "block")
     write_png(os.path.join(block, "barometer_dial.png"), dial())
     write_png(os.path.join(block, "barometer_glass.png"), barometer_glass())
     write_png(os.path.join(block, "glass_wall.png"), flat("#d7eef4", 115))  # ~45%
     write_png(os.path.join(block, "marks.png"), marks())
     write_png(os.path.join(block, "thermometer_tube.png"), flat("#d7eef4", 69))  # ~27%
-    write_png(os.path.join(assets, "textures", "item", "thermometer.png"), item_icons.paint(item_icons.ICONS["thermometer"]))
-    write_png(os.path.join(assets, "textures", "item", "weather_vane.png"), item_icons.paint(item_icons.ICONS["weather_vane"]))
-    write_png(os.path.join(assets, "textures", "item", "anemometer.png"), item_icons.paint(item_icons.ICONS["anemometer"]))
     write_png(os.path.join(assets, "textures", "item", "wind_sock.png"), item_icons.paint(item_icons.ICONS["wind_sock"]))
-    write_png(os.path.join(assets, "textures", "item", "rain_gauge.png"), item_icons.paint(item_icons.ICONS["rain_gauge"]))
     write_png(os.path.join(block, "instrument_glass.png"), instrument_glass())
-    write_png(os.path.join(assets, "textures", "item", "storm_glass.png"), item_icons.paint(item_icons.ICONS["storm_glass"]))
     write_png(os.path.join(block, "crystal.png"), crystal())
 
 if __name__ == "__main__":

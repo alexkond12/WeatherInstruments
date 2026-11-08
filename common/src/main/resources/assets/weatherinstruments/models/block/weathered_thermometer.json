@@ -1,0 +1,6 @@
+{
+  "parent": "weatherinstruments:block/thermometer_template",
+  "textures": {
+    "copper": "minecraft:block/weathered_copper"
+  }
+}

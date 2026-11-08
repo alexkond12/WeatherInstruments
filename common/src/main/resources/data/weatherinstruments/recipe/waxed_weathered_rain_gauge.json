@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "group": "waxed_rain_gauge",
+  "ingredients": [
+    "weatherinstruments:weathered_rain_gauge",
+    "minecraft:honeycomb"
+  ],
+  "result": {
+    "id": "weatherinstruments:waxed_weathered_rain_gauge"
+  }
+}

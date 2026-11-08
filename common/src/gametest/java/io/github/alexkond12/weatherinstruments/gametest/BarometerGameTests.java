@@ -246,7 +246,7 @@ final class BarometerGameTests {
             ResourceKey<LootTable> lootTable = block.getLootTable().orElseThrow();
             helper.assertTrue(server.reloadableRegistries().getLootTable(lootTable) != LootTable.EMPTY, "missing loot table " + lootTable);
             BlockState state = block.defaultBlockState();
-            boolean glass = block == WIBlocks.STORM_GLASS.get();
+            boolean glass = WIBlocks.STORM_GLASSES.blocks().contains(block);
             helper.assertTrue(state.is(BlockTags.MINEABLE_WITH_PICKAXE) != glass, block + ": wrong pickaxe tag");
             helper.assertTrue(state.is(BlockTags.NEEDS_STONE_TOOL) != glass, block + ": wrong stone tool tag");
             helper.assertTrue(state.is(instruments), block + " is not in #instruments");

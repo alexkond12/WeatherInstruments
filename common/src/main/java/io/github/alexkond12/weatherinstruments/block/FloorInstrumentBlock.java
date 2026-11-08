@@ -11,6 +11,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import org.jspecify.annotations.Nullable;
 
 /**
  * An instrument that stands on the floor like a lantern (SPEC.md 5.0): needs support in the centre
@@ -23,9 +24,10 @@ public abstract class FloorInstrumentBlock extends InstrumentBlock {
     /**
      * @param outline   selection box in pixels {x0, y0, z0, x1, y1, z1}
      * @param collision collision box in pixels (usually just the base and the pole)
+     * @param copper    copper stage and wax, or {@code null} (the wind sock)
      */
-    protected FloorInstrumentBlock(Properties properties, double[] outline, double[] collision) {
-        super(properties);
+    protected FloorInstrumentBlock(Properties properties, double[] outline, double[] collision, @Nullable Copper copper) {
+        super(properties, copper);
         this.outline = Block.box(outline[0], outline[1], outline[2], outline[3], outline[4], outline[5]);
         this.collision = Block.box(collision[0], collision[1], collision[2], collision[3], collision[4], collision[5]);
     }

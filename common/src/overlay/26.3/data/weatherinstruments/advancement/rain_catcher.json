@@ -22,7 +22,7 @@
           "type": "minecraft:location_check",
           "predicate": {
             "block": {
-              "blocks": "weatherinstruments:rain_gauge"
+              "blocks": "#weatherinstruments:rain_gauges"
             },
             "can_see_sky": true
           }

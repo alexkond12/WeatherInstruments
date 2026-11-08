@@ -1,0 +1,12 @@
+{
+  "values": [
+    "weatherinstruments:thermometer",
+    "weatherinstruments:exposed_thermometer",
+    "weatherinstruments:weathered_thermometer",
+    "weatherinstruments:oxidized_thermometer",
+    "weatherinstruments:waxed_thermometer",
+    "weatherinstruments:waxed_exposed_thermometer",
+    "weatherinstruments:waxed_weathered_thermometer",
+    "weatherinstruments:waxed_oxidized_thermometer"
+  ]
+}

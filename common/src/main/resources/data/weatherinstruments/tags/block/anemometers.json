@@ -1,0 +1,12 @@
+{
+  "values": [
+    "weatherinstruments:anemometer",
+    "weatherinstruments:exposed_anemometer",
+    "weatherinstruments:weathered_anemometer",
+    "weatherinstruments:oxidized_anemometer",
+    "weatherinstruments:waxed_anemometer",
+    "weatherinstruments:waxed_exposed_anemometer",
+    "weatherinstruments:waxed_weathered_anemometer",
+    "weatherinstruments:waxed_oxidized_anemometer"
+  ]
+}

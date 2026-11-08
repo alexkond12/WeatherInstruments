@@ -114,6 +114,7 @@ public final class WIClientGameTests implements FabricClientGameTest {
             command(world, "setblock 0 " + Y + " 0 minecraft:air");
 
             weatherStation(context, world);
+            copperStages(context, world);
             tooltipLines(context, world);
             advancements(context, world);
             redstone(context, world);
@@ -307,6 +308,28 @@ public final class WIClientGameTests implements FabricClientGameTest {
         }
         context.setScreen(() -> null);
         command(world, "gamemode spectator @a");
+    }
+
+    /** Every copper instrument in its 4 copper stages side by side (east of the station), one shot each. */
+    private static void copperStages(ClientGameTestContext context, TestSingleplayerContext world) {
+        command(world, "weather clear");
+        context.waitTicks(120);     // the rain of the previous scene fades out
+        for (String instrument : List.of("barometer", "thermometer", "weather_vane", "anemometer", "rain_gauge", "storm_glass")) {
+            boolean wall = instrument.equals("barometer") || instrument.equals("thermometer");
+            String facing = wall || instrument.equals("rain_gauge") ? "[facing=south]" : "";
+            for (int stage = 0; stage < STAGE_PREFIXES.length; stage++) {
+                int x = 20 + 2 * stage;
+                if (wall) {
+                    command(world, "setblock " + x + " " + Y + " -1 minecraft:stone");
+                }
+                command(world, "setblock " + x + " " + Y + " 0 weatherinstruments:" + STAGE_PREFIXES[stage] + instrument + facing);
+            }
+            shoot(context, world, "stages_" + instrument, 23.5, Y + 1.4, 3.6, 180.0F, 12.0F);
+            // Instruments first, then their walls (else they would break off and drop as items).
+            command(world, "fill 20 " + Y + " 0 26 " + Y + " 0 minecraft:air");
+            command(world, "fill 20 " + Y + " -1 26 " + Y + " -1 minecraft:air");
+            command(world, "kill @e[type=minecraft:item]");
+        }
     }
 
     /** A floor instrument at the scene centre: from the south (front) and at 45 degrees from above. */

@@ -62,7 +62,7 @@ Create a world: *Creative*, *Superflat*.
 | B4 | `/weather thunder 600` | Needle on "Clear" if the storm ends within the horizon, otherwise on "Thunderstorm" (right, purple). Compare with `/weatherinstruments forecast`. |
 | B5 | Comparator behind the barometer's wall block, and one right next to the barometer | Both show the same signal; it grows as the forecast change comes closer. |
 | B6 | Honeycomb on the barometer, then an axe twice on a waxed exposed one | Wax particles and sound; axe: wax off, then scrape, with particles and sounds. Facing and needle stay. |
-| B7 | Hover the item in the inventory | Two grey lines: what it does and how many minutes ahead it sees. Creative tab: *Weather Instruments* only (all 14 items). |
+| B7 | Hover the item in the inventory | Two grey lines: what it does and how many minutes ahead it sees. Creative tab: *Weather Instruments* only (all 49 items, grouped by instrument). |
 | B8 | Look at the glass from the side and from far away | Walls of the glass visible, no flickering, no missing frame lines. |
 
 ### Thermometer
@@ -142,5 +142,7 @@ On every loader and Minecraft version of the branch (at least one target for mil
 - [ ] The weather station of the concept board (5 x 3 blocks) looks like `docs/gallery/station_*.png`.
 - [ ] With Jade (Fabric, NeoForge) or WTHIT (Forge 26.1.2, 26.2): looking at each instrument shows its reading (SPEC.md 12.2).
 - [ ] Advancements tab *Weather Instruments*: placing a rain gauge outdoors, waxing a barometer and collecting all seven instruments grant the advancements; a rain gauge under a roof does not.
-- [ ] Creative tab *Weather Instruments* lists all 14 items.
+- [ ] Creative tab *Weather Instruments* lists all 49 items, grouped by instrument.
+- [ ] Every copper instrument (all but the wind sock): honeycomb waxes it, an axe removes the wax and scrapes patina (sound and particles); it ages over time unless waxed and keeps its data (water level, crystals, forecast).
+- [ ] Oxidized: the storm glass sees a storm later, the anemometer spins slower, the weather vane turns slower.
 - [ ] Optional: with Sodium / Iris (Fabric) the instruments and glass render correctly.

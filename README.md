@@ -29,22 +29,25 @@ instrument drives redstone through a comparator.
 Wind instruments need open sky above them (anything that stops rain counts as a roof). Under a roof
 the anemometer and the wind sock stop and the weather vane keeps its last direction.
 
-### The barometer and copper
+### Copper
 
-The barometer is made of copper and ages like vanilla copper blocks. The more oxidized it gets, the
-less far ahead it sees:
+All instruments but the wind sock are made of copper and age like vanilla copper blocks, in four
+stages. Use a **honeycomb** to wax one and keep its stage, an **axe** to scrape off wax or one stage
+of patina. Each stage and its waxed variant is a separate item, so a picked-up instrument keeps its stage.
 
-| Stage | Sees ahead |
-|---|---|
-| Barometer | 20 minutes |
-| Exposed | 12 minutes |
-| Weathered | 6 minutes |
-| Oxidized | 2 minutes |
+Patina also changes how some instruments work. The comparator outputs stay true measurements:
 
-Use a **honeycomb** to wax it and keep its stage, an **axe** to scrape off wax or one stage of patina.
-Each stage and its waxed variant is a separate item, so a picked-up barometer keeps its stage.
+| Stage | Barometer sees ahead | Storm glass sees ahead | Anemometer cups | Weather vane turns |
+|---|---|---|---|---|
+| Fresh | 20 minutes | 10 minutes | full speed | full speed |
+| Exposed | 12 minutes | 6 minutes | 80 % | 70 % |
+| Weathered | 6 minutes | 3 minutes | 60 % | 45 % |
+| Oxidized | 2 minutes | 1 minute | 40 % | 25 % |
+
+The thermometer and the rain gauge only change their look.
 
 ![The four copper stages of the barometer](docs/gallery/barometer_stages.png)
+![The four copper stages of the weather vane](docs/gallery/stages_weather_vane.png)
 
 ### Storm glass
 
@@ -95,14 +98,14 @@ sock, amethyst shard for the storm glass, honeycomb for waxing).
 | Rain Gauge | 4 copper ingots, glass, wooden slab |
 | Thermometer | 3 copper ingots, glass pane, red dye |
 | Wind Sock | 3 iron nuggets, orange wool, white wool |
-| Waxed Barometer | any barometer + honeycomb (shapeless) |
+| Waxed instruments | any copper instrument + honeycomb (shapeless) |
 
 Recipe viewers (JEI, EMI, REI) show them without extra integration.
 
 ## Creative tab and advancements
 
 All items are in their own *Weather Instruments* creative tab. The mod adds
-its own advancement tab: *Weather Instruments*, *Copper Remembers* (wax a barometer), *Rain Catcher*
+its own advancement tab: *Weather Instruments*, *Copper Remembers* (wax a copper instrument), *Rain Catcher*
 (place a rain gauge under the open sky) and the challenge *Weather Station* (collect every instrument).
 
 | | |
@@ -131,8 +134,8 @@ rain, thunder and clear weather end. Useful to check what the barometer shows.
 |---|---|---|
 | `updateIntervalTicks` | 20 | how often instruments recalculate (1..200) |
 | `barometer.horizonTicks` | `[24000, 14400, 7200, 2400]` | forecast horizon per copper stage |
-| `stormGlass.horizonTicks` | 12000 | forecast horizon of the storm glass |
-| `oxidation.enabled` / `speedMultiplier` | true / 1.0 | barometer aging |
+| `stormGlass.horizonTicks` | `[12000, 7200, 3600, 1200]` | forecast horizon per copper stage |
+| `oxidation.enabled` / `speedMultiplier` | true / 1.0 | copper aging of the instruments |
 | `wind.clear` / `rain` / `storm` | 0.22 / 0.60 / 0.95 | base wind strength per weather |
 | `wind.dimensions` | `[]` | dimensions with wind (empty: all with a sky and no ceiling) |
 | `thermometer.rainOffset` / `stormOffset` | -0.08 / -0.12 | cooling in rain and storms |

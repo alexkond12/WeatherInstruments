@@ -25,12 +25,12 @@
         ]
       }
     },
-    "storm_glass": {
+    "thermometer": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
         "items": [
           {
-            "items": "weatherinstruments:storm_glass"
+            "items": "#weatherinstruments:thermometers"
           }
         ]
       }
@@ -40,7 +40,7 @@
       "conditions": {
         "items": [
           {
-            "items": "weatherinstruments:weather_vane"
+            "items": "#weatherinstruments:weather_vanes"
           }
         ]
       }
@@ -50,7 +50,7 @@
       "conditions": {
         "items": [
           {
-            "items": "weatherinstruments:anemometer"
+            "items": "#weatherinstruments:anemometers"
           }
         ]
       }
@@ -60,17 +60,17 @@
       "conditions": {
         "items": [
           {
-            "items": "weatherinstruments:rain_gauge"
+            "items": "#weatherinstruments:rain_gauges"
           }
         ]
       }
     },
-    "thermometer": {
+    "storm_glass": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
         "items": [
           {
-            "items": "weatherinstruments:thermometer"
+            "items": "#weatherinstruments:storm_glasses"
           }
         ]
       }
@@ -91,7 +91,7 @@
       "barometer"
     ],
     [
-      "storm_glass"
+      "thermometer"
     ],
     [
       "weather_vane"
@@ -103,7 +103,7 @@
       "rain_gauge"
     ],
     [
-      "thermometer"
+      "storm_glass"
     ],
     [
       "wind_sock"

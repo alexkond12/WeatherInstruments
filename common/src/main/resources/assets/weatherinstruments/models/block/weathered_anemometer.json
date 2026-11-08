@@ -1,0 +1,6 @@
+{
+  "parent": "weatherinstruments:block/anemometer_template",
+  "textures": {
+    "copper": "minecraft:block/weathered_copper"
+  }
+}

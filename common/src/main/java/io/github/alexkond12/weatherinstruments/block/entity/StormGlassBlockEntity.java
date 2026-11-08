@@ -1,5 +1,6 @@
 package io.github.alexkond12.weatherinstruments.block.entity;
 
+import io.github.alexkond12.weatherinstruments.block.InstrumentBlock;
 import io.github.alexkond12.weatherinstruments.client.render.StormGlassAnimation;
 import io.github.alexkond12.weatherinstruments.config.WIConfig;
 import io.github.alexkond12.weatherinstruments.redstone.Signals;
@@ -13,7 +14,7 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 
 /**
- * Storm glass block entity (SPEC.md 5.2). The server forecasts with the storm glass horizon and syncs
+ * Storm glass block entity (SPEC.md 5.2). The server forecasts with the horizon of its copper stage and syncs
  * the weather it shows ({@code shown}) when that changes; the client animates the crystals towards it.
  *
  * <p>NBT keys: {@code shown} ({@code clear} / {@code rain} / {@code storm}), {@code signal}.</p>
@@ -26,6 +27,11 @@ public class StormGlassBlockEntity extends InstrumentBlockEntity {
 
     public StormGlassBlockEntity(BlockPos pos, BlockState state) {
         super(WIBlockEntities.STORM_GLASS.get(), pos, state);
+    }
+
+    /** Copper stage of the lid: the older, the shorter the horizon. */
+    public int stage() {
+        return getBlockState().getBlock() instanceof InstrumentBlock instrument ? instrument.copperStage() : 0;
     }
 
     public WeatherKind shown() {
@@ -41,7 +47,7 @@ public class StormGlassBlockEntity extends InstrumentBlockEntity {
     public void update(ServerLevel level) {
         // In a dimension without weather the crystals rest as in clear weather.
         WeatherKind next = WeatherReader.hasWeather(level)
-                ? ForecastCalculator.forecast(WeatherReader.read(level), WIConfig.get().stormGlass.horizonTicks).shown()
+                ? ForecastCalculator.forecast(WeatherReader.read(level), WIConfig.get().stormGlassHorizon(stage())).shown()
                 : WeatherKind.CLEAR;
         if (next != shown) {
             shown = next;

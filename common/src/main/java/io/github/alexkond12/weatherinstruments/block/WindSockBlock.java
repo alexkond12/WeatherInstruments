@@ -10,7 +10,7 @@ public class WindSockBlock extends FloorInstrumentBlock {
     private static final double[] COLLISION = {6.5, 0, 6.5, 9.5, 16, 9.5};
 
     public WindSockBlock(Properties properties) {
-        super(properties, OUTLINE, COLLISION);
+        super(properties, OUTLINE, COLLISION, null);
     }
 
     @Override

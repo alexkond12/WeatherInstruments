@@ -45,6 +45,7 @@ public final class WIGameTests {
         FUNCTIONS.put("forecast_command_prints_counters", WIGameTests::forecastCommandPrintsCounters);
         BarometerGameTests.register(FUNCTIONS);
         InstrumentGameTests.register(FUNCTIONS);
+        CopperGameTests.register(FUNCTIONS);
     }
 
     private WIGameTests() {

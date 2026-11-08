@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "group": "waxed_anemometer",
+  "ingredients": [
+    "weatherinstruments:exposed_anemometer",
+    "minecraft:honeycomb"
+  ],
+  "result": {
+    "id": "weatherinstruments:waxed_exposed_anemometer"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "weatherinstruments:block/storm_glass_template",
+  "textures": {
+    "copper": "minecraft:block/weathered_copper"
+  }
+}

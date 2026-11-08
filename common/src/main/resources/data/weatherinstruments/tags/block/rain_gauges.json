@@ -1,0 +1,12 @@
+{
+  "values": [
+    "weatherinstruments:rain_gauge",
+    "weatherinstruments:exposed_rain_gauge",
+    "weatherinstruments:weathered_rain_gauge",
+    "weatherinstruments:oxidized_rain_gauge",
+    "weatherinstruments:waxed_rain_gauge",
+    "weatherinstruments:waxed_exposed_rain_gauge",
+    "weatherinstruments:waxed_weathered_rain_gauge",
+    "weatherinstruments:waxed_oxidized_rain_gauge"
+  ]
+}

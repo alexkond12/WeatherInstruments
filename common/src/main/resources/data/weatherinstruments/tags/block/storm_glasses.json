@@ -1,0 +1,12 @@
+{
+  "values": [
+    "weatherinstruments:storm_glass",
+    "weatherinstruments:exposed_storm_glass",
+    "weatherinstruments:weathered_storm_glass",
+    "weatherinstruments:oxidized_storm_glass",
+    "weatherinstruments:waxed_storm_glass",
+    "weatherinstruments:waxed_exposed_storm_glass",
+    "weatherinstruments:waxed_weathered_storm_glass",
+    "weatherinstruments:waxed_oxidized_storm_glass"
+  ]
+}

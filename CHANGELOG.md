@@ -39,6 +39,10 @@ First release, for Minecraft 26.1.2, 26.2 and 26.3 on Fabric, NeoForge and Forge
 - Own creative tab *Weather Instruments* with all items.
 - Jade support (Fabric, NeoForge) and WTHIT support (Forge 26.1.2 and 26.2, where Jade does not exist):
   each instrument shows its reading when looked at. Both optional.
+- Copper stages for every instrument but the wind sock: 4 stages, waxed or not (48 copper blocks),
+  aging, honeycomb and axe like vanilla copper. Patina shortens the storm glass forecast like the
+  barometer's (`stormGlass.horizonTicks` is now a list per stage) and slows the anemometer and the
+  weather vane; the thermometer and the rain gauge only change their look.
 - Advancement tab with four advancements: Weather Instruments, Copper Remembers, Rain Catcher and the
   challenge Weather Station.
 - README with the comparator outputs, example circuits and a screenshot gallery (`docs/gallery/`).

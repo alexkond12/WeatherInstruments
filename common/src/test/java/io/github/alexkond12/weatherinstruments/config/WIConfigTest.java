@@ -46,7 +46,7 @@ class WIConfigTest {
         assertEquals(1.0F, c.wind.storm);
         assertEquals(0.22F, c.wind.clear);           // missing key keeps its default
         assertEquals(20, c.rainGauge.fillTicksRain);
-        assertEquals(12000, c.stormGlass.horizonTicks); // missing section keeps its defaults
+        assertEquals(12000, c.stormGlassHorizon(0)); // missing section keeps its defaults
     }
 
     @Test

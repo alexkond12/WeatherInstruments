@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "group": "waxed_storm_glass",
+  "ingredients": [
+    "weatherinstruments:oxidized_storm_glass",
+    "minecraft:honeycomb"
+  ],
+  "result": {
+    "id": "weatherinstruments:waxed_oxidized_storm_glass"
+  }
+}

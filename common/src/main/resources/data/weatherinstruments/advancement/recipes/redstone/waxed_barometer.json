@@ -22,7 +22,27 @@
       "weatherinstruments:waxed_barometer",
       "weatherinstruments:waxed_exposed_barometer",
       "weatherinstruments:waxed_weathered_barometer",
-      "weatherinstruments:waxed_oxidized_barometer"
+      "weatherinstruments:waxed_oxidized_barometer",
+      "weatherinstruments:waxed_thermometer",
+      "weatherinstruments:waxed_exposed_thermometer",
+      "weatherinstruments:waxed_weathered_thermometer",
+      "weatherinstruments:waxed_oxidized_thermometer",
+      "weatherinstruments:waxed_weather_vane",
+      "weatherinstruments:waxed_exposed_weather_vane",
+      "weatherinstruments:waxed_weathered_weather_vane",
+      "weatherinstruments:waxed_oxidized_weather_vane",
+      "weatherinstruments:waxed_anemometer",
+      "weatherinstruments:waxed_exposed_anemometer",
+      "weatherinstruments:waxed_weathered_anemometer",
+      "weatherinstruments:waxed_oxidized_anemometer",
+      "weatherinstruments:waxed_rain_gauge",
+      "weatherinstruments:waxed_exposed_rain_gauge",
+      "weatherinstruments:waxed_weathered_rain_gauge",
+      "weatherinstruments:waxed_oxidized_rain_gauge",
+      "weatherinstruments:waxed_storm_glass",
+      "weatherinstruments:waxed_exposed_storm_glass",
+      "weatherinstruments:waxed_weathered_storm_glass",
+      "weatherinstruments:waxed_oxidized_storm_glass"
     ]
   }
 }
