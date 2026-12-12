@@ -89,7 +89,9 @@ public final class StormGlassAnimation {
         boolean jump = !animate || !started;
         started = true;
         float sp = jump ? 1.0F : Math.min(1.0F, dt * 0.9F);
-        float t = (float) time;
+        // Kept as a double: System.nanoTime() counts from boot, and after a few days of uptime a float
+        // of seconds only changes in steps of a quarter second or more, which made the motion jerky.
+        double t = time;
         int activeSpecks = Math.round(SPECKS * Math.max(0.0F, Math.min(1.0F, speckMultiplier)));
 
         for (int i = 0; i < SETTLED; i++) {
@@ -103,14 +105,14 @@ public final class StormGlassAnimation {
             float visible = i >= activeSpecks ? 0.0F : clear ? (i < 5 ? 0.8F : 0.0F) : target[1];
             speckVisible[i] += (visible - speckVisible[i]) * sp;
             if (animate) {
-                speckAngle[i] += dt * speckSpeed[i] * swirl;
+                speckAngle[i] = wrap(speckAngle[i] + dt * speckSpeed[i] * swirl);
                 speckHeight[i] += dt * (rise + (storm ? 0.25F * (float) Math.sin(t * 0.8F + speckPhase[i]) : 0.0F));
                 if (speckHeight[i] > SPECK_TOP) {
                     speckHeight[i] = SPECK_BOTTOM;
                 } else if (speckHeight[i] < SPECK_BOTTOM) {
                     speckHeight[i] = SPECK_TOP;
                 }
-                speckRot[i] += dt * speckSpeed[i];
+                speckRot[i] = wrap(speckRot[i] + dt * speckSpeed[i]);
             }
             float edge = Math.max(0.0F, Math.min(1.0F, Math.min((speckHeight[i] - SPECK_BOTTOM) / SPECK_FADE, (SPECK_TOP - speckHeight[i]) / SPECK_FADE)));
             float wobble = animate ? (float) Math.sin(t * 1.7F + speckPhase[i]) * 0.25F : 0.0F;
@@ -129,5 +131,11 @@ public final class StormGlassAnimation {
             fernGrowth[i] = jump ? goal : current + (goal - current) * Math.min(1.0F, dt * rate);
         }
         liquidOpacity += (target[3] - liquidOpacity) * sp;
+    }
+
+    /** Keeps an angle in 0..2 pi, so that it never grows large enough to lose float precision. */
+    private static float wrap(float angle) {
+        float full = (float) (Math.PI * 2);
+        return angle - full * (float) Math.floor(angle / full);
     }
 }

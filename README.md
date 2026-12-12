@@ -57,7 +57,7 @@ The thermometer and the rain gauge only change their look.
 
 Fills faster in thunderstorms, collects snow in cold biomes, evaporates faster in the sun and very
 quickly in the Nether. Buckets and bottles work on it like on a cauldron: a water bucket fills it,
-a bottle is a third of it, a powder snow bucket is half of it (two fill it). Water and snow do not mix.
+a bottle is a third of it, a powder snow bucket is half of it (two fill it, two empty buckets take it back). Water and snow do not mix.
 
 ![Rain gauge levels](docs/gallery/rain_gauge_levels.png)
 

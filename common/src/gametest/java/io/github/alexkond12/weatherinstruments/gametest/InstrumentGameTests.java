@@ -209,7 +209,7 @@ final class InstrumentGameTests {
         helper.succeed();
     }
 
-    /** A powder snow bucket is 8 levels: two fill the gauge, an empty bucket takes 8 back. */
+    /** A powder snow bucket is 8 levels: two fill the gauge and two empty buckets take it all back (8, then 7). */
     private static void rainGaugePowderSnow(GameTestHelper helper) {
         helper.setBlock(GAUGE, WIBlocks.RAIN_GAUGE.get());
         Player player = helper.makeMockPlayer(GameType.SURVIVAL);
@@ -225,7 +225,12 @@ final class InstrumentGameTests {
         helper.assertValueEqual(gauge(helper).waterLevel(), 7, "level after taking a bucket");
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BUCKET));
         helper.useBlock(GAUGE, player);
-        helper.assertTrue(player.getItemInHand(InteractionHand.MAIN_HAND).is(Items.BUCKET), "7 levels are not a bucket");
+        helper.assertTrue(player.getItemInHand(InteractionHand.MAIN_HAND).is(Items.POWDER_SNOW_BUCKET), "the second bucket takes the rest");
+        helper.assertValueEqual(gauge(helper).waterLevel(), 0, "level after taking two buckets");
+        gauge(helper).setWater(helper.getLevel(), 6, RainGaugeLogic.Contents.SNOW);
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BUCKET));
+        helper.useBlock(GAUGE, player);
+        helper.assertTrue(player.getItemInHand(InteractionHand.MAIN_HAND).is(Items.BUCKET), "6 levels are not a bucket");
         helper.succeed();
     }
 

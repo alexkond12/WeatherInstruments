@@ -43,7 +43,7 @@ public class RainGaugeBlock extends FloorInstrumentBlock {
     private static final double[] COLLISION = {3.6, 0, 3.6, 12.4, 14.8, 12.4};
     /** A bottle of water is this many levels (3 fill the gauge, like a cauldron). */
     private static final int BOTTLE = 5;
-    /** A bucket of powder snow is about half of the gauge (2 fill it). */
+    /** A bucket of powder snow is about half of the gauge: 2 fill it, and 2 empty buckets take it all back. */
     private static final int SNOW_BUCKET = 8;
 
     public RainGaugeBlock(Copper copper, Properties properties) {
@@ -77,8 +77,9 @@ public class RainGaugeBlock extends FloorInstrumentBlock {
                 return fill(level, pos, player, hand, stack, gauge, 0, Contents.WATER,
                         new ItemStack(Items.WATER_BUCKET), SoundEvents.BUCKET_FILL);
             }
-            if (amount >= SNOW_BUCKET && gauge.contents() == Contents.SNOW) {
-                return fill(level, pos, player, hand, stack, gauge, amount - SNOW_BUCKET, Contents.SNOW,
+            // 15 levels are two buckets (8 + 7), so a bucket also takes the last 7.
+            if (amount >= max - SNOW_BUCKET && gauge.contents() == Contents.SNOW) {
+                return fill(level, pos, player, hand, stack, gauge, Math.max(0, amount - SNOW_BUCKET), Contents.SNOW,
                         new ItemStack(Items.POWDER_SNOW_BUCKET), SoundEvents.BUCKET_FILL_POWDER_SNOW);
             }
         }

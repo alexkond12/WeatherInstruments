@@ -8,8 +8,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 ### Added
 - Client settings screen (animations, animation distance, storm glass particles): from Mod Menu on
   Fabric (optional) and the mod list's "Config" button on NeoForge and Forge.
-- Rain gauge: water bottles pour in 5 levels, a powder snow bucket 8 levels (two fill it), an empty
-  bucket takes 8 levels of snow back. Water and snow do not mix.
+- Rain gauge: water bottles pour in 5 levels, a powder snow bucket 8 levels (two fill it), two empty
+  buckets take a full gauge of snow back. Water and snow do not mix.
 
 ### Changed
 - Jade and WTHIT name the same 16 compass points as the weather vane's comparator signal.
@@ -19,6 +19,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ### Fixed
 - The barometer's comparator output reaches 15 in the last fifteenth of its horizon (it stopped at 14).
+- Storm glass animations stay smooth on computers with a long uptime (time was kept as a float).
 - Anemometer: the mast no longer shows through the turning hub, and the spokes no longer flicker on the cups.
 
 ## [1.0.0] - 2026-11-05
