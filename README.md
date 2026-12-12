@@ -148,6 +148,8 @@ rain, thunder and clear weather end. Useful to check what the barometer shows.
 `stormGlass.particleMultiplier` (1.0). The same options can be changed in game: with
 [Mod Menu](https://modrinth.com/mod/modmenu) on Fabric, with the mod list's *Config* button on NeoForge and Forge.
 
+![The client settings screen](docs/gallery/config_screen.png)
+
 ## Compatibility
 
 - Required on both the server and the client.

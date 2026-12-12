@@ -1,0 +1,35 @@
+name: Bug report
+description: Something does not work as described in the README
+labels: [ "bug" ]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Mod file
+      description: The exact jar name, e.g. weatherinstruments-fabric-1.0.0+mc26.3.jar
+    validations:
+      required: true
+  - type: dropdown
+    id: loader
+    attributes:
+      label: Loader
+      options: [ "Fabric", "NeoForge", "Forge" ]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected and what happened instead. Screenshots help a lot.
+    validations:
+      required: true
+  - type: textarea
+    id: mods
+    attributes:
+      label: Other mods
+      description: Especially mods that change the weather, Jade / WTHIT and Mod Menu.
+  - type: textarea
+    id: log
+    attributes:
+      label: Log or crash report
+      description: Paste a link (mclo.gs, gist) to logs/latest.log or the crash report.

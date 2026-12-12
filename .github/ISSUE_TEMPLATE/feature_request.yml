@@ -1,0 +1,11 @@
+name: Feature request
+description: An idea for an instrument, a redstone use or a change
+labels: [ "enhancement" ]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Idea
+      description: What should change and why would it help in your world?
+    validations:
+      required: true

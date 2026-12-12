@@ -27,5 +27,7 @@ cat <<NOTES
 
 * Install the mod on both the client and the server.
 * **Fabric** also needs [Fabric API](https://modrinth.com/mod/fabric-api).
+* Optional: [Jade](https://modrinth.com/mod/jade) (Fabric, NeoForge) or [WTHIT](https://modrinth.com/mod/wthit) (Forge 26.1.2 and 26.2) for tooltips,
+  [Mod Menu](https://modrinth.com/mod/modmenu) (Fabric) for the settings screen.
 * Java 25 is required (the same as Minecraft 26.x itself).
 NOTES

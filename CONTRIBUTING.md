@@ -61,3 +61,6 @@ Hand-drawn replacements are welcome; remove the file from the script once it is 
 1. Bump `mod_version` in `gradle.properties` and turn `## [Unreleased]` in `CHANGELOG.md` into `## [x.y.z] - date`.
 2. `./gradlew buildAllTargets`, then try at least one jar per loader in a real launcher.
 3. Commit and tag: `git tag -a v1.0.0 -m "Weather Instruments 1.0.0"`. Release notes for a version: `scripts/release-notes.sh 1.0.0`.
+   Pushing the tag runs the *Release* workflow, which builds the 9 jars and creates the GitHub release.
+4. Modrinth and CurseForge: metadata, page text, files and gallery are listed in
+   [`docs/publishing/README.md`](docs/publishing/README.md).
