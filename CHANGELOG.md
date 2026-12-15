@@ -5,7 +5,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
-## [1.0.0] - 2026-12-12
+## [1.0.0] - 2026-12-15
 
 First release, for Minecraft 26.1.2, 26.2 and 26.3 on Fabric, NeoForge and Forge.
 
