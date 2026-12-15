@@ -5,7 +5,7 @@ publishes by itself.
 
 | File | What for |
 |---|---|
-| [`description.md`](description.md) | project page text for Modrinth and CurseForge (Markdown) |
+| [`description.md`](description.md) | full project page text for Modrinth and CurseForge (Markdown, with images from GitHub) |
 | [`icon-512.png`](icon-512.png) | project icon, the mod icon scaled up without smoothing |
 | [`../gallery/`](../gallery/) | screenshots for the project galleries (list below) |
 | [`../../scripts/release-notes.sh`](../../scripts/release-notes.sh) | version changelog: `scripts/release-notes.sh 1.0.0` |
@@ -75,10 +75,12 @@ Upload in this order; the first one is the featured image.
 |---|---|---|
 | `station_clear.png` | Weather station | All seven instruments in clear weather |
 | `station_storm.png` | Thunderstorm | The same station in a thunderstorm |
+| `instruments.png` | The instruments | Barometer, storm glass, weather vane, anemometer, rain gauge, thermometer, wind sock |
 | `storm_glass_states.png` | Storm glass | Clear weather, before rain, before a storm |
 | `barometer_stages.png` | Copper stages | A barometer ages like vanilla copper |
 | `stages_weather_vane.png` | Weather vanes | Four copper stages of the weather vane |
 | `rain_gauge_levels.png` | Rain gauge | Empty, half full, full and with snow |
+| `thermometer_range.png` | Thermometer | In a snowy, a temperate and a desert biome |
 | `redstone_barometer.png` | Redstone | A barometer lights a lamp a minute before rain |
 | `redstone_rain_gauge.png` | Rain gauge and dust | The fill level as a comparator signal |
 | `jade_barometer.png` | Tooltips | Jade shows the forecast |
