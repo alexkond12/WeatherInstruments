@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Weather Instruments: project description</title>
+<style>
+  body { max-width: 860px; margin: 24px auto; padding: 0 16px; font: 16px/1.5 sans-serif; color: #222; background: #fff; }
+  img { max-width: 100%; height: auto; }
+  table { border-collapse: collapse; margin: 8px 0; }
+  th, td { border: 1px solid #bbb; padding: 4px 8px; text-align: left; vertical-align: top; }
+  code { background: #eee; padding: 0 3px; }
+</style>
+</head>
+<body>
+<p><img src="https://raw.githubusercontent.com/alexkond12/WeatherInstruments/main/docs/gallery/station_clear.png" alt="A weather station with all seven instruments in clear weather" title="A weather station with all seven instruments in clear weather"></p>
+<h1>Weather Instruments</h1>
+<p><strong>Copper weather instruments that read the vanilla weather without changing it.</strong></p>
+<p>Minecraft already knows when the next rain will start and how long a thunderstorm will last: it keeps hidden weather timers. <strong>Weather Instruments</strong> turns those timers into something you can see. Hang a barometer on the wall and it will tell you that rain is coming before the first drop falls. Put up a weather vane and an anemometer to watch the wind, collect rainfall in a rain gauge and check the temperature of your biome. And because every instrument has a <strong>comparator output</strong>, your redstone can react to the weather too: close a greenhouse roof before the rain, light a storm warning lamp, prepare for a thunderstorm.</p>
+<ul><li><strong>Seven instruments</strong>: barometer, storm glass, weather vane, anemometer, rain gauge, thermometer and wind sock.</li><li><strong>Real forecasts, no guessing</strong>: the barometer and the storm glass read the game's own weather timers.</li><li><strong>Redstone everywhere</strong>: every instrument drives a comparator.</li><li><strong>Vanilla style</strong>: copper that oxidizes and can be waxed, animated models, no new ores or materials.</li><li><strong>Fabric, NeoForge and Forge</strong> on Minecraft 26.1.2, 26.2 and 26.3.</li></ul>
+<p><img src="https://raw.githubusercontent.com/alexkond12/WeatherInstruments/main/docs/gallery/instruments.png" alt="All seven instruments: barometer, storm glass, weather vane, anemometer, rain gauge, thermometer, wind sock" title="All seven instruments: barometer, storm glass, weather vane, anemometer, rain gauge, thermometer, wind sock"></p>
+<hr>
+<h2>The instruments</h2>
+<h3>Barometer</h3>
+<p>The heart of the mod. A copper dial that hangs on a wall. Its needle points at <strong>clear</strong>, <strong>rain</strong> or <strong>thunderstorm</strong>: the weather that is coming next, read straight from the game's weather timers. When the change is very close, the needle starts to tremble. A fresh barometer sees up to 20 minutes ahead; as its copper ages, it sees less far (see <em>Copper that ages</em> below).</p>
+<p><strong>Comparator:</strong> rises from 1 to 15 as the change approaches, 0 if no change is expected within its horizon. It can be read <strong>through the wall</strong> it hangs on, like an item frame.</p>
+<p><img src="https://raw.githubusercontent.com/alexkond12/WeatherInstruments/main/docs/gallery/barometer_angle.png" alt="Barometer on a wall" title="Barometer on a wall"></p>
+<h3>Storm Glass</h3>
+<p>A glass jar with crystals that tells <strong>which</strong> weather is coming. In fair weather the crystals rest at the bottom. Before rain the liquid turns cloudy and specks swirl in it. Before a thunderstorm, fern-like crystals grow up from the bottom and down from the lid. A fresh storm glass looks 10 minutes ahead.</p>
+<p><strong>Comparator:</strong> clear 0, rain 8, thunderstorm 15. Together with the barometer, which tells <strong>when</strong>, it gives you full weather automation.</p>
+<p><img src="https://raw.githubusercontent.com/alexkond12/WeatherInstruments/main/docs/gallery/storm_glass_states.png" alt="Storm glass in clear weather, before rain and before a thunderstorm" title="Storm glass in clear weather, before rain and before a thunderstorm"></p>
+<h3>Weather Vane</h3>
+<p>The arrow turns into the wind, smoothly and with a gentle sway that gets stronger in storms. The compass cross below always points to the real north. The wind has a prevailing direction that slowly shifts with time and weather, and every instrument in the world feels the same wind.</p>
+<p><strong>Comparator:</strong> one of 16 compass points, clockwise from north: 0 = N, 4 = E, 8 = S, 12 = W.</p>
+<p><img src="https://raw.githubusercontent.com/alexkond12/WeatherInstruments/main/docs/gallery/weather_vane_angle.png" alt="Weather vane" title="Weather vane"></p>
+<h3>Anemometer</h3>
+<p>Three copper cups that spin faster as the wind grows: lazily in clear weather, fast in rain, wildly in a thunderstorm, with gusts in between.</p>
+<p><strong>Comparator:</strong> wind strength with gusts, 0..15.</p>
+<p><img src="https://raw.githubusercontent.com/alexkond12/WeatherInstruments/main/docs/gallery/anemometer_angle.png" alt="Anemometer" title="Anemometer"></p>
+<h3>Rain Gauge</h3>
+<p>Collects rain over time, faster in thunderstorms, and snow in cold biomes. In fair weather the water slowly evaporates: faster in the sun, slower at night, almost at once in the Nether. A red and white float rides on the water behind the glass.</p>
+<p>It works like a cauldron: take water with a bucket or bottles, pour it back with a water bucket or water bottles, fill it with powder snow buckets (two buckets fill it). Water and snow do not mix.</p>
+<p><strong>Comparator:</strong> the fill level, 0..15.</p>
+<p><img src="https://raw.githubusercontent.com/alexkond12/WeatherInstruments/main/docs/gallery/rain_gauge_levels.png" alt="Rain gauge: empty, half full, full and filled with snow" title="Rain gauge: empty, half full, full and filled with snow"></p>
+<h3>Thermometer</h3>
+<p>Hangs on a wall and shows the local temperature: the biome first, then height (colder on mountain tops) and weather (cooler in rain, colder in a thunderstorm).</p>
+<p><strong>Comparator:</strong> 0 freezing .. 15 hot.</p>
+<p><img src="https://raw.githubusercontent.com/alexkond12/WeatherInstruments/main/docs/gallery/thermometer_range.png" alt="Thermometer in a snowy, a temperate and a desert biome" title="Thermometer in a snowy, a temperate and a desert biome"></p>
+<h3>Wind Sock</h3>
+<p>The simple one, made of iron and wool. It droops in calm weather, lifts in a breeze, stretches out and flaps in a gale.</p>
+<p><strong>Comparator:</strong> 0 / 5 / 10 / 15.</p>
+<p><img src="https://raw.githubusercontent.com/alexkond12/WeatherInstruments/main/docs/gallery/wind_sock_angle.png" alt="Wind sock" title="Wind sock"></p>
+<p>Wind instruments need open sky above them: anything that stops rain counts as a roof. Under a roof the anemometer and the wind sock stop, and the weather vane keeps its last direction.</p>
+<p><img src="https://raw.githubusercontent.com/alexkond12/WeatherInstruments/main/docs/gallery/station_storm.png" alt="The same station in a thunderstorm" title="The same station in a thunderstorm"></p>
+<hr>
+<h2>Copper that ages</h2>
+<p>All instruments but the wind sock are made of copper and age like vanilla copper blocks, in four stages. Wax one with a <strong>honeycomb</strong> to keep its stage, scrape off wax or one stage of patina with an <strong>axe</strong>. Each stage and its waxed variant is a separate item, so a picked-up instrument keeps its look.</p>
+<p>Patina is not only a look. Old copper works worse, while the comparator outputs stay true measurements:</p>
+<table>
+<thead><tr><th>Stage</th><th>Barometer sees ahead</th><th>Storm glass sees ahead</th><th>Anemometer cups</th><th>Weather vane turns</th></tr></thead>
+<tbody>
+<tr><td>Fresh</td><td>20 minutes</td><td>10 minutes</td><td>full speed</td><td>full speed</td></tr>
+<tr><td>Exposed</td><td>12 minutes</td><td>6 minutes</td><td>80 %</td><td>50 %</td></tr>
+<tr><td>Weathered</td><td>6 minutes</td><td>3 minutes</td><td>60 %</td><td>25 %</td></tr>
+<tr><td>Oxidized</td><td>2 minutes</td><td>1 minute</td><td>40 %</td><td>10 %</td></tr>
+</tbody>
+</table>
+<p>The thermometer and the rain gauge only change their look.</p>
+<p><img src="https://raw.githubusercontent.com/alexkond12/WeatherInstruments/main/docs/gallery/barometer_stages.png" alt="The four copper stages of the barometer" title="The four copper stages of the barometer"></p>
+<p><img src="https://raw.githubusercontent.com/alexkond12/WeatherInstruments/main/docs/gallery/stages_weather_vane.png" alt="The four copper stages of the weather vane" title="The four copper stages of the weather vane"></p>
+<hr>
+<h2>Redstone</h2>
+<p>Comparators read the instruments like any vanilla block with a comparator output. Some ideas:</p>
+<ol><li><strong>Close the greenhouse roof when it rains.</strong> Rain gauge -&gt; comparator -&gt; pistons. Any water powers the pistons; when the gauge dries up, they retract.</li><li><strong>Get ready for a thunderstorm.</strong> Storm glass at 15 (storm coming) AND barometer at 12 or more (a few minutes left) -&gt; open a pen for charged creepers or set up a lightning rod.</li><li><strong>Storm warning light.</strong> Anemometer -&gt; comparator -&gt; 11 blocks of redstone dust -&gt; lamp: the lamp lights up only in strong wind.</li><li><strong>Wind direction display.</strong> Weather vane -&gt; comparator -&gt; a line of lamps: 16 compass points.</li></ol>
+<p><img src="https://raw.githubusercontent.com/alexkond12/WeatherInstruments/main/docs/gallery/redstone_barometer.png" alt="A barometer lights a lamp when rain is a minute away" title="A barometer lights a lamp when rain is a minute away"></p>
+<p><img src="https://raw.githubusercontent.com/alexkond12/WeatherInstruments/main/docs/gallery/redstone_rain_gauge.png" alt="A rain gauge at level 7 lights seven blocks of dust" title="A rain gauge at level 7 lights seven blocks of dust"></p>
+<hr>
+<h2>Recipes</h2>
+<p>All recipes are shaped and give one instrument. They unlock in the recipe book when you pick up a copper ingot (an iron nugget for the wind sock, an amethyst shard for the storm glass, a honeycomb for waxing).</p>
+<table>
+<thead><tr><th>Instrument</th><th>Ingredients</th></tr></thead>
+<tbody>
+<tr><td>Barometer</td><td>3 copper ingots, glass pane, redstone</td></tr>
+<tr><td>Storm Glass</td><td>copper ingot, 2 glass, amethyst shard, wooden slab</td></tr>
+<tr><td>Weather Vane</td><td>copper ingot, 2 iron ingots, 2 iron nuggets</td></tr>
+<tr><td>Anemometer</td><td>3 copper ingots, 2 iron ingots, 2 iron nuggets</td></tr>
+<tr><td>Rain Gauge</td><td>4 copper ingots, glass, wooden slab</td></tr>
+<tr><td>Thermometer</td><td>3 copper ingots, glass pane, red dye</td></tr>
+<tr><td>Wind Sock</td><td>3 iron nuggets, orange wool, white wool</td></tr>
+<tr><td>Waxed instrument</td><td>any copper instrument + honeycomb</td></tr>
+</tbody>
+</table>
+<p>Recipe viewers (JEI, EMI, REI) show them without extra integration.</p>
+<hr>
+<h2>Tooltips, settings, creative tab and advancements</h2>
+<p>With <strong><a href="https://modrinth.com/mod/jade">Jade</a></strong> (Fabric, NeoForge) or <strong><a href="https://modrinth.com/mod/wthit">WTHIT</a></strong> (Forge 26.1.2 and 26.2) installed, looking at an instrument shows its reading: the forecast of a barometer, the coming weather of a storm glass, wind direction and strength, rain gauge level, temperature. Both are optional.</p>
+<p><img src="https://raw.githubusercontent.com/alexkond12/WeatherInstruments/main/docs/gallery/jade_barometer.png" alt="Jade shows the forecast of a barometer" title="Jade shows the forecast of a barometer"></p>
+<p>Client settings (animations, animation distance, storm glass particles) can be changed in game: with <strong><a href="https://modrinth.com/mod/modmenu">Mod Menu</a></strong> on Fabric, with the mod list's <em>Config</em> button on NeoForge and Forge.</p>
+<p><img src="https://raw.githubusercontent.com/alexkond12/WeatherInstruments/main/docs/gallery/config_screen.png" alt="Client settings screen" title="Client settings screen"></p>
+<p>Every instrument in every copper stage has its place in the mod's own creative tab. The mod also adds its own advancement tab: <em>Weather Instruments</em>, <em>Copper Remembers</em> (wax a copper instrument), <em>Rain Catcher</em> (place a rain gauge under the open sky) and the challenge <em>Weather Station</em> (collect every instrument).</p>
+<p><img src="https://raw.githubusercontent.com/alexkond12/WeatherInstruments/main/docs/gallery/creative_tab.png" alt="Creative tab" title="Creative tab"></p>
+<p><img src="https://raw.githubusercontent.com/alexkond12/WeatherInstruments/main/docs/gallery/advancements.png" alt="Advancements" title="Advancements"></p>
+<hr>
+<h2>Commands and configuration</h2>
+<ul><li><code>/weatherinstruments forecast</code> (operators) prints the weather timers of the current dimension: when</li></ul>
+<p>the rain, the thunder and the clear weather end. Handy to check what the barometer shows.</p>
+<ul><li><code>config/weatherinstruments.json</code> (server): update interval, forecast horizon per copper stage, copper</li></ul>
+<p>aging on/off and its speed, wind strength per weather, dimensions with wind, rain gauge fill and evaporation speeds, buckets on/off.</p>
+<ul><li><code>config/weatherinstruments-client.json</code> (client): animations, animation distance, storm glass particles.</li></ul>
+<hr>
+<h2>Compatibility and FAQ</h2>
+<p><strong>Does the mod change the weather?</strong> No. The instruments only read the vanilla weather. Your world's weather stays exactly as it was.</p>
+<p><strong>Server or client?</strong> Install the mod on <strong>both</strong> the server and every client.</p>
+<p><strong>What else do I need?</strong> On Fabric, <a href="https://modrinth.com/mod/fabric-api">Fabric API</a>. Jade, WTHIT and Mod Menu are optional.</p>
+<p><strong>Does it work in the Nether and the End?</strong> There is no weather there, so the barometer and the storm glass show none and wind instruments stay still. The thermometer works everywhere, and the Nether is hot.</p>
+<p><strong>Weather mods?</strong> Mods that replace the weather system (Weather Storms &amp; Tornadoes, ProtoManly's Weather and similar) are not supported: the instruments read the vanilla weather, which such mods may ignore.</p>
+<p><strong>Languages:</strong> English, Russian, Ukrainian, Belarusian, German, Spanish, French, Italian, Polish, Brazilian Portuguese, Turkish, Japanese, Korean, Simplified and Traditional Chinese.</p>
+<hr>
+<p><strong>Source code, full documentation and issue tracker:</strong> <a href="https://github.com/alexkond12/WeatherInstruments">GitHub</a>. License: MIT.</p>
+</body>
+</html>
