@@ -7,7 +7,7 @@ publishes by itself.
 |---|---|
 | [`description.md`](description.md) | full project page text for Modrinth and CurseForge (Markdown, with images from GitHub) |
 | [`description.html`](description.html) | the same as a web page: open it in a browser, Ctrl+A, Ctrl+C, paste into a visual editor (CurseForge). Rebuild with `python scripts/description_html.py` |
-| [`icon-512.png`](icon-512.png) | project icon, the mod icon scaled up without smoothing |
+| [`icon-512.png`](icon-512.png) | project icon (pixel art by `scripts/mod_icon.py`, the same as in game) |
 | [`../gallery/`](../gallery/) | screenshots for the project galleries (list below) |
 | [`../../scripts/release-notes.sh`](../../scripts/release-notes.sh) | version changelog: `scripts/release-notes.sh 1.0.0` |
 

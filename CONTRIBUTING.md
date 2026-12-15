@@ -52,8 +52,9 @@ Change the scripts, not the generated JSON. Loot tables carry the pool condition
 
 ## Textures
 
-`python scripts/gen_textures.py` turns the pixel maps of the concept board into PNG files (mod icon, item icons,
-dial, glass, colour swatches).
+`python scripts/gen_textures.py` turns the pixel maps of the concept board into PNG files (item icons,
+dial, glass, colour swatches). `python scripts/mod_icon.py` draws the mod icon (in game and the 512 px one for
+the mod sites).
 Hand-drawn replacements are welcome; remove the file from the script once it is drawn by hand.
 
 ## Releasing

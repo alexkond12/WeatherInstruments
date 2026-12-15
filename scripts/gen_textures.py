@@ -8,7 +8,6 @@ Run `python scripts/gen_textures.py`. The results are starting versions; the aut
 redraw them by hand (then stop regenerating that file).
 
 Writes (under assets/weatherinstruments/):
-  icon.png                         mod icon: the barometer icon, scaled x8 to 128x128
   textures/item/<stage><instrument>.png  item icons, one per copper stage (waxed items reuse them)
   textures/block/barometer_dial.png   dial 10x10 in the area 3..13, transparent outside (SPEC.md 5.1)
   textures/block/barometer_glass.png  octagon mask, ~16% fill, 3 glint pixels
@@ -131,7 +130,7 @@ STAGE_FILES = [("unaffected", ""), ("exposed", "exposed_"), ("weathered", "weath
 def main():
     here = os.path.dirname(os.path.abspath(__file__))
     assets = os.path.join(here, "..", "common", "src", "main", "resources", "assets", "weatherinstruments")
-    write_png(os.path.join(assets, "icon.png"), scaled(item_icons.paint(item_icons.barometer_map()), 8))
+    # The mod icon is drawn by scripts/mod_icon.py.
     # Every copper instrument has an icon per copper stage (waxed items reuse them, like vanilla copper).
     for stage, prefix in STAGE_FILES:
         write_png(os.path.join(assets, "textures", "item", prefix + "barometer.png"), item_icons.paint(item_icons.barometer_map(), stage))

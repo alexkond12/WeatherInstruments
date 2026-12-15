@@ -30,7 +30,8 @@
 ./gradlew buildAllTargets                               # все цели в ./dist
 ./gradlew :fabric:runClient -Pmc_target=26.3 -Pwi_loaders=fabric
 python scripts/translations.py                          # пересобрать lang/*.json
-python scripts/gen_textures.py                          # иконки и текстуры из символьных карт концепта
+python scripts/gen_textures.py                          # иконки предметов и текстуры из символьных карт концепта
+python scripts/mod_icon.py                              # иконка мода (в игре 128 px и для площадок 512 px)
 python scripts/gen_models.py                            # blockstates и модели из геометрии концепта
 python scripts/gen_data.py                              # рецепты, теги, таблицы добычи
 python scripts/gen_test_structure.py                    # площадка 7x7x7 для GameTest
